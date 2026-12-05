@@ -15,6 +15,7 @@
 <meta name="format-detection" content="telephone=no" />
 
 <title>Coltrane Sax Coach — Offline Tenor Trainer</title>
+<link rel="stylesheet" href="./equinox.css">
 <style>
   :root{
     --bg:#0d0f14; --panel:#151821; --panel2:#1b1f2a; --text:#f2f3f7; --muted:#a8aeba;
@@ -140,11 +141,39 @@
   <label><span class="label">Exercise</span><select id="exerciseSelect" aria-label="Exercise"></select></label>
 </section>
 
+<section id="equinoxDrill" class="panel eq-panel" aria-label="Equinox chord changes" hidden>
+  <div class="eq-toolbar">
+    <div><h2>Equinox · chord changes</h2><p>Four clicks, one demo chorus, then your turn with the band.</p></div>
+    <div class="eq-controls"><button id="eqPlay" class="good" type="button">Play drill</button><button id="eqRestart" type="button">Restart</button>
+      <label>Tempo <select id="eqTempo"><option>60</option><option selected>80</option><option>100</option></select> BPM</label></div>
+  </div>
+  <audio id="eqAudio" src="./equinox-80.mp3" preload="none"></audio>
+  <p id="eqError" role="alert" hidden></p>
+  <div class="eq-grid">
+    <div class="eq-time">
+      <div class="eq-position"><strong id="eqPhase"></strong><span id="eqBar"></span></div>
+      <div id="eqPulse" class="eq-pulse" aria-label="Beat in the bar"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <div class="eq-pitches"><div><div class="label">Concert chord</div><b id="eqChord"></b></div><div><div class="label">Concert target</div><b id="eqNote"></b></div></div>
+      <div id="eqAction" class="eq-action"></div>
+      <div class="eq-next"><span class="label">Next change</span><div id="eqNext"></div></div>
+    </div>
+    <div class="eq-hands">
+      <div class="label">Tenor fingering</div>
+      <div id="eqKeys"></div>
+      <div id="eqSide" class="eq-side"></div>
+      <p id="eqMove" class="eq-move"></p>
+      <small>Filled = down · outlined = up. Octave key and both pinkies stay off.</small>
+    </div>
+  </div>
+  <div class="eq-formhead"><h3>Jump to a bar</h3><label>Chorus <select id="eqPart"><option value="0">Demo</option><option value="1">Your turn</option></select></label></div>
+  <div id="eqForm" class="eq-form" aria-label="Twelve-bar form"></div>
+</section>
+
 <section id="liveCoach" class="live-stage" aria-label="Live coach">
 <div class="live-grid">
 <section class="panel hero">
   <div class="readings">
-    <div><div id="targetLabel" class="label">Target · concert pitch</div><div id="targetNote" class="target">C</div><div id="writtenTarget" class="written">tenor fingering: written D</div></div>
+    <div><div id="targetLabel" class="label">Target · concert pitch</div><div id="targetNote" class="target">C</div><div id="writtenTarget" class="written">Concert C3</div></div>
     <div class="detected"><div class="label">You are playing</div><div id="heardNote" class="note">—</div><div id="heardDetails" class="details">Play a note</div></div>
   </div>
   <div class="meter"><div class="safe"></div><div class="center"></div><div id="needle" class="needle"></div></div>
@@ -170,7 +199,7 @@
       <div id="L3" class="key">L3</div><div id="R3" class="key">R3</div>
     </div></div>
     <div class="finger-text">
-      <b id="fingerTitle">Written D</b>
+      <b id="fingerTitle">Main keys</b>
       <div id="fingerDesc" class="hint"></div>
       <div id="extras" class="extras"></div>
       <div id="alts" class="alts"></div>
@@ -193,7 +222,7 @@
   <div id="prepAtlas" class="prep-atlas"></div>
   <div class="prep-columns"><div><h3>Rehearse it in your mind</h3><ol id="prepRehearsal"></ol></div><div><h3>What the coach listens for</h3><p id="prepGrading"></p><p>The note check accepts any octave. The fingerings shown here use one comfortable lower register, with the octave key off.</p></div></div>
   <div id="prepMovementBlock"><h3>Feel the changes</h3><p class="hint">Using the first fingering shown for each note. Move these fingers together; keep the other keys in place.</p><ol id="prepMoves" class="prep-moves"></ol></div>
-  <footer>Concert notes are the sounds you hear. Written notes name the corresponding B♭ tenor fingerings. These are practice exercises; use your recording to learn the tune’s melody and phrasing.</footer>
+  <footer>All notes and chords are in concert pitch. The diagrams show which keys to press on tenor. These are practice exercises; use your recording to learn the tune’s melody and phrasing.</footer>
 </section>
 
 <section id="installPanel" class="install-panel">
@@ -257,6 +286,7 @@
   </div>
 </div>
 
+<script src="./equinox.js"></script>
 <script>
 (() => {
 'use strict';
@@ -269,7 +299,7 @@ const fmtNote = midi => `${fmt(NAMES[(midi%12+12)%12])}${Math.floor(midi/12)-1}`
 const midiFromFreq = f => 69 + 12*Math.log2(f/440);
 const freqFromMidi = m => 440*Math.pow(2,(m-69)/12);
 const refMidiFor = n => 48 + PC[n];
-const writtenName = concertPc => NAMES[(concertPc + 2) % 12];
+const tenorVariants = note => FINGERINGS[(PC[note] + 2) % 12];
 const centsToTargetPc = (midiFloat, pc) => {
   let nearest = Math.round((midiFloat - pc)/12)*12 + pc;
   return {cents:100*(midiFloat-nearest), nearest};
@@ -299,25 +329,25 @@ const BLUES = root => {
 // Standard tenor fingerings for the comfortable written D4-C#5 register.
 // The user sees concert pitch first; these are the corresponding written notes.
 const FINGERINGS = {
-  2:[{label:'Standard D',left:[1,1,1],right:[1,1,1],extras:[],desc:'All six main fingers down. No octave key in this register.'}],
-  3:[{label:'Standard E♭',left:[1,1,1],right:[1,1,1],extras:['RH pinky E♭'],desc:'All six main fingers + the right-hand E♭ pinky key.'}],
-  4:[{label:'Standard E',left:[1,1,1],right:[1,1,0],extras:[],desc:'LH 1-2-3 + RH index and middle.'}],
-  5:[{label:'Standard F',left:[1,1,1],right:[1,0,0],extras:[],desc:'LH 1-2-3 + RH index.'}],
-  6:[{label:'Standard F♯',left:[1,1,1],right:[0,1,0],extras:[],desc:'LH 1-2-3 + RH middle.'}],
-  7:[{label:'Standard G',left:[1,1,1],right:[0,0,0],extras:[],desc:'LH 1-2-3 only.'}],
-  8:[{label:'Standard A♭',left:[1,1,1],right:[0,0,0],extras:['LH pinky G♯'],desc:'LH 1-2-3 + left-pinky G♯/A♭ key.'}],
-  9:[{label:'Standard A',left:[1,1,0],right:[0,0,0],extras:[],desc:'LH index + middle.'}],
+  2:[{label:'Main keys',left:[1,1,1],right:[1,1,1],extras:[],desc:'All six main fingers down. No octave key in this register.'}],
+  3:[{label:'Main keys',left:[1,1,1],right:[1,1,1],extras:['RH pinky · upper touch'],desc:'All six main fingers and the upper of the two right-pinky touches.'}],
+  4:[{label:'Main keys',left:[1,1,1],right:[1,1,0],extras:[],desc:'LH 1-2-3 + RH index and middle.'}],
+  5:[{label:'Main keys',left:[1,1,1],right:[1,0,0],extras:[],desc:'LH 1-2-3 + RH index.'}],
+  6:[{label:'Main keys',left:[1,1,1],right:[0,1,0],extras:[],desc:'LH 1-2-3 + RH middle.'}],
+  7:[{label:'Main keys',left:[1,1,1],right:[0,0,0],extras:[],desc:'LH 1-2-3 only.'}],
+  8:[{label:'Main keys',left:[1,1,1],right:[0,0,0],extras:['LH pinky · upper spatula'],desc:'Left index, middle and ring plus the upper left-pinky spatula.'}],
+  9:[{label:'Main keys',left:[1,1,0],right:[0,0,0],extras:[],desc:'LH index + middle.'}],
   10:[
-    {label:'Bis B♭',left:[1,0,0],right:[0,0,0],extras:['Bis key'],desc:'LH index closes B and the small bis key together. Usually the smoothest B♭ for scalar playing.'},
-    {label:'Side B♭',left:[1,1,0],right:[0,0,0],extras:['RH side B♭'],desc:'A fingering + right-hand side B♭. Useful around B/B♭.'},
-    {label:'1+1 B♭',left:[1,0,0],right:[1,0,0],extras:[],desc:'LH index + RH index. Convenient in some passages; intonation varies by horn.'}
+    {label:'Bis key',left:[1,0,0],right:[0,0,0],extras:['Bis key'],desc:'Cover the top left pearl and the small bis button just below it with the left index.'},
+    {label:'Lowest side key',left:[1,1,0],right:[0,0,0],extras:['Lowest right side key'],desc:'Hold left index and middle. Press the lowest right side key with the side of your right index.'},
+    {label:'Two index fingers',left:[1,0,0],right:[1,0,0],extras:[],desc:'LH index + RH index. Convenient in some passages; intonation varies by horn.'}
   ],
-  11:[{label:'Standard B',left:[1,0,0],right:[0,0,0],extras:[],desc:'LH index only.'}],
+  11:[{label:'Main keys',left:[1,0,0],right:[0,0,0],extras:[],desc:'LH index only.'}],
   0:[
-    {label:'Standard C',left:[0,1,0],right:[0,0,0],extras:[],desc:'LH middle finger only.'},
-    {label:'Side C',left:[1,0,0],right:[0,0,0],extras:['RH side C'],desc:'B fingering + side C key. Useful for B↔C.'}
+    {label:'Main keys',left:[0,1,0],right:[0,0,0],extras:[],desc:'LH middle finger only.'},
+    {label:'Middle side key',left:[1,0,0],right:[0,0,0],extras:['Middle right side key'],desc:'Hold the left index. Press the middle right side key with the side of your right index.'}
   ],
-  1:[{label:'Standard C♯',left:[0,0,0],right:[0,0,0],extras:[],desc:'Open fingering in this register.'}]
+  1:[{label:'Main keys',left:[0,0,0],right:[0,0,0],extras:[],desc:'Open fingering in this register.'}]
 };
 
 const TUNES = {
@@ -331,7 +361,8 @@ const TUNES = {
       {id:'gesture',name:'4 · Equinox-world gesture',desc:'A simple vocabulary cell: not the composed head, but immediately in its sound-world.',notes:['C','Eb','F','G','F','Eb','C'],hold:430},
       {id:'blue',name:'5 · Blues hinge',desc:'Install the color note F → G♭ → G and reverse it.',notes:['F','Gb','G','Gb','F','F','Gb','G'],hold:560},
       {id:'vocab',name:'6 · Full six-note vocabulary',desc:'C minor blues vocabulary and back.',notes:['C','Eb','F','Gb','G','Bb','G','Gb','F','Eb','C'],hold:410},
-      {id:'improv',name:'7 · 30-second response',desc:'Improvise freely; stay mostly inside the six-note vocabulary.',mode:'improv',duration:30000,allowed:BLUES('C')}
+      {id:'improv',name:'7 · 30-second response',desc:'Improvise freely; stay mostly inside the six-note vocabulary.',mode:'improv',duration:30000,allowed:BLUES('C')},
+      {id:'changes',name:'8 · Chord changes play-along',desc:'Play G3, A♭3 and E♭3 through the 12-bar minor blues. Follow the fingers on each beat.',mode:'play-along'}
     ]
   },
   mrpc:{
@@ -564,7 +595,7 @@ function renderExercises(){
     const d=document.createElement('button');d.type='button';
     d.className='ex'+(i===exIndex?' active':'')+(done?' done':'');
     d.innerHTML=`<b>${ex.name}</b><small>${ex.desc}</small>`;
-    d.onclick=()=>selectExercise(i);
+    d.onclick=()=>{selectExercise(i);if(ex.mode==='play-along')$('equinoxDrill').scrollIntoView({block:'start'});};
     $('exerciseList').appendChild(d);
   });
   const n=EX().filter(x=>completed[`${tuneId}:${x.id}`]).length;
@@ -602,15 +633,15 @@ function renderTarget(){
   $('skipBtn').hidden=!!mode;
   if(currentExercise().mode==='form'){
     const p=running?formPosition():null, sec=p?p.sec:currentExercise().sections[0];
-    $('writtenTarget').textContent=`${sec.label} · tenor written ${fmt(writtenName(PC[n]))}`;
+    $('writtenTarget').textContent=`${sec.label} · ${fmtNote(refMidiFor(n))}`;
   } else {
-    $('writtenTarget').textContent=`Tenor written ${fmt(writtenName(PC[n]))} · sounds ${fmtNote(refMidiFor(n))}`;
+    $('writtenTarget').textContent=`Concert ${fmtNote(refMidiFor(n))}`;
   }
   renderFingering();
 }
 
 function renderFingering(){
-  const wpc=(targetPc()+2)%12, variants=FINGERINGS[wpc] || [];
+  const variants=tenorVariants(targetName());
   if(!variants.length)return;
   variantIndex=Math.min(variantIndex,variants.length-1);
   const v=variants[variantIndex];
@@ -654,7 +685,7 @@ function prepNoteLink(note,index){
   return `<li><a href="#prep-note-${PC[note]}">${index==null?'':`<small>${index+1}</small>`}${fmt(note)}</a></li>`;
 }
 function fingerMove(from,to){
-  const a=FINGERINGS[(PC[from]+2)%12][0], b=FINGERINGS[(PC[to]+2)%12][0];
+  const a=tenorVariants(from)[0], b=tenorVariants(to)[0];
   const release=[],press=[];
   [['left','L'],['right','R']].forEach(([hand,label])=>{
     a[hand].forEach((held,i)=>{if(held&&!b[hand][i])release.push(label+(i+1));if(!held&&b[hand][i])press.push(label+(i+1));});
@@ -673,6 +704,7 @@ function prepHandText(v){
   }).join(' · ');
 }
 function renderPreparation(){
+  if(currentExercise().mode==='play-along')return;
   const ex=currentExercise(), notes=preparationNotes(ex), mode=ex.mode||'sequence';
   $('prepTitle').textContent=`${tune().name} · ${ex.name.replace(/^\d+\s*·\s*/, '')}`;
   let metrics=[], rehearsal=[], grading='';
@@ -705,15 +737,32 @@ function renderPreparation(){
   $('prepGrading').textContent=grading;
   $('prepMovementBlock').hidden=mode!=='sequence';
   $('prepMoves').innerHTML=mode==='sequence'?ex.notes.slice(1).map((note,i)=>`<li><b>${fmt(ex.notes[i])} → ${fmt(note)}</b><br>${fingerMove(ex.notes[i],note)}.</li>`).join(''):'';
-  const writtenSpellings=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
   $('prepAtlas').innerHTML=notes.map(note=>{
-    const wpc=(PC[note]+2)%12, octave=Math.floor((refMidiFor(note)+14)/12)-1;
-    return `<article id="prep-note-${PC[note]}" class="prep-note"><div class="note-label">Concert pitch</div><h4>${fmt(note)}</h4><div class="prep-written">Tenor written ${fmt(writtenSpellings[wpc])}${octave} · sounds ${fmt(note)}3</div>${FINGERINGS[wpc].map((v,i)=>`<section class="prep-variant"><h5>${i?'Alternative: ':''}${v.label}</h5>${prepVariantDiagram(v)}<p>${prepHandText(v)}</p><span class="prep-extra">Octave key OFF</span>${v.extras.map(key=>`<span class="prep-extra">${key}</span>`).join('')}<p>${v.desc}</p></section>`).join('')}<button class="ghost prep-hear" data-note="${note}" type="button" aria-label="Hear concert ${fmt(note)}">▶ Hear ${fmt(note)}</button></article>`;
+    return `<article id="prep-note-${PC[note]}" class="prep-note"><div class="note-label">Concert pitch</div><h4>${fmt(note)}</h4><div class="prep-written">${fmtNote(refMidiFor(note))}</div>${tenorVariants(note).map((v,i)=>`<section class="prep-variant"><h5>${i?'Alternative: ':''}${v.label}</h5>${prepVariantDiagram(v)}<p>${prepHandText(v)}</p><span class="prep-extra">Octave key OFF</span>${v.extras.map(key=>`<span class="prep-extra">${key}</span>`).join('')}<p>${v.desc}</p></section>`).join('')}<button class="ghost prep-hear" data-note="${note}" type="button" aria-label="Hear concert ${fmt(note)}">▶ Hear ${fmt(note)}</button></article>`;
   }).join('');
   $('prepAtlas').querySelectorAll('.prep-hear').forEach(button=>button.onclick=()=>playReference(button.dataset.note));
 }
 
 function renderAll(){
+  const playAlong=currentExercise().mode==='play-along';
+  const url=new URL(location.href);
+  if(playAlong && url.searchParams.get('drill')!=='equinox'){
+    url.searchParams.set('drill','equinox');
+    history.replaceState(null,'',url);
+  }else if(!playAlong && url.searchParams.get('drill')==='equinox'){
+    url.searchParams.delete('drill');
+    history.replaceState(null,'',url);
+  }
+  $('equinoxDrill').hidden=!playAlong;
+  $('liveCoach').hidden=playAlong;
+  $('exercisePrep').hidden=playAlong;
+  if(playAlong){
+    $('audio').pause();
+    if(micOn)stopMic();
+    renderTuneInfo();renderExercises();renderCurriculum();
+    drill.draw();
+    return;
+  }
   renderTuneInfo();
   $('exerciseName').textContent=currentExercise().name;
   $('exerciseDesc').textContent=currentExercise().desc;
@@ -723,6 +772,7 @@ function renderAll(){
 }
 
 function resetExercise(start=false){
+  drill.reset();
   stopClick();stopExerciseClock();
   stepIndex=0;holdMs=0;variantIndex=0;running=start;stepErrors=[];allErrors=[];wrongFrames=0;totalFrames=0;
   improvStart = start && currentExercise().mode==='improv' ? performance.now() : 0;
@@ -813,7 +863,9 @@ async function startMic(){
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
       .catch(()=>navigator.mediaDevices.getUserMedia({audio:true}));
+    if(currentExercise().mode==='play-along'){stopMic();return;}
     audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();
+    if(currentExercise().mode==='play-along'){stopMic();return;}
     analyser=audioCtx.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=0;
     source=audioCtx.createMediaStreamSource(stream);source.connect(analyser);timeBuf=new Float32Array(analyser.fftSize);
     micOn=true;$('micDot').classList.add('on');$('micStatus').textContent='Mic live';$('micBtn').textContent='Stop microphone';
@@ -960,6 +1012,18 @@ $('audioFile').onchange=e=>{const f=e.target.files[0];if(f){$('audio').src=URL.c
 $('speed').oninput=e=>{$('speedVal').textContent=(+e.target.value).toFixed(2)+'×';$('audio').playbackRate=+e.target.value};
 window.addEventListener('beforeunload',()=>{stopClick();stopExerciseClock();if(stream)stream.getTracks().forEach(t=>t.stop())});
 
+const drill = createEquinoxDrill(
+  note => tenorVariants(note)[note === 'Ab' ? 1 : 0],
+  () => {
+    completed['equinox:changes']=true;
+    localStorage.setItem('coltraneCoachDone',JSON.stringify(completed));
+    renderExercises();
+  }
+);
+if(new URLSearchParams(location.search).get('drill')==='equinox'){
+  tuneId='equinox';
+  exIndex=EX().findIndex(ex=>ex.id==='changes');
+}
 setupTuneControls();
 renderAll();
 })();
