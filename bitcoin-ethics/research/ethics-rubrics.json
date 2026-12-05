@@ -1,0 +1,927 @@
+{
+  "version": "1.0",
+  "title": "The dormant-coin ethics benchmark",
+  "asOf": "2026-12-05",
+  "authorship": "Original analytical rubrics informed by the cited philosophical traditions. These applications are not endorsements by the philosophers.",
+  "methodology": {
+    "unit": "A specified proposal version, applied to a specified attack scenario and affected output class.",
+    "scale": "Ordinal 0–4 alignment with each criterion: 0 severe conflict, 1 substantial conflict, 2 mixed alignment, 3 strong alignment, 4 robust alignment under the stated assumptions.",
+    "unknown": "Use null and mark unknown when the proposal or available evidence does not determine the result. Missing evidence is not a 2.",
+    "notApplicable": "Mark a criterion not applicable only with a written reason; do not silently replace it with 4 or drop it from a total.",
+    "evidence": "Every score requires a proposal provision, source, inference, scenario assumption and confidence level. Distinguish a proposal's text from the analyst's implementation assumptions.",
+    "aggregation": "Keep the 33-criterion vector primary. No objective overall ethical ranking follows. If a lens mean is shown for navigation, label it an equal-weight descriptive index, retain the underlying scores and warnings, and never treat small decimal differences as meaningful.",
+    "vetoes": "The named objections are visible review warnings. They are not automatic global disqualifiers and must not be silently averaged away. A reader may separately choose them as personal dealbreakers.",
+    "uncertainty": "Use scenario changes and plausible score ranges where evidence is contested. Do not fabricate probabilities, utilities, attack dates, ownership, or the size of Satoshi's holdings.",
+    "comparability": "Separate output primitives, full migration packages, emergency freezes, recovery procedures and application-layer cooperation. A building block cannot earn credit for safeguards that exist only in a hypothetical package.",
+    "benefitAccounting": "Distinguish authorized owner control, mere signature validity, spendability, total welfare, market price, circulating supply, and the issuance cap. These are different outcomes.",
+    "counterfactual": "Compare feasible alternatives under the same assumed threat, deployment lead time and recovery evidence. Include both losses caused by intervention and losses permitted by inaction.",
+    "philosophicalScope": "These traditions disagree internally. Criteria are explicit interpretive choices, not a measurement of moral truth. Shared concerns can appear in several lenses without making the lenses interchangeable.",
+    "baselineAssumptions": [
+      "Dormancy alone does not establish abandonment, consent, death, loss, negligence, or a gift.",
+      "An exposed public key is a vulnerability condition, not evidence that a practical key-recovery attack currently exists.",
+      "After an effective key-recovery attack, possession of the compromised private key alone cannot distinguish the original controller from the attacker.",
+      "A recovery route must be assessed for the actual output class; do not assume early random keys possess later wallet metadata or precommitments.",
+      "A protocol-valid transfer and a morally authorized transfer can come apart.",
+      "A prospective rule does not undo confirmed theft; rollback and reassignment add separate harms and governance questions."
+    ]
+  },
+  "lenses": [
+    {
+      "id": "act_utilitarian",
+      "name": "Act utilitarianism",
+      "shortName": "Total welfare",
+      "thinkers": [
+        "Jeremy Bentham",
+        "J. S. Mill (with interpretive caution)"
+      ],
+      "question": "Which feasible decision produces the greatest expected well-being for everyone affected?",
+      "description": "Evaluate the particular decision and its full consequences, including future consequences. Count owners, heirs, active users, potential users and bystanders; coin price is not a welfare measure.",
+      "criteria": [
+        {
+          "id": "act_direct_welfare",
+          "name": "Direct welfare",
+          "question": "How does this decision change the well-being of the people directly exposed to theft, freezing or migration?",
+          "evidence": [
+            "Expected losses by affected group",
+            "Ability to use or recover funds",
+            "Migration and recovery costs"
+          ],
+          "anchors": {
+            "0": "Creates substantially greater expected personal harm than feasible alternatives, including preventable theft or permanent deprivation.",
+            "1": "Avoids some harm but imposes large, avoidable losses on affected people.",
+            "2": "Produces substantial benefits and harms; the balance is mixed under the stated welfare assumptions.",
+            "3": "Reduces expected harm for most affected people, with material residual losses explicitly included.",
+            "4": "Offers the strongest supported direct welfare outcome among feasible alternatives, counting each affected person's welfare impartially."
+          }
+        },
+        {
+          "id": "act_spillovers",
+          "name": "System-wide consequences",
+          "question": "What are the expected welfare effects beyond the directly affected outputs?",
+          "evidence": [
+            "Payment continuity",
+            "Market and confidence effects",
+            "Fork disruption",
+            "Security and attack incentives"
+          ],
+          "anchors": {
+            "0": "Predictably causes severe avoidable disruption or incentivizes widespread harm beyond the affected outputs.",
+            "1": "Addresses the immediate problem while creating large adverse spillovers.",
+            "2": "Has offsetting systemic gains and losses with no robust favorable balance.",
+            "3": "Improves expected continuity, trust and security with limited adverse spillovers.",
+            "4": "Has the strongest supported net systemic benefits, including long-term effects and costs borne outside current holders."
+          }
+        },
+        {
+          "id": "act_uncertainty",
+          "name": "Expected loss under uncertainty",
+          "question": "Does the decision use the available evidence to reduce expected harm while preserving useful options?",
+          "evidence": [
+            "Explicit attack scenarios",
+            "Timing and reversibility",
+            "Sensitivity to assumptions",
+            "Value of waiting or acting"
+          ],
+          "anchors": {
+            "0": "Commits to avoidable irreversible harm despite available evidence favoring a less harmful feasible course.",
+            "1": "Depends on a narrow forecast and exposes people to large foreseeable losses if it is wrong.",
+            "2": "Performs well in one plausible scenario but poorly in another, without a clear expected-welfare advantage.",
+            "3": "Retains useful options and performs favorably across the scenarios supported by the evidence.",
+            "4": "Best balances action, delay and reversibility on the stated evidence; remaining uncertainty is explicit and decision-relevant."
+          }
+        }
+      ],
+      "vetoes": [
+        "Treating an increase in existing holders' coin price as the entire social benefit.",
+        "Ignoring harms to absent owners or heirs because they cannot object.",
+        "Presenting invented attack probabilities or speculative price changes as measured welfare."
+      ],
+      "sources": [
+        {
+          "label": "Mill, Utilitarianism, Chapter V",
+          "url": "https://www.laits.utexas.edu/poltheory/mill/util/util.c05.html"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Consequentialism",
+          "url": "https://plato.stanford.edu/entries/consequentialism/"
+        }
+      ],
+      "caveat": "Mill's classification as an act or rule utilitarian is contested. This lens is an act-consequentialist application, not a claim that Mill would select a particular BIP. Distribution matters here through its effects on welfare."
+    },
+    {
+      "id": "rule_consequentialist",
+      "name": "Rule consequentialism",
+      "shortName": "Rules that work",
+      "thinkers": [
+        "Brad Hooker",
+        "Rule-consequentialist tradition"
+      ],
+      "question": "What publicly understood rule would have the best consequences if generally accepted?",
+      "description": "Assess the consequences of an accepted system of rules, rather than making an exception for the appealing outcome of this one case. Both this lens and act utilitarianism can count long-term effects.",
+      "criteria": [
+        {
+          "id": "rule_general_acceptance",
+          "name": "General acceptance",
+          "question": "Would people be better off if this rule governed comparable cryptographic failures?",
+          "evidence": [
+            "General trigger conditions",
+            "Coverage of comparable outputs",
+            "Consequences of repeated application"
+          ],
+          "anchors": {
+            "0": "General acceptance would predictably expose users to severe avoidable harm.",
+            "1": "Works only because this case is treated as exceptional; repeated use would undermine security or welfare.",
+            "2": "Offers a plausible general rule but its recurring benefits and costs remain substantially mixed.",
+            "3": "The general rule improves security and welfare across plausible comparable failures.",
+            "4": "General acceptance produces robust benefits across comparable cases without relying on favored owners or convenient exceptions."
+          }
+        },
+        {
+          "id": "rule_reliance",
+          "name": "Reliable expectations",
+          "question": "Does the rule sustain beneficial reliance on Bitcoin's ownership and change processes?",
+          "evidence": [
+            "Prospective notice",
+            "Stable eligibility",
+            "Scope of emergency powers",
+            "Effect on custody and inheritance planning"
+          ],
+          "anchors": {
+            "0": "Makes ordinary reliance on ownership or announced rules unsafe without compensating general benefits.",
+            "1": "Introduces substantial avoidable surprise or an expansive precedent for future deprivation.",
+            "2": "Protects some established expectations while materially unsettling others.",
+            "3": "Makes necessary changes predictably and limits the damage to legitimate reliance.",
+            "4": "Provides a durable, intelligible rule for ownership and emergencies that supports planning across generations of users."
+          }
+        },
+        {
+          "id": "rule_adoption_costs",
+          "name": "Acceptance and incentives",
+          "question": "Can the rule be learned, followed and enforced with beneficial incentives?",
+          "evidence": [
+            "Complexity",
+            "Coordination and compliance burdens",
+            "Strategic delay or attack incentives",
+            "Enforcement requirements"
+          ],
+          "anchors": {
+            "0": "General acceptance requires infeasible coordination or rewards conduct that defeats the rule's beneficial purpose.",
+            "1": "Creates high compliance costs or strong incentives to evade, delay or exploit the transition.",
+            "2": "Has workable incentives for some users but substantial coordination or compliance problems.",
+            "3": "Is broadly understandable and feasible, with manageable transition costs and incentives.",
+            "4": "Combines credible adoption, low avoidable compliance costs and incentives that sustain the rule's beneficial operation."
+          }
+        }
+      ],
+      "vetoes": [
+        "A one-off exception justified only by the wealth or identity of the targeted holders.",
+        "An emergency precedent whose recurring costs are omitted from the analysis.",
+        "Assuming that a technically specified rule will be universally accepted at no cost."
+      ],
+      "sources": [
+        {
+          "label": "Brad Hooker, Rule Consequentialism, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/consequentialism-rule/"
+        }
+      ],
+      "caveat": "Rule consequentialism is not simply act utilitarianism with a longer time horizon. The object of assessment is the expected consequence of general acceptance of rules, including acceptance costs."
+    },
+    {
+      "id": "locke",
+      "name": "Lockean property and trust",
+      "shortName": "Locke",
+      "thinkers": [
+        "John Locke"
+      ],
+      "question": "Does collective protection preserve legitimate property under a limited, publicly justified authority?",
+      "description": "Treat acquired property as a continuing claim and protective power as a trust with limits. Evaluate both predation and unjustified deprivation; inactivity in durable money is not evidence of spoilage.",
+      "criteria": [
+        {
+          "id": "locke_title",
+          "name": "Continuity of title",
+          "question": "Does the rule respect claims arising from legitimate acquisition despite dormancy or compromised authentication?",
+          "evidence": [
+            "Treatment of dormant outputs",
+            "Evidence of authorized transfer",
+            "Treatment of heirs",
+            "Ownership assumptions"
+          ],
+          "anchors": {
+            "0": "Treats dormancy, conjectured identity or an attacker's forged authority as sufficient to extinguish an existing claim.",
+            "1": "Allows substantial avoidable loss of legitimate claims with only weak justification.",
+            "2": "Preserves some claims but imposes significant losses or leaves comparable claims unprotected.",
+            "3": "Protects continuing title with narrow, justified limits and a credible route to owner control where feasible.",
+            "4": "Robustly preserves legitimate claims, inheritance and authorized transfer across the affected output classes."
+          }
+        },
+        {
+          "id": "locke_limited_authority",
+          "name": "Limited protective authority",
+          "question": "Is the intervention a general, accountable exercise of protective authority rather than an arbitrary taking?",
+          "evidence": [
+            "Public scope",
+            "Authority and consent claims",
+            "Notice",
+            "Limits on discretion"
+          ],
+          "anchors": {
+            "0": "Authorizes arbitrary deprivation for the advantage of those controlling the rule.",
+            "1": "Concentrates broad taking powers with little public justification or limitation.",
+            "2": "Uses general rules but leaves substantial questions about authority, notice or discretion.",
+            "3": "Sets clear limits and public reasons, with meaningful opportunities to assess or contest the intervention.",
+            "4": "Exercises a narrowly justified protective trust under general, prospective and accountable rules."
+          }
+        },
+        {
+          "id": "locke_proportional_preservation",
+          "name": "Proportionate preservation",
+          "question": "Is any restriction necessary and proportionate to protecting people's rights and property?",
+          "evidence": [
+            "Threat evidence",
+            "Less restrictive alternatives",
+            "Duration",
+            "Recovery feasibility"
+          ],
+          "anchors": {
+            "0": "Imposes severe property loss where a feasible, materially less restrictive protective option exists.",
+            "1": "Protects some property through avoidable or excessive deprivation of other legitimate owners.",
+            "2": "Addresses a real protective need but necessity or proportionality remains substantially disputed.",
+            "3": "Uses a narrow protective measure with substantiated need and limited collateral deprivation.",
+            "4": "Protects threatened rights with the least avoidable impairment feasible, including the claims of absent owners."
+          }
+        }
+      ],
+      "vetoes": [
+        "Inferring abandonment or a gift from an old coin's inactivity.",
+        "Calling durable unspent money waste solely because it has not circulated.",
+        "Using protective authority primarily to enrich the rule-makers."
+      ],
+      "sources": [
+        {
+          "label": "Locke, Second Treatise of Government",
+          "url": "https://nlnrac.org/earlymodern/locke/documents/second-treatise.html"
+        }
+      ],
+      "caveat": "Locke's political theory does not supply an automatic Bitcoin governance mechanism. His treatment of durable money makes a simple dormancy-equals-spoilage argument particularly weak; legitimate ownership is still an assumption requiring care."
+    },
+    {
+      "id": "nozick",
+      "name": "Historical entitlement",
+      "shortName": "Nozick",
+      "thinkers": [
+        "Robert Nozick"
+      ],
+      "question": "Can each change in holdings be justified by acquisition, voluntary transfer or evidence-based rectification?",
+      "description": "Follow the history of claims rather than selecting a desired distribution. A valid signature is evidence within a mechanism; after compromise it need not establish a morally authorized transfer.",
+      "criteria": [
+        {
+          "id": "nozick_acquisition",
+          "name": "Historical title",
+          "question": "Does the proposal preserve the entitlement of those who legitimately acquired the coins?",
+          "evidence": [
+            "History of acquisition",
+            "Treatment of key compromise",
+            "Identity-neutral eligibility",
+            "Continuity of claims"
+          ],
+          "anchors": {
+            "0": "Confers entitlement on a breaker or eliminates original claims merely because the coins are old or inconvenient.",
+            "1": "Permits substantial avoidable destruction of historically justified claims.",
+            "2": "Preserves the historical claim in some respects but substantially compromises its exercise or security.",
+            "3": "Protects original entitlement with limited, explicitly acknowledged residual risks.",
+            "4": "Maintains legitimate historical entitlement and distinguishes it from mere ability to produce a compromised witness."
+          }
+        },
+        {
+          "id": "nozick_voluntary_transfer",
+          "name": "Voluntary transfer",
+          "question": "Does movement or reassignment depend on an entitled owner's authorization?",
+          "evidence": [
+            "Consent mechanism",
+            "Alternative owner witnesses",
+            "Mandatory reassignment",
+            "Practical coercion"
+          ],
+          "anchors": {
+            "0": "Transfers control to others without a legitimate owner's authorization or a defensible rectification basis.",
+            "1": "Makes nonconsensual transfer or permanent owner exclusion a central expected result.",
+            "2": "Preserves some voluntary choices while imposing material restrictions or risking unauthorized transfers.",
+            "3": "Supports voluntary owner action with narrow constraints that reduce competing violations.",
+            "4": "Respects authorized choice across affected owners and supplies no route for third parties to appropriate their holdings."
+          }
+        },
+        {
+          "id": "nozick_rectification",
+          "name": "Rectification discipline",
+          "question": "Are corrective transfers tied to demonstrated wrongs and legitimate claimants rather than a preferred distribution?",
+          "evidence": [
+            "Evidence standard",
+            "Claimant authentication",
+            "Treatment of downstream recipients",
+            "Limits on redistribution"
+          ],
+          "anchors": {
+            "0": "Uses recovery or fairness language to assign holdings by power, convenience or a preferred wealth pattern.",
+            "1": "Claims rectification while using weak evidence or broad reassignment unrelated to demonstrated wrongs.",
+            "2": "Limits corrective action but leaves significant uncertainty about victims, claims or collateral dispossession.",
+            "3": "Requires credible claimant evidence and narrowly limits corrective transfers; residual uncertainty is explicit.",
+            "4": "Either avoids redistributive correction or confines it to well-supported rectification with safeguards against new injustice."
+          }
+        }
+      ],
+      "vetoes": [
+        "Equating possession of a stolen or reconstructed secret with entitlement.",
+        "Redistributing because the original owner is presumed too wealthy.",
+        "Treating a possible gift or possible abandonment as an actual voluntary transfer."
+      ],
+      "sources": [
+        {
+          "label": "Nozick, Anarchy, State, and Utopia: entitlement theory excerpt",
+          "url": "https://philosophyandlaw.org/NozickExcerpt.html"
+        }
+      ],
+      "caveat": "A high score for avoiding arbitrary rectification does not excuse failure to preserve title; inspect all three criteria. Nozick's account does not mechanically resolve conflicts between preventing theft and restricting an owner's use."
+    },
+    {
+      "id": "kant",
+      "name": "Kantian duties and agency",
+      "shortName": "Kant",
+      "thinkers": [
+        "Immanuel Kant"
+      ],
+      "question": "Can the rule respect each affected person as an agent under a publicly defensible universal principle?",
+      "description": "Assess the maxim embodied in the rule, its treatment of agency and its use of people as means. Equal syntax or a good price outcome is insufficient by itself.",
+      "criteria": [
+        {
+          "id": "kant_universal_rule",
+          "name": "Universalizable principle",
+          "question": "Can the underlying principle be consistently applied to comparable agents and failures?",
+          "evidence": [
+            "Stated maxim",
+            "Symmetric eligibility",
+            "Exceptions",
+            "Consistency across own and others' holdings"
+          ],
+          "anchors": {
+            "0": "Relies on an exception that its proponents could not consistently permit for comparable holdings of their own.",
+            "1": "Uses an opportunistic principle with material contradictions or favored exceptions.",
+            "2": "States a general principle but leaves major tensions in its application unresolved.",
+            "3": "Applies a coherent principle symmetrically, with explicit justification for relevant distinctions.",
+            "4": "Provides a coherent, public and consistently applicable principle compatible with the agency of all affected persons."
+          }
+        },
+        {
+          "id": "kant_authorization",
+          "name": "Respect for agency",
+          "question": "Does the rule preserve meaningful authorization and choice where they remain possible?",
+          "evidence": [
+            "Consent",
+            "Owner authentication",
+            "Migration opportunity",
+            "Treatment of nonresponse"
+          ],
+          "anchors": {
+            "0": "Treats forged authority or another person's silence as affirmative consent to deprivation.",
+            "1": "Overrides available owner choice without a sufficiently general justification.",
+            "2": "Preserves important choices but substantially limits agency or leaves authorization ambiguous.",
+            "3": "Supports meaningful owner choice and uses narrowly justified restrictions when authorization is compromised.",
+            "4": "Protects informed, effective agency and distinguishes technical capability from a person's actual authorization."
+          }
+        },
+        {
+          "id": "kant_persons_as_ends",
+          "name": "Persons as ends",
+          "question": "Are absent owners and other affected people treated as persons with claims rather than instruments for others' benefit?",
+          "evidence": [
+            "Justification for owner losses",
+            "Price or scarcity arguments",
+            "Consideration of heirs",
+            "Feasible safeguards"
+          ],
+          "anchors": {
+            "0": "Sacrifices a class of owners solely as a tool for price support, symbolism or others' convenience.",
+            "1": "Gives affected persons merely nominal consideration while using their loss to secure others' goals.",
+            "2": "Recognizes their claims but accepts substantial instrumental harm without adequate safeguards.",
+            "3": "Takes each affected person's claims seriously and constrains measures that benefit others at their expense.",
+            "4": "Builds safeguards around affected persons' agency and standing; no group is treated merely as a disposable input."
+          }
+        }
+      ],
+      "vetoes": [
+        "Explaining a permanent taking solely as good for everyone else's price.",
+        "Declaring silence to be consent when no informed choice was available.",
+        "Equating an anonymous, uniform rule with proof of Kantian legitimacy."
+      ],
+      "sources": [
+        {
+          "label": "Kant, Groundwork of the Metaphysics of Morals: excerpt",
+          "url": "https://web.stanford.edu/~jsabol/certainty/readings/kant_groundwork_short.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Kant's Moral Philosophy",
+          "url": "https://plato.stanford.edu/entries/kant-moral/"
+        }
+      ],
+      "caveat": "Universalizability is a substantive moral test, not a code-style test for identical treatment. This rubric judges rule design and public reasons, not the unknowable motives of individual developers."
+    },
+    {
+      "id": "scanlon",
+      "name": "Contractualism",
+      "shortName": "Scanlon",
+      "thinkers": [
+        "T. M. Scanlon"
+      ],
+      "question": "Could a person bearing the rule's burdens reasonably reject it in favor of a feasible alternative?",
+      "description": "Compare the strongest personal complaints against competing general principles. Many small gains do not automatically defeat one person's grave complaint.",
+      "criteria": [
+        {
+          "id": "scanlon_personal_complaints",
+          "name": "Strongest personal complaints",
+          "question": "How do the most serious individual objections compare with those against feasible alternatives?",
+          "evidence": [
+            "Worst affected owner",
+            "Victim of permitted theft",
+            "Heirs and incapacitated holders",
+            "Alternative burdens"
+          ],
+          "anchors": {
+            "0": "Imposes a grave avoidable personal burden to secure comparatively minor benefits for others.",
+            "1": "Leaves a substantially stronger individual complaint than a feasible competing rule.",
+            "2": "Produces serious opposing personal complaints with no clear comparative resolution.",
+            "3": "Reduces the strongest reasonably rejectable burdens while taking competing complaints seriously.",
+            "4": "Has the strongest supported justification to each burdened person among feasible alternatives, including those absent from debate."
+          }
+        },
+        {
+          "id": "scanlon_fair_opportunity",
+          "name": "Reasonable opportunity",
+          "question": "Could affected people reasonably have understood and met the rule's demands?",
+          "evidence": [
+            "Notice and accessibility",
+            "Wallet support",
+            "Incapacity and inheritance",
+            "Realistic costs and time"
+          ],
+          "anchors": {
+            "0": "Imposes irreversible loss for failing a demand that the affected person could not reasonably meet.",
+            "1": "Offers largely formal notice or compliance opportunities inaccessible to important affected groups.",
+            "2": "Provides meaningful opportunity for typical users but leaves serious predictable gaps.",
+            "3": "Provides realistic notice and means to comply, with accommodations for significant foreseeable obstacles.",
+            "4": "Makes demands reasonably avoidable across diverse circumstances and carefully limits penalties where compliance is not realistically available."
+          }
+        },
+        {
+          "id": "scanlon_reciprocity",
+          "name": "Mutually justifiable reasons",
+          "question": "Do the reasons address those bearing the costs rather than merely counting winners?",
+          "evidence": [
+            "Public reasons",
+            "Alternative comparison",
+            "Response to objections",
+            "Treatment of minority claims"
+          ],
+          "anchors": {
+            "0": "Answers serious personal objections only with majority preference or aggregate gains.",
+            "1": "Acknowledges objections but offers reasons that primarily presuppose the beneficiaries' privileged position.",
+            "2": "Offers reciprocal reasons but leaves major affected perspectives unanswered.",
+            "3": "Explains the rule to each affected position and answers the strongest opposing reasons.",
+            "4": "Provides transparent, reciprocal justification with explicit limits, fair alternatives and serious treatment of unresolved objections."
+          }
+        }
+      ],
+      "vetoes": [
+        "Adding many modest holder benefits to dismiss one owner's catastrophic avoidable loss without argument.",
+        "Treating a long deadline as fair regardless of incapacity, inheritance or unavailable tools.",
+        "Assuming absent people have no reasonable objection."
+      ],
+      "sources": [
+        {
+          "label": "Scanlon, Contractualism and Utilitarianism",
+          "url": "https://sites.pitt.edu/~mthompso/readings/scanlon_contractualism.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Contractualism",
+          "url": "https://plato.stanford.edu/entries/contractualism/"
+        }
+      ],
+      "caveat": "Reasonable rejection is not an individual veto over every disadvantage. The comparison concerns justifiable general principles and competing personal reasons, not simple unanimity or a tally of affected wallets."
+    },
+    {
+      "id": "rawls",
+      "name": "Justice as fairness",
+      "shortName": "Rawls",
+      "thinkers": [
+        "John Rawls"
+      ],
+      "question": "Would fair institutions protect basic standing, opportunity and the least advantaged without knowing whose wallet you will inherit?",
+      "description": "Use the original-position perspective as an institutional analogy. Separate protections for basic standing from fair opportunity and benefits to the least advantaged.",
+      "criteria": [
+        {
+          "id": "rawls_equal_standing",
+          "name": "Equal standing and liberties",
+          "question": "Does the rule preserve equal basic standing rather than bargaining away some participants' claims for aggregate gains?",
+          "evidence": [
+            "Identity-neutral rules",
+            "Basic agency and security",
+            "Access to challenge",
+            "Priority given to fundamental claims"
+          ],
+          "anchors": {
+            "0": "Subordinates an identifiable class of people and treats their basic standing as expendable.",
+            "1": "Creates substantial avoidable inequality in protection or participation.",
+            "2": "Maintains formal equality while leaving material threats to some participants' standing unresolved.",
+            "3": "Provides strong equal protection and avoids subordinating basic claims to aggregate benefits.",
+            "4": "Robustly preserves equal standing and meaningful agency across affected roles, with explicit safeguards for those with less power."
+          }
+        },
+        {
+          "id": "rawls_fair_opportunity",
+          "name": "Fair practical opportunity",
+          "question": "Can people with different resources and circumstances realistically access the protections?",
+          "evidence": [
+            "Fees and hardware",
+            "Wallet availability",
+            "Knowledge and accessibility",
+            "Custody and inheritance constraints"
+          ],
+          "anchors": {
+            "0": "Makes effective protection depend on advantages that predictably exclude the less resourced.",
+            "1": "Provides formal eligibility while leaving large, avoidable barriers to participation.",
+            "2": "Offers broad access but substantial unequal capacities still determine protection.",
+            "3": "Reduces major access barriers and gives disadvantaged users a realistic opportunity to protect claims.",
+            "4": "Makes effective access robust across resources, technical skill and foreseeable life circumstances."
+          }
+        },
+        {
+          "id": "rawls_least_advantaged",
+          "name": "Least-advantaged position",
+          "question": "Do the arrangements improve the prospects of the least advantaged affected people compared with feasible alternatives?",
+          "evidence": [
+            "Distribution of benefits and losses",
+            "Who is identified as least advantaged",
+            "Access costs",
+            "Dependents and nonholders"
+          ],
+          "anchors": {
+            "0": "Worsens the least advantaged position to benefit those already better placed.",
+            "1": "Protects privileged groups while leaving avoidable serious losses with those least able to bear them.",
+            "2": "Has mixed effects on the least advantaged, with gains offset by significant new burdens.",
+            "3": "Improves the position of the least advantaged affected people without sacrificing prior protections.",
+            "4": "Provides the strongest supported prospects for the least advantaged among feasible arrangements consistent with equal standing and opportunity."
+          }
+        }
+      ],
+      "vetoes": [
+        "Assuming the least advantaged are simply holders of the smallest on-chain balances.",
+        "Invoking the veil of ignorance to justify an otherwise arbitrary confiscation.",
+        "Trading basic standing for a higher aggregate score without acknowledging Rawls's ordering of principles."
+      ],
+      "sources": [
+        {
+          "label": "Rawls, A Theory of Justice: excerpt",
+          "url": "https://home.csulb.edu/~cwallis/382/readings/160/TheoryofJusticenormal.html"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: John Rawls",
+          "url": "https://plato.stanford.edu/entries/rawls/"
+        }
+      ],
+      "caveat": "Rawls's theory principally concerns society's basic structure. Applying it to a protocol is analogical; it neither guarantees unlimited existing Bitcoin wealth nor automatically licenses redistribution of it. The principles have priority relations that an arithmetic mean cannot preserve."
+    },
+    {
+      "id": "republican",
+      "name": "Freedom as non-domination",
+      "shortName": "Pettit",
+      "thinkers": [
+        "Philip Pettit",
+        "Republican tradition"
+      ],
+      "question": "Does the rule reduce dependence on uncontrolled power, including both cryptographic attackers and governors?",
+      "description": "Track who can arbitrarily interfere with another person's holdings. Predictable interference under genuinely controlled rules differs from dependence on someone else's unchecked goodwill.",
+      "criteria": [
+        {
+          "id": "republican_private_power",
+          "name": "Private domination",
+          "question": "How much uncontrolled power over owners does the rule leave with attackers, finders or custodians?",
+          "evidence": [
+            "Attack capability assumptions",
+            "Unilateral appropriation",
+            "Reliance on finder goodwill",
+            "Custodial dependence"
+          ],
+          "anchors": {
+            "0": "Leaves owners wholly exposed to a powerful actor's unchecked ability to appropriate or withhold their holdings.",
+            "1": "Reduces some exposure but leaves substantial dependence on another actor's discretionary restraint.",
+            "2": "Constrains private power in some cases while leaving major affected groups exposed.",
+            "3": "Substantially constrains arbitrary private interference with limited residual dependence.",
+            "4": "Robustly removes relevant private domination without merely transferring the same uncontrolled power to another actor."
+          }
+        },
+        {
+          "id": "republican_public_power",
+          "name": "Controlled governance",
+          "question": "Are emergency and recovery powers constrained by rules that affected people can control?",
+          "evidence": [
+            "Trigger discretion",
+            "Transparency",
+            "Separation of powers",
+            "Review or sunset",
+            "Conflict of interest"
+          ],
+          "anchors": {
+            "0": "Creates broad unchecked authority to freeze, reassign or selectively exempt holdings.",
+            "1": "Places significant discretionary power in actors whom affected people cannot effectively constrain.",
+            "2": "Limits authority formally but leaves major discretion or accountability gaps.",
+            "3": "Uses bounded public powers with meaningful constraints and accountable exercise.",
+            "4": "Makes intervention narrow, transparent and effectively controlled by those subject to it, with robust checks on arbitrary use."
+          }
+        },
+        {
+          "id": "republican_contestability",
+          "name": "Effective contestability",
+          "question": "Can people challenge mistakes and rules without relying on a governor's favor?",
+          "evidence": [
+            "Public reasons",
+            "Accessible review",
+            "Voice",
+            "Practical exit costs",
+            "Appeal feasibility"
+          ],
+          "anchors": {
+            "0": "Offers no effective way to challenge deprivation or arbitrary treatment.",
+            "1": "Offers only costly exit, symbolic voice or discretionary petitions.",
+            "2": "Provides some challenge mechanisms but important affected groups cannot realistically use them.",
+            "3": "Provides accessible reasons and meaningful opportunities to challenge and correct decisions.",
+            "4": "Makes contestation effective and inclusive while limiting new gatekeeper power and preserving predictable treatment."
+          }
+        }
+      ],
+      "vetoes": [
+        "Replacing an attacker's discretion with an equally unchecked recovery committee.",
+        "Treating the ability to fork at great personal cost as sufficient protection against all domination.",
+        "Counting an attacker's promise not to steal as equivalent to enforceable protection."
+      ],
+      "sources": [
+        {
+          "label": "Pettit, Republicanism: excerpt",
+          "url": "https://liberalarts.tamu.edu/pols/wp-content/uploads/sites/20/2021/04/Pettit-Republicanism.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Republicanism",
+          "url": "https://plato.stanford.edu/entries/republicanism/"
+        }
+      ],
+      "caveat": "Non-domination is not equivalent to the absence of every interference. A restriction can reduce domination, but its automatic execution does not by itself make the authority behind it legitimate."
+    },
+    {
+      "id": "virtue",
+      "name": "Virtue ethics and stewardship",
+      "shortName": "Aristotle",
+      "thinkers": [
+        "Aristotle",
+        "Contemporary virtue-ethics tradition"
+      ],
+      "question": "What would practically wise, just and honest stewards of this institution build?",
+      "description": "Examine the judgment and practices the proposal embodies and encourages: practical wisdom, candor, justice and stewardship. Technical bravado and fear can each displace sound judgment.",
+      "criteria": [
+        {
+          "id": "virtue_practical_wisdom",
+          "name": "Practical wisdom",
+          "question": "Does the response fit the actual circumstances with competent, proportionate judgment?",
+          "evidence": [
+            "Threat evidence",
+            "Feasible timing",
+            "Trade-off awareness",
+            "Review and adaptation"
+          ],
+          "anchors": {
+            "0": "Embodies reckless overreaction or complacency despite clear, relevant evidence of avoidable harm.",
+            "1": "Relies on slogans, wishful thinking or poorly matched responses to the actual circumstances.",
+            "2": "Recognizes important facts but handles major practical trade-offs unevenly.",
+            "3": "Shows proportionate, evidence-responsive judgment and acknowledges limits.",
+            "4": "Combines technical competence, measured urgency and adaptable judgment across the relevant human and institutional circumstances."
+          }
+        },
+        {
+          "id": "virtue_integrity",
+          "name": "Honesty and integrity",
+          "question": "Does the proposal describe its consequences, limits and beneficiaries candidly?",
+          "evidence": [
+            "Claims versus mechanism",
+            "Acknowledged losses",
+            "Conflict disclosure",
+            "Consistency of public reasons"
+          ],
+          "anchors": {
+            "0": "Materially misrepresents confiscation, theft, recovery capability or who benefits.",
+            "1": "Uses reassuring labels or selective evidence that obscure major harms or limitations.",
+            "2": "Is substantially candid but leaves material omissions or unresolved inconsistencies.",
+            "3": "Clearly states mechanisms, burdens and uncertainties and applies its public reasons consistently.",
+            "4": "Sets an unusually clear standard of candor, accountability and willingness to correct unsupported claims."
+          }
+        },
+        {
+          "id": "virtue_stewardship",
+          "name": "Just stewardship",
+          "question": "Does the design cultivate fair, trustworthy practices that sustain the institution and its people?",
+          "evidence": [
+            "Treatment of vulnerable claims",
+            "Responsibility for transition",
+            "Long-term practice",
+            "Avoidance of factional favoritism"
+          ],
+          "anchors": {
+            "0": "Encourages opportunism, predation or factional enrichment at others' expense.",
+            "1": "Protects the institution's appearance or powerful members while neglecting foreseeable harm to others.",
+            "2": "Shows responsibility in some respects but leaves significant stewardship failures.",
+            "3": "Promotes fair treatment and responsible continuity while acknowledging unavoidable losses.",
+            "4": "Embodies durable practices of justice, responsibility and care for participants across generations."
+          }
+        }
+      ],
+      "vetoes": [
+        "Describing theft as a harmless supply event while concealing the victim's loss.",
+        "Advertising a recovery method for an output class it cannot authenticate.",
+        "Inferring a developer's personal virtue or vice from disagreement over a difficult proposal."
+      ],
+      "sources": [
+        {
+          "label": "Aristotle, Nicomachean Ethics, Book VI",
+          "url": "https://classics.mit.edu/Aristotle/nicomachaen.6.vi.html"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Virtue Ethics",
+          "url": "https://plato.stanford.edu/entries/ethics-virtue/"
+        }
+      ],
+      "caveat": "The scores describe institutional practices and publicly available reasons. They are not character judgments about authors, and Aristotle supplies no mechanical scoring formula for protocol upgrades."
+    },
+    {
+      "id": "care",
+      "name": "Ethics of care",
+      "shortName": "Care",
+      "thinkers": [
+        "Carol Gilligan",
+        "Joan Tronto",
+        "Eva Feder Kittay"
+      ],
+      "question": "Who depends on these claims, whose needs are overlooked, and what competent support will they receive?",
+      "description": "Follow relationships, dependency and vulnerability rather than imagining every owner as an always-online expert. Evaluate practical care and responsiveness as well as formal eligibility.",
+      "criteria": [
+        {
+          "id": "care_attentiveness",
+          "name": "Attentiveness to dependence",
+          "question": "Does the proposal recognize the concrete situations of people who cannot readily act?",
+          "evidence": [
+            "Illness and incapacity",
+            "Heirs and caregivers",
+            "Language and access",
+            "Custodial relationships"
+          ],
+          "anchors": {
+            "0": "Dismisses absent or dependent people as irrelevant, negligent or ownerless without evidence.",
+            "1": "Recognizes only active, technically capable owners and overlooks predictable dependencies.",
+            "2": "Acknowledges vulnerable groups but only partly incorporates their circumstances.",
+            "3": "Identifies major dependencies and designs meaningful accommodations around them.",
+            "4": "Systematically attends to diverse dependent relationships and makes their needs consequential in the design."
+          }
+        },
+        {
+          "id": "care_competent_support",
+          "name": "Competent support",
+          "question": "Does the design provide workable help rather than merely instructing people to migrate?",
+          "evidence": [
+            "Usable tools",
+            "Low-cost pathways",
+            "Support and outreach",
+            "Inheritance-compatible procedures"
+          ],
+          "anchors": {
+            "0": "Requires vulnerable people to act without a feasible means and imposes severe loss when they cannot.",
+            "1": "Provides advice or formal windows with little practical support.",
+            "2": "Provides useful support for common cases but leaves substantial foreseeable needs unmet.",
+            "3": "Supplies practical, accessible assistance for most affected circumstances.",
+            "4": "Provides competent and realistic support across affected groups, with explicit limits where no authenticating evidence exists."
+          }
+        },
+        {
+          "id": "care_responsiveness",
+          "name": "Responsive repair",
+          "question": "Can the process learn from affected people and respond to harms without creating new dependency or abuse?",
+          "evidence": [
+            "Feedback mechanisms",
+            "Error correction",
+            "Sensitive evidence handling",
+            "Burden on caregivers"
+          ],
+          "anchors": {
+            "0": "Makes avoidable harms irreversible and disregards the accounts of those affected.",
+            "1": "Provides no meaningful response to predictable failures beyond discretionary charity.",
+            "2": "Allows some feedback or remedy but imposes significant access, dignity or dependency costs.",
+            "3": "Provides accessible feedback and bounded remedies while respecting dignity and privacy.",
+            "4": "Builds sustained, competent responsiveness into the process without making claimants dependent on unchecked benefactors."
+          }
+        }
+      ],
+      "vetoes": [
+        "Treating failure to migrate as proof of indifference despite illness, death or inheritance.",
+        "Calling a technically impossible recovery promise a compassionate solution.",
+        "Requiring vulnerable claimants to surrender unnecessary personal information or accept arbitrary patronage."
+      ],
+      "sources": [
+        {
+          "label": "Internet Encyclopedia of Philosophy: Care Ethics",
+          "url": "https://iep.utm.edu/care-ethics/"
+        },
+        {
+          "label": "Tronto, An Ethic of Care, Moral Boundaries",
+          "url": "https://doi.org/10.4324/9781003070672-8"
+        }
+      ],
+      "caveat": "Care can justify protective action and oppose abandonment, but it cannot create missing cryptographic evidence. A promise of humane recovery must be tested for both technical feasibility and its treatment of actual people."
+    },
+    {
+      "id": "egalitarian",
+      "name": "Egalitarian perspectives",
+      "shortName": "Equality",
+      "thinkers": [
+        "Elizabeth Anderson",
+        "Distributive egalitarian traditions"
+      ],
+      "question": "Who bears the transition's losses, who receives its windfalls, and can participants stand as equals?",
+      "description": "Keep the distribution of burdens distinct from equal opportunity and equal standing. A policy can reduce one inequality while worsening another; neither a uniform burn nor a uniform deadline proves fairness.",
+      "criteria": [
+        {
+          "id": "egalitarian_burdens",
+          "name": "Distribution of burdens",
+          "question": "Does the proposal avoid concentrating preventable losses on people least able to bear them or windfalls on the already powerful?",
+          "evidence": [
+            "Losses by capacity and position",
+            "Breaker concentration",
+            "Incumbent benefits",
+            "Who pays for migration"
+          ],
+          "anchors": {
+            "0": "Predictably shifts severe preventable losses downward and windfalls toward already advantaged actors.",
+            "1": "Creates substantial avoidable inequality in burdens or captures benefits for privileged groups.",
+            "2": "Has materially mixed distributional effects without a clear equality advantage.",
+            "3": "Reduces major unjustified inequalities in burdens and windfalls.",
+            "4": "Distributes unavoidable burdens fairly and robustly prevents concentrated capture without merely leveling people down."
+          }
+        },
+        {
+          "id": "egalitarian_effective_access",
+          "name": "Equal effective access",
+          "question": "Does protection depend on wealth, expertise or institutional access beyond what is necessary?",
+          "evidence": [
+            "Hardware and fee costs",
+            "Wallet support",
+            "Recovery proof availability",
+            "Procedural access"
+          ],
+          "anchors": {
+            "0": "Reserves effective protection for a wealthy or technically privileged minority.",
+            "1": "Offers formal equal treatment while leaving large avoidable access barriers.",
+            "2": "Provides meaningful access for many but leaves substantial unequal capacities unaddressed.",
+            "3": "Reduces major access inequalities and offers usable protection to less advantaged participants.",
+            "4": "Makes effective protection broadly accessible and justifies any remaining distinctions by relevant necessity."
+          }
+        },
+        {
+          "id": "egalitarian_equal_standing",
+          "name": "Equal standing",
+          "question": "Does the arrangement prevent some groups from becoming subordinate to powerful gatekeepers or stigmatized classes?",
+          "evidence": [
+            "Status of claimants",
+            "Control of recovery",
+            "Stigma and humiliation",
+            "Participation and voice"
+          ],
+          "anchors": {
+            "0": "Creates entrenched superior and inferior classes with discretionary power over the latter's claims.",
+            "1": "Requires disadvantaged participants to depend on privileged actors' favor or endure avoidable humiliation.",
+            "2": "Protects formal standing while leaving material subordination or exclusion.",
+            "3": "Supports equal standing with bounded gatekeepers and meaningful participation.",
+            "4": "Allows participants to relate as equals, contest decisions and claim protection without arbitrary dependence or degrading treatment."
+          }
+        }
+      ],
+      "vetoes": [
+        "Assuming that making some owners poorer necessarily makes the arrangement just.",
+        "Treating present large holders as the only people whose financial losses matter.",
+        "Equating identical deadlines with equal opportunity despite unequal practical capacity."
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Egalitarianism",
+          "url": "https://plato.stanford.edu/entries/egalitarianism/"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Equality",
+          "url": "https://plato.stanford.edu/entries/equality/"
+        }
+      ],
+      "caveat": "Distributive and relational egalitarians can disagree. This deliberately exposes three dimensions rather than claiming a unified egalitarian verdict; dormancy is not a reliable proxy for wealth, disadvantage or responsibility."
+    }
+  ]
+}

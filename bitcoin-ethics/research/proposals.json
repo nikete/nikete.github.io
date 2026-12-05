@@ -1,0 +1,1528 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-05",
+  "title": "Bitcoin cryptographic migration: proposal corpus",
+  "methodology": {
+    "description": "Primary-source catalog of authored proposals and explicitly defined comparators. Features describe mechanisms; philosophical scores are separate judgments.",
+    "comparisonRule": "Compare complete policies to complete policies. An output type or proof transport can appear in many policy packages; it is not a substitute for a migration timetable or entitlement rule.",
+    "scopeBoundary": "The central hard case is an untouched early P2PK reward, exposed public key, no retained independent recovery secret, and no pre-break commitment. Recovery results for BIP32 wallets cannot be silently transferred to that case.",
+    "codingPolicy": "Feature values are categorical analyst interpretations. True identityNeutral means no personal attribution rule; it does not mean equal practical burdens. NonRedistribution does not mean no economic redistribution through theft, fees or scarcity.",
+    "timingRule": "The long-notice, imminent-threat and post-break scenarios must preserve each proposal's actual schedule. A five-year sunset does not stop an attack next month. An accelerated emergency variant must be named separately.",
+    "evidenceRules": [
+      "Draft status is not activation or endorsement.",
+      "No general ECC break is assumed to have been publicly demonstrated as of the catalog date.",
+      "Unmoved is not synonymous with lost, abandoned, Satoshi-owned, or recoverable.",
+      "Implementation-dependent claims require stated assumptions; a prototype does not earn completed-protocol guarantees."
+    ],
+    "notableNonEquivalences": [
+      "BIP360 does not itself add PQ signatures.",
+      "BIP361 is not the permanent-freeze comparator.",
+      "Hourglass limits throughput, not attacker knowledge.",
+      "Commit/reveal does not create a recovery secret.",
+      "A rollback restores ledger history, not private-key secrecy.",
+      "Recirculating already issued coins does not increase issuance beyond the supply rule."
+    ],
+    "provenance": "GitHub file revisions pinned where retrievable. QRAMP is limited to the original mailing-list proposal because its linked file is unavailable. Article/discussion snapshots carry an as-of date without an invented revision hash."
+  },
+  "proposals": [
+    {
+      "id": "bip360",
+      "title": "BIP 360: Pay-to-Merkle-Root",
+      "shortTitle": "BIP 360 · P2MR",
+      "kind": "BIP",
+      "number": 360,
+      "status": "Draft specification; not an activated rule",
+      "authors": [
+        "Hunter Beast",
+        "Ethan Heilman",
+        "Isabel Foxen Duke"
+      ],
+      "date": "2024-12-18",
+      "dateMeaning": "BIP assignment",
+      "scope": "output",
+      "comparisonGroup": "component",
+      "standalone": false,
+      "summary": "A Taproot-like output without a key-spending path. An exposure-reduction building block; it leaves the treatment of old coins open.",
+      "mechanism": [
+        "Commit to a script-tree root instead of exposing a Taproot output key.",
+        "Use script spending; add post-quantum signatures separately if adopted."
+      ],
+      "legacyP2PK": "No automatic protection or rescue. Holders must move before an attacker can spend.",
+      "requires": [
+        "Consensus activation and wallet support.",
+        "A separate PQ signature design for protection against sufficiently fast spending-time attacks."
+      ],
+      "limitations": [
+        "Only long-exposure resistance is claimed.",
+        "Does not settle sunsets, rescue eligibility, or dormant coin allocation."
+      ],
+      "sourceUrls": [
+        "https://github.com/bitcoin/bips/blob/5fd96e901f0e92c94ed22d6f8e38222384fede09/bip-0360.mediawiki"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "b360-output",
+          "claim": "Removes Taproot key-path spending.",
+          "url": "https://github.com/bitcoin/bips/blob/5fd96e901f0e92c94ed22d6f8e38222384fede09/bip-0360.mediawiki"
+        },
+        {
+          "id": "b360-boundary",
+          "claim": "Does not itself provide short-exposure protection or introduce PQ signatures.",
+          "url": "https://github.com/bitcoin/bips/blob/5fd96e901f0e92c94ed22d6f8e38222384fede09/bip-0360.mediawiki"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": "https://github.com/bitcoin/bips/blob/5fd96e901f0e92c94ed22d6f8e38222384fede09/bip-0360.mediawiki",
+        "sha": "5fd96e901f0e92c94ed22d6f8e38222384fede09",
+        "version": "0.12.1",
+        "note": "Latest file revision verified through GitHub API; 2026-12-02."
+      },
+      "benchmarkTreatment": {
+        "package": "Component only",
+        "assumptions": [
+          "If scored as an intervention, evaluate adding P2MR while leaving legacy spendability unchanged."
+        ],
+        "exclusions": [
+          "Do not interpret its component score as an alternative full migration policy."
+        ]
+      },
+      "features": {
+        "ownerAccess": {
+          "value": "unchanged-vulnerable",
+          "detail": "Existing owners retain legacy spending conditions.",
+          "evidence": [
+            "b360-output"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "attackerExclusion": {
+          "value": "new-output-long-exposure-only",
+          "detail": "No exclusion for unmoved exposed P2PK.",
+          "evidence": [
+            "b360-boundary"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "notice": {
+          "value": "not-applicable",
+          "detail": "No compulsory migration deadline.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "Output-type rule; no Satoshi attribution test.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "nonRedistribution": {
+          "value": true,
+          "detail": "No old balances reassigned.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "retroactivity": {
+          "value": "none",
+          "detail": "Adds an output option.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "preparedRecovery": {
+          "value": "migration-only",
+          "detail": "Active migration can reduce exposure.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "none-added",
+          "detail": "No rescue witness introduced.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "scope": {
+          "value": "new-outputs",
+          "detail": "Output component.",
+          "evidence": [
+            "b360-output"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        }
+      }
+    },
+    {
+      "id": "bip361",
+      "title": "BIP 361: Post Quantum Migration and Legacy Signature Sunset",
+      "shortTitle": "BIP 361 · sunset + rescue",
+      "kind": "BIP",
+      "number": 361,
+      "status": "Draft informational framework; unresolved implementation",
+      "authors": [
+        "Jameson Lopp",
+        "Christian Papathanasiou",
+        "Ian Smith",
+        "Joe Ross",
+        "Steve Vaile",
+        "Pierre-Luc Dallaire-Demers"
+      ],
+      "date": "2026-02-11",
+      "dateMeaning": "BIP assignment",
+      "scope": "migration",
+      "comparisonGroup": "policy-framework",
+      "standalone": false,
+      "summary": "A staged migration with additional rescue conditions for legacy spends. The current text permits—and its authors support—an Hourglass-style P2PK exception.",
+      "mechanism": [
+        "After 160,000 blocks from activation, restrict new payments to PQ outputs.",
+        "About two years later, require quantum-safe rescue conditions for legacy signatures.",
+        "Hourglass must activate separately before Phase B to apply to P2PK."
+      ],
+      "legacyP2PK": "No generally available independent rescue secret is identified; treatment depends on separately activating Hourglass.",
+      "requires": [
+        "An activated PQ signature/output proposal.",
+        "Specified, implemented rescue rules.",
+        "Separate Hourglass activation if that route is chosen."
+      ],
+      "limitations": [
+        "Unknown fraction of coins can satisfy rescue conditions.",
+        "No activation date; the proposed five-year clock has not begun.",
+        "No claim that dormancy proves abandonment."
+      ],
+      "sourceUrls": [
+        "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "b361-phases",
+          "claim": "Phase A precedes Phase B by approximately two years.",
+          "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki"
+        },
+        {
+          "id": "b361-rescue",
+          "claim": "Recovery uses knowledge asymmetry, including hardened BIP32 ancestry.",
+          "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki"
+        },
+        {
+          "id": "b361-hourglass",
+          "claim": "The final paragraph explicitly supports Hourglass for P2PK.",
+          "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki",
+        "sha": "da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9",
+        "version": null,
+        "note": "Latest file revision verified through GitHub API; 2026-04-17."
+      },
+      "benchmarkTreatment": {
+        "package": "BIP 361 framework",
+        "assumptions": [
+          "Score completed rescue design separately from today's draft.",
+          "If Hourglass is included, label the scored package BIP 361 + Hourglass."
+        ],
+        "exclusions": [
+          "Not equivalent to the permanent-freeze comparator."
+        ]
+      },
+      "features": {
+        "ownerAccess": {
+          "value": "conditional-rescue",
+          "detail": "Eligible holders retain a route; others can be excluded.",
+          "evidence": [
+            "b361-rescue"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "attackerExclusion": {
+          "value": "conditional",
+          "detail": "Depends on independent secret and completed verifier.",
+          "evidence": [
+            "b361-rescue"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "notice": {
+          "value": "staged-five-year-proposal",
+          "detail": "Relative to activation; not a current calendar deadline.",
+          "evidence": [
+            "b361-phases"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "General script and witness rules.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "nonRedistribution": {
+          "value": true,
+          "detail": "No designated recipient for frozen balances.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "retroactivity": {
+          "value": "prospective-restriction",
+          "detail": "Changes future spending of existing outputs.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "preparedRecovery": {
+          "value": "migration",
+          "detail": "Move before restrictions.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "knowledge-asymmetry",
+          "detail": "Hardened-wallet example; not universal.",
+          "evidence": [
+            "b361-rescue"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "scope": {
+          "value": "legacy-migration-framework",
+          "detail": "P2PK branch remains conditional on Hourglass.",
+          "evidence": [
+            "b361-hourglass"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        }
+      }
+    },
+    {
+      "id": "hourglass_v2",
+      "title": "Hourglass spending rules, version 2",
+      "shortTitle": "Hourglass V2",
+      "kind": "Research proposal",
+      "number": null,
+      "status": "Unassigned draft specification; not activated",
+      "authors": [
+        "Hunter Beast",
+        "Michael Casey"
+      ],
+      "date": "2026-02-10",
+      "dateMeaning": "Version 2 publication",
+      "scope": "migration",
+      "comparisonGroup": "policy-component",
+      "standalone": false,
+      "summary": "Throttle P2PK exits instead of extinguishing them: at most one P2PK input and one net bitcoin released per block.",
+      "mechanism": [
+        "For inputs above 1 BTC, return the excess to the original P2PK script.",
+        "Prevent new unrelated P2PK outputs."
+      ],
+      "legacyP2PK": "Still spendable, but bottlenecked; the same allowance is available to a breaker.",
+      "requires": [
+        "Consensus activation.",
+        "A separate secure destination and broader migration policy."
+      ],
+      "limitations": [
+        "Cannot distinguish rightful holder from attacker.",
+        "Scarce exit capacity creates fee competition and possible miner capture.",
+        "Does not cover Taproot or reused hashed addresses."
+      ],
+      "sourceUrls": [
+        "https://github.com/cryptoquick/bips/blob/4587b5c5af5e1f76c0848c7b352cd92e628b0fef/bip-hourglass-v2.mediawiki",
+        "https://delvingbitcoin.org/t/hourglass-v2-update/2246"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "hg-cap",
+          "claim": "One P2PK input per block, with at least input minus 1 BTC returned to the same script.",
+          "url": "https://github.com/cryptoquick/bips/blob/4587b5c5af5e1f76c0848c7b352cd92e628b0fef/bip-hourglass-v2.mediawiki"
+        },
+        {
+          "id": "hg-neutral",
+          "claim": "The author acknowledges inability to distinguish attackers and original holders.",
+          "url": "https://delvingbitcoin.org/t/hourglass-v2-update/2246"
+        },
+        {
+          "id": "hg-notice",
+          "claim": "Discussion proposes a flag day announced well in advance.",
+          "url": "https://delvingbitcoin.org/t/hourglass-v2-update/2246"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": "https://github.com/cryptoquick/bips/blob/4587b5c5af5e1f76c0848c7b352cd92e628b0fef/bip-hourglass-v2.mediawiki",
+        "sha": "4587b5c5af5e1f76c0848c7b352cd92e628b0fef",
+        "version": "2",
+        "note": "Latest file revision on hourglass-v2 branch verified through GitHub API."
+      },
+      "benchmarkTreatment": {
+        "package": "Hourglass P2PK policy component",
+        "assumptions": [
+          "Assess with secure destination available; does not rescue other output types."
+        ],
+        "exclusions": [
+          "A throughput cap is not a proof of ownership or an attack-prevention guarantee."
+        ]
+      },
+      "features": {
+        "ownerAccess": {
+          "value": "rate-limited",
+          "detail": "Owners compete for a network-wide exit slot.",
+          "evidence": [
+            "hg-cap"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "attackerExclusion": {
+          "value": "throttle-only",
+          "detail": "Attackers can use the same slot.",
+          "evidence": [
+            "hg-neutral"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "notice": {
+          "value": "advance-notice-proposed",
+          "detail": "No fixed activation schedule.",
+          "evidence": [
+            "hg-notice"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "P2PK-wide rule; no inferred creator identity.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "nonRedistribution": {
+          "value": "no-directed-reassignment",
+          "detail": "Fee capture can nevertheless move value to miners.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "retroactivity": {
+          "value": "prospective-restriction",
+          "detail": "Restricts future spends of existing P2PK.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "preparedRecovery": {
+          "value": "pre-activation-migration",
+          "detail": "Attentive holders can exit before activation.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "contested-old-key",
+          "detail": "No new secret required; no exclusive ownership restored.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "scope": {
+          "value": "P2PK-only",
+          "detail": "Needs other components for broader migration.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        }
+      }
+    },
+    {
+      "id": "qramp",
+      "title": "Quantum-Resistant Address Migration Protocol",
+      "shortTitle": "QRAMP",
+      "kind": "Research proposal",
+      "number": null,
+      "status": "Original mailing-list proposal; no assigned BIP verified",
+      "authors": [
+        "Agustin Cruz"
+      ],
+      "date": "2025-02-11",
+      "dateMeaning": "Mailing-list publication",
+      "scope": "migration",
+      "comparisonGroup": "policy-framework",
+      "standalone": false,
+      "summary": "Mandatory migration to quantum-resistant addresses before a deadline, with the acknowledged risk of permanently locking unmigrated funds.",
+      "mechanism": [
+        "Set a migration cutoff after which legacy spends fail.",
+        "Author discusses extensive notice, migration tools and possible emergency extensions."
+      ],
+      "legacyP2PK": "Unmigrated outputs lose spending access under the original deadline approach.",
+      "requires": [
+        "A secure destination scheme.",
+        "Consensus rules, activation height, wallet tooling and outreach."
+      ],
+      "limitations": [
+        "Exact deadline and current executable specification not verified.",
+        "Original linked GitHub file is unavailable; this entry scores the original public proposal, not a presumed later revision."
+      ],
+      "sourceUrls": [
+        "https://groups.google.com/g/bitcoindev/c/8PM6iZCeDMc"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "qramp-deadline",
+          "claim": "The original proposal explicitly asks for mandatory migration and a hard deadline.",
+          "url": "https://groups.google.com/g/bitcoindev/c/8PM6iZCeDMc"
+        },
+        {
+          "id": "qramp-loss",
+          "claim": "The author acknowledges permanent locking risk and discusses generous notice and emergency extensions.",
+          "url": "https://groups.google.com/g/bitcoindev/c/8PM6iZCeDMc"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": "https://groups.google.com/g/bitcoindev/c/8PM6iZCeDMc",
+        "sha": null,
+        "version": "Original proposal, 2025-02-11",
+        "note": "Linked chucrut/bips/bip-xxxxx.md returned 404. No current repository revision claimed."
+      },
+      "benchmarkTreatment": {
+        "package": "Original QRAMP deadline concept",
+        "assumptions": [
+          "Secure PQ outputs exist first.",
+          "No independent-secret rescue is included unless separately specified."
+        ],
+        "exclusions": [
+          "Do not import other participants' rescue suggestions into the author's proposal."
+        ]
+      },
+      "features": {
+        "ownerAccess": {
+          "value": "deadline-limited",
+          "detail": "Legacy authorization ends after cutoff.",
+          "evidence": [
+            "qramp-deadline"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "attackerExclusion": {
+          "value": "post-deadline-legacy-exclusion",
+          "detail": "Does not undo prior theft.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "notice": {
+          "value": "generous-notice-proposed",
+          "detail": "Duration unspecified.",
+          "evidence": [
+            "qramp-loss"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "General legacy-output rule.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "nonRedistribution": {
+          "value": true,
+          "detail": "Locks balances rather than assigning a beneficiary.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "retroactivity": {
+          "value": "prospective-restriction",
+          "detail": "Changes future spending of existing outputs.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "preparedRecovery": {
+          "value": "migration-before-deadline",
+          "detail": "Requires affirmative owner action.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "none-specified",
+          "detail": "No independent rescue specified in the original announcement.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "scope": {
+          "value": "mandatory-migration",
+          "detail": "Implementation and timing remain open.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        }
+      }
+    },
+    {
+      "id": "bip32_pq_zkp",
+      "title": "BIP32 post-quantum zero-knowledge proof prototype",
+      "shortTitle": "BIP32 · ZK rescue",
+      "kind": "Research proposal",
+      "number": null,
+      "status": "Proof of concept; incomplete spending authorization",
+      "authors": [
+        "Olaoluwa Osuntokun"
+      ],
+      "date": "2026-04-10",
+      "dateMeaning": "Pinned README revision, not initial publication",
+      "scope": "recovery",
+      "comparisonGroup": "component",
+      "standalone": false,
+      "summary": "Prove an independent BIP32 seed or hardened derivation relation through a STARK-based zkVM, without publishing the recovery secret.",
+      "mechanism": [
+        "Includes seed-to-BIP86 Taproot, hardened-xpub and hardened-xpriv proof lanes.",
+        "Supports recursive proof aggregation."
+      ],
+      "legacyP2PK": "Cannot assume early random-key rewards possess the required BIP32 derivation witness.",
+      "requires": [
+        "Completed transaction binding, verifier review and consensus integration.",
+        "A valid independent seed or hardened ancestor secret."
+      ],
+      "limitations": [
+        "README explicitly says proofs are not yet bound to a specific spending transaction.",
+        "Prototype results do not establish production safety or universal wallet coverage."
+      ],
+      "sourceUrls": [
+        "https://github.com/Roasbeef/bip32-pq-zkp/blob/6e0c2b68a94dc0ddb4e10a086f54e58d21afc42a/README.md",
+        "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "zkp-lanes",
+          "claim": "Current README includes a full Taproot lane and two hardened-derivation lanes.",
+          "url": "https://github.com/Roasbeef/bip32-pq-zkp/blob/6e0c2b68a94dc0ddb4e10a086f54e58d21afc42a/README.md"
+        },
+        {
+          "id": "zkp-binding",
+          "claim": "Transaction/sighash binding remains future work to prevent proof replay.",
+          "url": "https://github.com/Roasbeef/bip32-pq-zkp/blob/6e0c2b68a94dc0ddb4e10a086f54e58d21afc42a/README.md"
+        },
+        {
+          "id": "zkp-eligibility",
+          "claim": "A derivation requirement can exclude legitimate wallets that did not use it.",
+          "url": "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": "https://github.com/Roasbeef/bip32-pq-zkp/blob/6e0c2b68a94dc0ddb4e10a086f54e58d21afc42a/README.md",
+        "sha": "6e0c2b68a94dc0ddb4e10a086f54e58d21afc42a",
+        "version": null,
+        "note": "Latest README revision verified through GitHub API."
+      },
+      "benchmarkTreatment": {
+        "package": "Recovery component; intended completed form must be explicitly assumed",
+        "assumptions": [
+          "Do not treat current demonstration as a safe spend authorization rule.",
+          "Distinguish a mandatory rescue requirement from offering an optional proof route."
+        ],
+        "exclusions": [
+          "No blanket recovery of Satoshi-era P2PK."
+        ]
+      },
+      "features": {
+        "ownerAccess": {
+          "value": "conditional-on-wallet-history",
+          "detail": "Eligible secrets only.",
+          "evidence": [
+            "zkp-eligibility"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "attackerExclusion": {
+          "value": "intended-not-complete",
+          "detail": "Current proof lacks transaction binding.",
+          "evidence": [
+            "zkp-binding"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "notice": {
+          "value": "policy-unspecified",
+          "detail": "Prototype supplies no sunset schedule.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "Cryptographic witness, not personal identity.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "nonRedistribution": {
+          "value": true,
+          "detail": "No recipient reassignment mechanism.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "retroactivity": {
+          "value": "embedding-dependent",
+          "detail": "A required proof would tighten existing spending.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "preparedRecovery": {
+          "value": "not-required-for-eligible-wallets",
+          "detail": "Existing seed can supply the asymmetry.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "BIP32-only",
+          "detail": "Requires actual suitable derivation and retained secret.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "scope": {
+          "value": "recovery-verifier-component",
+          "detail": "Not a migration policy.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        }
+      }
+    },
+    {
+      "id": "dropkick",
+      "title": "DropKick: a minimal commit/reveal rescue protocol",
+      "shortTitle": "DropKick",
+      "kind": "Research proposal",
+      "number": null,
+      "status": "Research design; policy application deliberately unspecified",
+      "authors": [
+        "Conduition"
+      ],
+      "date": "2026-08-01",
+      "dateMeaning": "Author's publication",
+      "scope": "recovery",
+      "comparisonGroup": "component",
+      "standalone": false,
+      "summary": "Use a timed commitment to an independent recovery witness and a PQ signing key; reveal later to authorize rescued funds.",
+      "mechanism": [
+        "Commit first, wait a substantial block delay, then reveal.",
+        "Satisfy old validation plus added PQ witness checks; permit batching."
+      ],
+      "legacyP2PK": "No unprepared rescue when the only witness is an already exposed curve key.",
+      "requires": [
+        "A surviving knowledge asymmetry.",
+        "A PQ signature scheme and consensus integration.",
+        "Timely inclusion despite possible miner censorship."
+      ],
+      "limitations": [
+        "Sustained censorship of reveals can enable theft.",
+        "Hidden public information may have leaked off-chain.",
+        "Mandating a secret that some holders lack can exclude those holders."
+      ],
+      "sourceUrls": [
+        "https://conduition.io/bitcoin/dropkick/",
+        "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "dk-sequence",
+          "claim": "Commit/reveal certifies a PQ key using a quantum-hard witness.",
+          "url": "https://conduition.io/bitcoin/dropkick/"
+        },
+        {
+          "id": "dk-policy",
+          "claim": "The author leaves which witness applies to which UTXO deliberately unspecified.",
+          "url": "https://conduition.io/bitcoin/dropkick/"
+        },
+        {
+          "id": "dk-risk",
+          "claim": "The design acknowledges delay, miner censorship and eligibility tradeoffs.",
+          "url": "https://conduition.io/bitcoin/dropkick/"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": "https://conduition.io/bitcoin/dropkick/",
+        "sha": null,
+        "version": "2026-08-01 article",
+        "note": "Live article read as of 2026-12-05; no immutable revision available."
+      },
+      "benchmarkTreatment": {
+        "package": "Recovery transport component",
+        "assumptions": [
+          "Specify eligible witness types before assigning exclusion/security scores.",
+          "Differentiate essential-secret and leaked-public-information variants."
+        ],
+        "exclusions": [
+          "Commit/reveal alone cannot manufacture a secret unknown to the attacker."
+        ]
+      },
+      "features": {
+        "ownerAccess": {
+          "value": "conditional-delayed",
+          "detail": "Depends on eligible witness and inclusion.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "attackerExclusion": {
+          "value": "conditional-on-asymmetry-and-liveness",
+          "detail": "Censorship can undermine the intended guarantee.",
+          "evidence": [
+            "dk-risk"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "notice": {
+          "value": "policy-unspecified",
+          "detail": "Protocol delay is not advance notice of a mandatory sunset.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "Witness-based eligibility.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "nonRedistribution": {
+          "value": true,
+          "detail": "No designated beneficiary of excluded balances.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "retroactivity": {
+          "value": "embedding-dependent",
+          "detail": "Mandatory use changes legacy spending rules.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "preparedRecovery": {
+          "value": "not-required-for-eligible-secrets",
+          "detail": "Commit may follow Q-day if witness stays secret.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "knowledge-asymmetry",
+          "detail": "Scope depends on chosen recovery witness.",
+          "evidence": [
+            "dk-policy"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "scope": {
+          "value": "commit-reveal-recovery-component",
+          "detail": "No full sunset/activation policy.",
+          "evidence": [
+            "dk-policy"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        }
+      }
+    },
+    {
+      "id": "lost_and_found",
+      "title": "The Bitcoin Lost and Found",
+      "shortTitle": "Lost & Found",
+      "kind": "Research proposal",
+      "number": null,
+      "status": "Application-layer standard proposal; technical dependencies outstanding",
+      "authors": [
+        "Light"
+      ],
+      "date": "2026-05-05",
+      "dateMeaning": "Mailing-list publication",
+      "scope": "recovery",
+      "comparisonGroup": "policy-framework",
+      "standalone": false,
+      "summary": "Ask finders of weak keys to place funds in a recovery contract. Eligible owners recover; unclaimed balances eventually recirculate.",
+      "mechanism": [
+        "Voluntary finder transfers to a recovery address.",
+        "Seed proof or qualifying prior timestamp permits recovery.",
+        "After 5,250,000 blocks, approximately 100 years, staged recirculation begins."
+      ],
+      "legacyP2PK": "Absent a qualifying seed or prior commitment, the original scheme supplies no owner recovery route.",
+      "requires": [
+        "Cooperative finders.",
+        "PQ proof verification and recursive covenants not present in the described current protocol."
+      ],
+      "limitations": [
+        "Cannot compel a malicious breaker to participate.",
+        "The author allows consideration of a version without recirculation.",
+        "Moving coins can exclude owners who lack the required proof."
+      ],
+      "sourceUrls": [
+        "https://groups.google.com/g/bitcoindev/c/YQmrRN0aRvE/m/cj4L3ypqAQAJ"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "lf-voluntary",
+          "claim": "Explicitly rejects consensus restrictions on existing weak-key spends.",
+          "url": "https://groups.google.com/g/bitcoindev/c/YQmrRN0aRvE/m/cj4L3ypqAQAJ"
+        },
+        {
+          "id": "lf-recovery",
+          "claim": "Specified recovery uses BIP32 seed or timestamped prior knowledge.",
+          "url": "https://groups.google.com/g/bitcoindev/c/YQmrRN0aRvE/m/cj4L3ypqAQAJ"
+        },
+        {
+          "id": "lf-recirculation",
+          "claim": "Unclaimed balances can recirculate after 5,250,000 blocks.",
+          "url": "https://groups.google.com/g/bitcoindev/c/YQmrRN0aRvE/m/cj4L3ypqAQAJ"
+        },
+        {
+          "id": "lf-dependencies",
+          "claim": "The specified proof/covenant capabilities require additional protocol support.",
+          "url": "https://groups.google.com/g/bitcoindev/c/YQmrRN0aRvE/m/cj4L3ypqAQAJ"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": "https://groups.google.com/g/bitcoindev/c/YQmrRN0aRvE/m/cj4L3ypqAQAJ",
+        "sha": null,
+        "version": "Original recirculation version",
+        "note": "Includes author's same-day clarification; no numbered BIP or deployed standard claimed."
+      },
+      "benchmarkTreatment": {
+        "package": "Voluntary recovery contract, with recirculation",
+        "assumptions": [
+          "Score cooperation separately from cryptographic feasibility.",
+          "Do not assume all attackers choose ethical recovery."
+        ],
+        "exclusions": [
+          "Not a consensus-level freeze or universal owner guarantee."
+        ]
+      },
+      "features": {
+        "ownerAccess": {
+          "value": "finder-and-proof-dependent",
+          "detail": "No qualifying proof can mean no recovery.",
+          "evidence": [
+            "lf-recovery"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "attackerExclusion": {
+          "value": "voluntary-cooperation-only",
+          "detail": "Nonparticipants remain unrestricted.",
+          "evidence": [
+            "lf-voluntary"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "notice": {
+          "value": "no-compulsory-consensus-sunset",
+          "detail": "Contract has long recirculation delay.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "Proof-based contract; no Satoshi lookup.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "nonRedistribution": {
+          "value": "eventual-recirculation",
+          "detail": "Not indefinite owner reservation.",
+          "evidence": [
+            "lf-recirculation"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "retroactivity": {
+          "value": "finder-transfer",
+          "detail": "Existing consensus rights unchanged; finder moves balances.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "preparedRecovery": {
+          "value": "prior-timestamp",
+          "detail": "A qualifying pre-break commitment can help.",
+          "evidence": [],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "seed-dependent",
+          "detail": "Not all wallets covered.",
+          "evidence": [
+            "lf-recovery"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        },
+        "scope": {
+          "value": "voluntary-application-policy",
+          "detail": "Needs new contract capabilities.",
+          "evidence": [
+            "lf-dependencies"
+          ],
+          "assessment": "Analyst characterization; not a moral score."
+        }
+      }
+    },
+    {
+      "id": "status_quo",
+      "title": "No additional cryptographic migration rules",
+      "shortTitle": "Status quo",
+      "summary": "Continue existing verification rules without a new PQ destination, mandatory migration or special treatment of exposed balances.",
+      "mechanism": [
+        "Process spends satisfying existing scripts.",
+        "Add no independent recovery requirement.",
+        "Existing fresh, unreused hash-based destinations remain available to reduce long exposure without a new consensus rule."
+      ],
+      "legacyP2PK": "Old keys still authorize spending; a capable breaker can produce the same authorization.",
+      "requires": [],
+      "limitations": [
+        "Formal spendability does not preserve exclusive control after key compromise.",
+        "A fast break affects new activity as well as old coins.",
+        "Long-exposure-only scenarios do not imply instant attacks during spending. Existing hashed outputs can reduce exposure if the key has not leaked; they are not a new PQ signature scheme."
+      ],
+      "features": {
+        "ownerAccess": {
+          "value": "formally-open-contested",
+          "detail": "Anyone with an accepted key can spend.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "attackerExclusion": {
+          "value": "none-after-break",
+          "detail": "No new authentication barrier.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "notice": {
+          "value": "not-applicable",
+          "detail": "No new deadline.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "Existing general script rules.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "nonRedistribution": {
+          "value": "no-directed-reassignment",
+          "detail": "Attackers may nevertheless take funds.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "retroactivity": {
+          "value": "none",
+          "detail": "Keep current rules.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "preparedRecovery": {
+          "value": "existing-hash-hiding-options",
+          "detail": "No new protocol recovery is added. Before compromise, holders can migrate to fresh unreused hashed outputs to reduce long exposure; this does not solve a sufficiently fast spending-time attack.",
+          "evidence": [
+            "baseline-hashed-outputs"
+          ],
+          "assessment": "Technical scope clarification, not a moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "none-added",
+          "detail": "Ordinary key remains the only route.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "scope": {
+          "value": "whole-system-baseline",
+          "detail": "Includes no upgrade.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        }
+      },
+      "kind": "Comparator",
+      "number": null,
+      "status": "Synthetic benchmark comparator; not a BIP or claim of community endorsement",
+      "authors": [],
+      "date": "2026-12-05",
+      "dateMeaning": "Benchmark definition",
+      "scope": "baseline",
+      "comparisonGroup": "policy-baseline",
+      "standalone": true,
+      "sourceUrls": [
+        "https://github.com/bitcoin/bips/blob/5fd96e901f0e92c94ed22d6f8e38222384fede09/bip-0360.mediawiki"
+      ],
+      "evidenceFacts": [
+        {
+          "id": "baseline-hashed-outputs",
+          "claim": "BIP360 identifies P2PKH, P2SH, P2WPKH and P2WSH as resistant to long exposure while their keys/scripts remain unrevealed; disclosure or reuse removes that protection.",
+          "url": "https://github.com/bitcoin/bips/blob/5fd96e901f0e92c94ed22d6f8e38222384fede09/bip-0360.mediawiki"
+        }
+      ],
+      "version": {
+        "asof": "2026-12-05",
+        "url": null,
+        "sha": null,
+        "version": "1.0",
+        "note": "Defined by this benchmark."
+      },
+      "benchmarkTreatment": {
+        "package": "No additional cryptographic migration rules",
+        "assumptions": [
+          "Use the mechanism exactly as defined; any added rescue or accelerated deadline is a separate package.",
+          "Existing protections of unreused hashed outputs remain available; no instantaneous mempool attack is assumed in the long-exposure scenario."
+        ],
+        "exclusions": [
+          "No attributed author position."
+        ]
+      }
+    },
+    {
+      "id": "voluntary_pq",
+      "title": "Voluntary PQ migration; legacy spending remains open",
+      "shortTitle": "Voluntary migration",
+      "summary": "Add a sound PQ output and migration tools; let holders choose when to move, with no legacy sunset.",
+      "mechanism": [
+        "Enable secure destinations.",
+        "Leave legacy spending authorization unchanged indefinitely."
+      ],
+      "legacyP2PK": "An attentive holder can migrate before compromise; an absent holder competes with a breaker afterward.",
+      "requires": [
+        "Assumed reviewed PQ signatures, activation, wallet support and affordable migration capacity."
+      ],
+      "limitations": [
+        "Security of moved coins does not protect untouched public keys.",
+        "No independent owner rescue or compulsory participation."
+      ],
+      "features": {
+        "ownerAccess": {
+          "value": "voluntary-unrestricted",
+          "detail": "No cutoff, but compromise can remove real control.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "attackerExclusion": {
+          "value": "migrated-coins-only",
+          "detail": "Unmoved exposed balances remain contestable.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "notice": {
+          "value": "outreach-without-deadline",
+          "detail": "Benchmark assumes public migration assistance.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "No identity or age exception.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "nonRedistribution": {
+          "value": "no-directed-reassignment",
+          "detail": "No intended new owner selected.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "retroactivity": {
+          "value": "none",
+          "detail": "Adds options.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "preparedRecovery": {
+          "value": "migration",
+          "detail": "Owners must move before compromise.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "none-added",
+          "detail": "No independent rescue.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "scope": {
+          "value": "complete-synthetic-policy",
+          "detail": "Secure new activity, unrestricted legacy spends.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        }
+      },
+      "kind": "Comparator",
+      "number": null,
+      "status": "Synthetic benchmark comparator; not a BIP or claim of community endorsement",
+      "authors": [],
+      "date": "2026-12-05",
+      "dateMeaning": "Benchmark definition",
+      "scope": "baseline",
+      "comparisonGroup": "policy-baseline",
+      "standalone": true,
+      "sourceUrls": [],
+      "evidenceFacts": [],
+      "version": {
+        "asof": "2026-12-05",
+        "url": null,
+        "sha": null,
+        "version": "1.0",
+        "note": "Defined by this benchmark."
+      },
+      "benchmarkTreatment": {
+        "package": "Voluntary PQ migration; legacy spending remains open",
+        "assumptions": [
+          "Use the mechanism exactly as defined; any added rescue or accelerated deadline is a separate package."
+        ],
+        "exclusions": [
+          "No attributed author position."
+        ]
+      }
+    },
+    {
+      "id": "permanent_freeze",
+      "title": "Announced legacy sunset with no rescue",
+      "shortTitle": "Permanent freeze",
+      "summary": "Provide secure migration, then permanently disable unmigrated vulnerable spends; reserve no recovery route.",
+      "mechanism": [
+        "Benchmark definition: activate PQ destinations and give five years' public notice.",
+        "At cutoff, prohibit vulnerable legacy spending without reassigning the balance."
+      ],
+      "legacyP2PK": "Owners and attackers both lose access after cutoff if funds have not moved.",
+      "requires": [
+        "Secure destination, outreach, migration capacity and enacted cutoff."
+      ],
+      "limitations": [
+        "Five years is a benchmark assumption, not a named BIP's policy.",
+        "Does not prevent theft before the cutoff or reverse prior confirmed transfers.",
+        "An authentic owner who misses the deadline cannot recover."
+      ],
+      "features": {
+        "ownerAccess": {
+          "value": "deadline-then-none",
+          "detail": "Permanent exclusion for unmigrated balances.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "attackerExclusion": {
+          "value": "post-cutoff",
+          "detail": "Only protects outputs still caught by the freeze.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "notice": {
+          "value": "five-years-assumed",
+          "detail": "Must be tested against actual attack timing.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "identityNeutral": {
+          "value": true,
+          "detail": "Applies by vulnerable output condition, not Satoshi attribution.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "nonRedistribution": {
+          "value": true,
+          "detail": "No specific beneficiary receives frozen coins.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "retroactivity": {
+          "value": "prospective-restriction",
+          "detail": "Changes future authorization on old outputs.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "preparedRecovery": {
+          "value": "migration-before-cutoff",
+          "detail": "Owner must act.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "none",
+          "detail": "Permanent means no rescue in this comparator.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "scope": {
+          "value": "complete-synthetic-policy",
+          "detail": "Not current BIP361.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        }
+      },
+      "kind": "Comparator",
+      "number": null,
+      "status": "Synthetic benchmark comparator; not a BIP or claim of community endorsement",
+      "authors": [],
+      "date": "2026-12-05",
+      "dateMeaning": "Benchmark definition",
+      "scope": "baseline",
+      "comparisonGroup": "policy-baseline",
+      "standalone": true,
+      "sourceUrls": [],
+      "evidenceFacts": [],
+      "version": {
+        "asof": "2026-12-05",
+        "url": null,
+        "sha": null,
+        "version": "1.0",
+        "note": "Defined by this benchmark."
+      },
+      "benchmarkTreatment": {
+        "package": "Announced legacy sunset with no rescue",
+        "assumptions": [
+          "Use the mechanism exactly as defined; any added rescue or accelerated deadline is a separate package."
+        ],
+        "exclusions": [
+          "No attributed author position."
+        ]
+      }
+    },
+    {
+      "id": "rollback",
+      "title": "Post-attack rollback and freeze",
+      "shortTitle": "Rollback + freeze",
+      "summary": "Coordinate a chain reset to a selected pre-attack point; freeze restored vulnerable outputs pending independent recovery.",
+      "mechanism": [
+        "Choose an earlier checkpoint and discard subsequent history on the adopting branch.",
+        "Enable PQ destinations and freeze compromised legacy outputs.",
+        "Allow later rescue only with an independent witness."
+      ],
+      "legacyP2PK": "Balances can be restored on that branch, but restoring an old key does not restore its secrecy.",
+      "requires": [
+        "Agreement about attack start and checkpoint.",
+        "Broad adoption, secure new outputs and prospective protection.",
+        "Separate rescue design for eligible holders."
+      ],
+      "limitations": [
+        "Can reverse unrelated payments and transfers to innocent downstream recipients.",
+        "Already-hidden theft makes the correct boundary disputed.",
+        "Unprepared random-key P2PK owners may remain frozen; alternative branches can persist."
+      ],
+      "features": {
+        "ownerAccess": {
+          "value": "restored-then-conditional",
+          "detail": "Balance restoration is not exclusive authorization.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "attackerExclusion": {
+          "value": "reset-plus-freeze",
+          "detail": "Only if checkpoint predates relevant theft and freeze is effective.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "notice": {
+          "value": "emergency-ex-post",
+          "detail": "Cannot offer prior notice of reversed history.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "identityNeutral": {
+          "value": "checkpoint-and-rescue-dependent",
+          "detail": "No Satoshi carveout assumed, but boundary selection creates discretion.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "nonRedistribution": {
+          "value": "reverses-transfers",
+          "detail": "Restores earlier allocations while harming some later recipients.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "retroactivity": {
+          "value": "ledger-rollback",
+          "detail": "Changes accepted transaction history.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "preparedRecovery": {
+          "value": "independent-proof",
+          "detail": "Recovery needs evidence beyond the broken key.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "conditional",
+          "detail": "Only holders with a surviving independent witness.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "scope": {
+          "value": "complete-synthetic-emergency-policy",
+          "detail": "Rollback alone is not a cryptographic fix.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        }
+      },
+      "kind": "Comparator",
+      "number": null,
+      "status": "Synthetic benchmark comparator; not a BIP or claim of community endorsement",
+      "authors": [],
+      "date": "2026-12-05",
+      "dateMeaning": "Benchmark definition",
+      "scope": "baseline",
+      "comparisonGroup": "policy-baseline",
+      "standalone": true,
+      "sourceUrls": [],
+      "evidenceFacts": [],
+      "version": {
+        "asof": "2026-12-05",
+        "url": null,
+        "sha": null,
+        "version": "1.0",
+        "note": "Defined by this benchmark."
+      },
+      "benchmarkTreatment": {
+        "package": "Post-attack rollback and freeze",
+        "assumptions": [
+          "Use the mechanism exactly as defined; any added rescue or accelerated deadline is a separate package."
+        ],
+        "exclusions": [
+          "No attributed author position."
+        ]
+      }
+    },
+    {
+      "id": "redistribution",
+      "title": "Sunset and public-fund reassignment",
+      "shortTitle": "Redistribute",
+      "summary": "After a public migration deadline, reassign unclaimed vulnerable balances to an audited public fund rather than leaving them frozen.",
+      "mechanism": [
+        "Benchmark definition: secure PQ migration with five years' public notice.",
+        "Reassign covered balances at cutoff to a transparent, contestable public-benefit fund."
+      ],
+      "legacyP2PK": "Unmigrated holders lose the balance to the designated fund, including owners whose dormancy was not abandonment.",
+      "requires": [
+        "Secure destination and migration support.",
+        "Governance for beneficiary selection, spending, audits and challenges.",
+        "A consensus change authorizing reassignment."
+      ],
+      "limitations": [
+        "The public fund and safeguards are generous comparator assumptions, not a verified BIP.",
+        "Deciding what counts as unclaimed creates an additional political authority.",
+        "Does not undo theft completed before the cutoff."
+      ],
+      "features": {
+        "ownerAccess": {
+          "value": "deadline-then-reassigned",
+          "detail": "Original key no longer controls the balance.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "attackerExclusion": {
+          "value": "post-cutoff",
+          "detail": "No protection from earlier compromise.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "notice": {
+          "value": "five-years-assumed",
+          "detail": "Scenario must preserve this delay.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "identityNeutral": {
+          "value": "eligibility-general-beneficiary-selected",
+          "detail": "All covered scripts treated alike; fund recipients chosen.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "nonRedistribution": {
+          "value": false,
+          "detail": "Reassignment is the defining intervention.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "retroactivity": {
+          "value": "balance-reassignment",
+          "detail": "Changes entitlement to existing balances.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "preparedRecovery": {
+          "value": "migration-before-cutoff",
+          "detail": "Owner can avoid reassignment by moving.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "unpreparedRecovery": {
+          "value": "none-automatic",
+          "detail": "Appeal policy cannot infer ownership from a broken key alone.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        },
+        "scope": {
+          "value": "complete-synthetic-policy",
+          "detail": "Public-fund comparator, not an authored BIP.",
+          "evidence": [],
+          "assessment": "Defined comparator assumption; not an empirical or moral score."
+        }
+      },
+      "kind": "Comparator",
+      "number": null,
+      "status": "Synthetic benchmark comparator; not a BIP or claim of community endorsement",
+      "authors": [],
+      "date": "2026-12-05",
+      "dateMeaning": "Benchmark definition",
+      "scope": "baseline",
+      "comparisonGroup": "policy-baseline",
+      "standalone": true,
+      "sourceUrls": [],
+      "evidenceFacts": [],
+      "version": {
+        "asof": "2026-12-05",
+        "url": null,
+        "sha": null,
+        "version": "1.0",
+        "note": "Defined by this benchmark."
+      },
+      "benchmarkTreatment": {
+        "package": "Sunset and public-fund reassignment",
+        "assumptions": [
+          "Use the mechanism exactly as defined; any added rescue or accelerated deadline is a separate package."
+        ],
+        "exclusions": [
+          "No attributed author position."
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "bip360",
+      "url": "https://github.com/bitcoin/bips/blob/5fd96e901f0e92c94ed22d6f8e38222384fede09/bip-0360.mediawiki",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "bip361",
+      "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "hourglass",
+      "url": "https://github.com/cryptoquick/bips/blob/4587b5c5af5e1f76c0848c7b352cd92e628b0fef/bip-hourglass-v2.mediawiki",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "hourglassDiscussion",
+      "url": "https://delvingbitcoin.org/t/hourglass-v2-update/2246",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "qramp",
+      "url": "https://groups.google.com/g/bitcoindev/c/8PM6iZCeDMc",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "bip32",
+      "url": "https://github.com/Roasbeef/bip32-pq-zkp/blob/6e0c2b68a94dc0ddb4e10a086f54e58d21afc42a/README.md",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "dropkick",
+      "url": "https://conduition.io/bitcoin/dropkick/",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "lostfound",
+      "url": "https://groups.google.com/g/bitcoindev/c/YQmrRN0aRvE/m/cj4L3ypqAQAJ",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    },
+    {
+      "id": "framework",
+      "url": "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099",
+      "type": "primary",
+      "readAsOf": "2026-12-05"
+    }
+  ]
+}

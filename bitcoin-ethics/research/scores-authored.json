@@ -1,0 +1,4834 @@
+{
+  "version": "1.0.0",
+  "rubricVersion": "1.0",
+  "asOf": "2026-12-05",
+  "authorship": "AI-assisted analyst interpretation of pinned proposal texts. Not endorsed by proposal authors or philosophers.",
+  "inheritance": "For imminent or postbreak criteria not explicitly listed, inherit the corresponding orderly record. Every criterion was reviewed. Components remain scoped to their own guarantees.",
+  "assumptions": [
+    {
+      "id": "auth_component_boundary",
+      "claim": "The technical component is assessed locally. It receives no assumed migration schedule, assistance program, title adjudication or full-policy guarantee."
+    },
+    {
+      "id": "auth_p2mr_scope",
+      "claim": "P2MR assessments concern appropriately constructed new outputs with unrevealed scripts. Unmoved P2PK remains exposed; no fast spending-time attack protection is assumed."
+    },
+    {
+      "id": "auth_draft_as_written",
+      "claim": "BIP361 is evaluated as its pinned draft: original phase timing, unfinished rescue design and optional separately activated Hourglass branch. It is not the completed BIP361 + Hourglass package."
+    },
+    {
+      "id": "auth_p2pk_hard_case",
+      "claim": "The early independent-key profile has an exposed P2PK key but no qualifying additional secret or independently verifiable prior commitment. Modern-wallet recovery cannot be presumed to apply."
+    },
+    {
+      "id": "auth_hourglass_destination",
+      "claim": "Hourglass is a limited P2PK disposition policy with a separately available secure destination assumed. It supplies no PQ output or general migration system."
+    },
+    {
+      "id": "auth_zkp_current",
+      "claim": "The pinned ZKP prototype has useful derivation proofs but no completed spending-transaction binding and no live consensus deployment."
+    },
+    {
+      "id": "auth_dropkick_witness",
+      "claim": "Positive DropKick guarantees require a genuinely independent secret, sound PQ signature, appropriate parameters and the stated inclusion model. The witness policy remains unspecified."
+    },
+    {
+      "id": "auth_imminent_timing",
+      "claim": "Credible long-exposure attack capability is months away; secure destinations exist and migration is incomplete. Multi-year deadlines are not shortened; unspecified activation is not guaranteed."
+    },
+    {
+      "id": "auth_postbreak_history",
+      "claim": "Key recovery is practical and disputed transfers exist in shared history. Prospective rules do not restore those balances. Relevant hashes and new secure signatures remain sound."
+    },
+    {
+      "id": "auth_systemic_welfare_unknown",
+      "claim": "Scenario mechanisms do not determine net systemic welfare. Market, confidence, security and fork effects need a causal outcome model and population consequences; proposal advocacy is not independent evidence of a net direction."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "auth-zkp-resources",
+      "claim": "The pinned README reports full and hardened proof lanes, sizeable proof artifacts and proving-resource measurements, plus recursive aggregation. These are laboratory results rather than deployed consensus performance.",
+      "url": "https://github.com/Roasbeef/bip32-pq-zkp/blob/6e0c2b68a94dc0ddb4e10a086f54e58d21afc42a/README.md",
+      "type": "primary"
+    }
+  ],
+  "assessments": [
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "act_direct_welfare",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "For users who choose the new output, hiding the key-spending route reduces long-exposure risk without forcing existing holders to surrender access. This is a local component benefit, not protection of untouched P2PK.",
+      "evidenceIds": [
+        "b360-boundary"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "Benefits depend on keeping the relevant script information private and do not extend to sufficiently fast spending-time attacks.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "act_spillovers",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "An optional incremental protection preserves user choice while leaving room for a later signature upgrade, avoiding an irreversible legacy-coin decision.",
+      "evidenceIds": [
+        "b360-boundary"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A partial measure could be mistaken for full quantum protection if its boundary is poorly communicated.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "rule_general_acceptance",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Offering a safer optional output without revising existing claims is a repeatable improvement rule with limited compulsory burden.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "Optional improvements alone do not supply a general rule for compromised legacy balances.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "rule_reliance",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "As an optional output addition, P2MR preserves existing spending conditions and lets holders choose adoption. This supports local continuity but does not establish a complete durable rule for ownership and cryptographic emergencies.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "Unmoved exposed keys remain vulnerable, and a full migration policy could later change their conditions. The component cannot receive credit for that unresolved institutional rule.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "rule_adoption_costs",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "It reuses the script-tree architecture but still requires wallet and consensus work; removing the key path changes spending costs and available paths.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "Its narrow design could be easier to coordinate than a complete signature and migration overhaul.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "locke_title",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "locke_limited_authority",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "locke_proportional_preservation",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The component offers exposure reduction through voluntary adoption rather than depriving old owners of access.",
+      "evidenceIds": [
+        "b360-boundary"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "Its limited protective reach means it cannot establish that nonintervention on old coins is proportionate.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_acquisition",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Adoption depends on an existing holder choosing to spend into the new output; the component itself reassigns no balances.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "This preserves formal choice without authenticating rightful ownership after an old key has already been compromised.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_rectification",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "kant_universal_rule",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A general option to reduce exposure can be offered on the same terms to any holder without a favored identity exception.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "Equal availability alone does not settle unequal practical access or the duties owed to absent holders.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "kant_authorization",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The addition preserves user choice over migration and removes one vulnerable authorization route from newly chosen outputs.",
+      "evidenceIds": [
+        "b360-boundary"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "The script path can still expose an elliptic-curve key at spending, so effective agency needs further protection against a fast attack.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "kant_persons_as_ends",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_reciprocity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_equal_standing",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_fair_opportunity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_least_advantaged",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "republican_private_power",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "For properly constructed unexposed P2MR outputs, removing the public key path constrains an attacker's long-exposure opportunity.",
+      "evidenceIds": [
+        "b360-boundary"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "This is restricted to the new output class; key or script disclosure and short-exposure attacks remain material limits.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "republican_public_power",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "republican_contestability",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Separating an incremental exposure fix from unresolved signature and legacy-policy choices is a proportionate technical step.",
+      "evidenceIds": [
+        "b360-boundary"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "The value of an intermediate output falls if a fast attack arrives before stronger signatures are available.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_integrity",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        3,
+        4
+      ],
+      "confidence": "medium",
+      "rationale": "The document explicitly separates long-exposure resistance from short-exposure protection and says a separate PQ-signature proposal may be needed.",
+      "evidenceIds": [
+        "b360-boundary"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "The name and surrounding promotion could still invite readers to overgeneralize, so the limitation must remain prominent.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_stewardship",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The component creates a protective option while preserving existing holders' freedom to choose and a path for later upgrades.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "Responsible system-wide stewardship also needs a policy for users who cannot migrate; this component cannot claim that achievement.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "care_attentiveness",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "care_competent_support",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "care_responsiveness",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_burdens",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_effective_access",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip360",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_equal_standing",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is an optional output-format component. It specifies neither a legacy-coin disposition policy nor the activation, outreach, appeal or distributional institutions required to answer this criterion.",
+      "evidenceIds": [
+        "b360-output"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_p2mr_scope"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "act_direct_welfare",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A predictable migration window and rescue requirement can protect responsive and eligible holders, while holders without a usable recovery witness can lose access. Unknown recovery coverage prevents a supported net-welfare verdict.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A broad, inexpensive rescue design could substantially improve this assessment; extensive exclusions would lower it.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A staged timetable creates planning time, but commits to substantial restrictions before rescue coverage and P2PK treatment are settled.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The proposed delay also creates time to resolve those uncertainties before activation.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "rule_general_acceptance",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A general rule requiring stronger authentication as a primitive fails can preserve the purpose of ownership across future failures. This remains conditional on a credible rescue mechanism.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Repeated sunset rules could teach users that dormant savings depend on continuous technical vigilance.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "rule_reliance",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "The five-year sequence makes change predictable for attentive holders, while changing the conditions under which existing savings can be spent.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A clearly announced protective update can better preserve reliance than letting obsolete signatures authorize theft.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "rule_adoption_costs",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A common deadline addresses coordinated delay, but migration and rescue impose work on wallets, custodians and holders whose proof costs remain unspecified.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The deadline may be the incentive that makes coordinated investment feasible.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "locke_title",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "The rescue objective preserves historical claims for eligible holders, but the framework cannot yet show equivalent protection for every rightful owner.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Protective restriction can preserve a claim against a breaker even when immediate use must pause.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "locke_limited_authority",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "General signature conditions and a public timetable bound the intervention, but the draft leaves rescue eligibility and authority over exclusions incomplete.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A rule implemented through independently validating nodes can be more limited than discretionary administration.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "locke_proportional_preservation",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "Necessity and proportionality cannot be resolved without the actual rescue coverage, P2PK branch and feasible alternatives at activation.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The general protective purpose supplies a reason to proceed with design work, but not proof that every eventual restriction is necessary.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_acquisition",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "The framework seeks an independent witness linked to prior control instead of granting entitlement to whoever reconstructs a key. Some historically legitimate claims may nevertheless be unusable.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Knowledge of a seed is imperfect evidence of legitimate title, and original owners without that witness may be excluded.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Owners can migrate voluntarily during the window, but the later authentication restriction is compulsory and may permanently exclude some of them.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A narrowly necessary authentication upgrade can prevent the greater violation of unauthorized transfer.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_rectification",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        4
+      ],
+      "confidence": "low",
+      "rationale": "The proposal does not allocate dormant balances to a chosen beneficiary; its additional proofs seek continuity with an earlier controller.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A rule that makes some authentic claims unusable can still violate entitlement without transferring the coins to anyone else.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "kant_universal_rule",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Protecting authorization after a cryptographic failure is a coherent general principle, but the P2PK exception and eligibility boundary remain unsettled.",
+      "evidenceIds": [
+        "b361-hourglass"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Output classes differ in available evidence, so different rules can be principled rather than opportunistic.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "kant_authorization",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Migration choice and independent rescue evidence support agency, while nonresponse can leave a genuine owner with no usable witness.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Continuing to accept a broken signature also defeats agency by allowing an attacker to impersonate authorization.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "kant_persons_as_ends",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Adding rescue rather than simply discarding all old claims recognizes owners as claimants. Uncovered owners still bear substantial harm for ecosystem protection.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The theft-prevention justification can respect persons if exclusions are demonstrated to be unavoidable and narrowly limited.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A holder unable to satisfy the new proof has a serious complaint, as does a victim of theft under permissive rules. The incomplete rescue and P2PK choices leave that comparison open.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A broad rescue route might remove the strongest complaints for many users, leaving a smaller irreducible hard case.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Several years' notice gives typical active users meaningful opportunity; it does not establish that incapacitated owners or heirs can comply.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The longer window and later rescue may accommodate circumstances that a simple deadline would not.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_reciprocity",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "The design offers a reason to absent owners—protection from theft—but does not settle the complaint of an owner for whom no rescue witness exists.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The authors acknowledge incomplete coverage rather than asserting every owner can recover.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_equal_standing",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "General cryptographic rules avoid named-owner privileges, but unequal recovery eligibility can leave materially different levels of protection.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Relevant differences in authenticating evidence can justify different procedures without denying equal standing.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_fair_opportunity",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A common migration window is broadly available, yet technical history, retained metadata and deployment access still determine who is protected.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Wallet tooling and aggregated proofs could reduce practical barriers without changing the principle.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_least_advantaged",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "Neither on-chain dormancy nor wallet type identifies the least advantaged people, and the draft supplies no distributional evidence that resolves their prospects.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Preventing broad theft may particularly help vulnerable dependents, but the available evidence does not establish that comparison.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "republican_private_power",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Independent rescue can constrain key breakers, but the scope of that protection is unresolved and an Hourglass route would still permit attacker competition.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A well-designed rescue rule could remove attacker discretion for most eligible balances.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "republican_public_power",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Public prospective rules constrain case-by-case intervention, while setting the rescue boundary and P2PK treatment still creates consequential governance choices.",
+      "evidenceIds": [
+        "b361-hourglass"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Deterministic validation can substantially reduce administrative discretion once the rules are specified.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "republican_contestability",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "A BIP discussion and possible fork do not establish effective correction for a person excluded by a rescue rule. The eventual challenge and review process is unspecified.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A mechanically verifiable proof can avoid discretionary petitions, although it cannot help someone who never had the required witness.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Planning a staged transition and studying rescue shows foresight; selecting a restrictive path before its recovery limits are known leaves major practical judgment unresolved.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Design work can responsibly precede final activation decisions, and the draft does not claim to be deployable now.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_integrity",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "The current text openly identifies recovery's knowledge-asymmetry requirement and unknown coverage, and explicitly addresses Hourglass rather than hiding the P2PK problem.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A reader can still object that optimistic language about mild exclusion outruns the unspecified rescue mechanism.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_stewardship",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "The framework accepts responsibility for future theft risk while preserving a recovery objective; excluded holders and unresolved rollout burdens remain substantial stewardship gaps.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Coordinating early can be more responsible than postponing a foreseeable institutional problem.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "care_attentiveness",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The published framework does not specify how illness, inheritance and other inability to respond change the transition design. Absence of that detail is unresolved evidence rather than proof of indifference.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Long notice and rescue can help such people, even without naming every circumstance.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "care_competent_support",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "A timeframe is specified, but practical support, accessible rescue tools and inheritance procedures are not sufficiently specified to score competent assistance.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Implementation work could supply that support without changing the framework.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "care_responsiveness",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "How exclusion errors or unexpected claimant circumstances would be handled remains outside the current specified procedure.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Independent proof-based rescue may reduce reliance on charity, but the concrete pathway must exist.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_burdens",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "The design can prevent windfalls to key breakers while moving costs toward people who cannot migrate or satisfy the new proof. Which burden dominates is unresolved.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Broad inexpensive rescue could sharply reduce the unequal burden relative to unrestricted theft.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_effective_access",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Eligibility depends on wallet derivation history and retained secrets, not only willingness to comply; a common deadline cannot erase those differences.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Using widespread wallet structures may offer far broader access than identity-based adjudication.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_equal_standing",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A proof-based rule avoids personal patronage but can divide holders into protected and practically excluded classes without a specified remedy.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Different evidence requirements need not create inferior moral status if the reasons and feasible alternatives are public.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "act_direct_welfare",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Owners retain a spending route, but a network-wide one-bitcoin exit allowance imposes delay and fee competition. The cap also leaves key breakers eligible to take the same funds.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "When few legitimate owners remain, gradual access could impose much less harm than a permanent freeze.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Leaving an exit route preserves an option for returning owners, while permanently scarce capacity creates costs even if the attack takes much longer than expected.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The throttle is a bounded compromise between unlimited exposure and complete exclusion.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "rule_general_acceptance",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A general rate limit can contain disruption, yet repeated use would teach holders that access may be rationed without restoring exclusive authorization.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A transparent type-based throttle can be preferable to discretionary intervention or arbitrary forfeiture.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "rule_reliance",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The rule preserves eventual formal spending, while turning an originally unrestricted balance into a potentially prolonged queue.",
+      "evidenceIds": [
+        "hg-notice"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Advance notice lets responsive owners escape the queue before the rule applies.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "rule_adoption_costs",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "One shared exit slot creates a bidding contest and makes migration slow by design; owner and attacker incentives are not aligned.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "P2PK is a bounded legacy class, so active users can move before activation and avoid recurring costs.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "locke_title",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "No balance is declared abandoned or reassigned, but limiting throughput does not protect a rightful owner from a breaker using the same key.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Keeping a late spending route respects continuing claims more than extinguishing them outright.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "locke_limited_authority",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A public, mechanically bounded P2PK rule limits intervention by script type and quantity rather than inferred owner identity.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A fixed algorithm does not itself establish consent or legitimate authority to encumber old holdings.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "locke_proportional_preservation",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A throttle is less absolute than a ban, but its scale and permanent queue can impose major burdens without excluding the threatened wrongdoer.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "When no independent owner witness exists, reducing the harm while keeping access may be the least restrictive feasible compromise.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_acquisition",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The original controller's formal route remains, yet the same rule recognizes a breaker's spending capability and cannot preserve historical entitlement exclusively.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The proposal does not claim that technical ability creates moral title; it rejects permanently destroying the original route.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A rightful owner can still authorize a transaction, but forced rationing and eventual unauthorized spending remain material compromises.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The owner retains more choice than under irreversible freezing, and nothing compels a voluntary sale.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_rectification",
+      "status": "scored",
+      "value": 4,
+      "range": [
+        3,
+        4
+      ],
+      "confidence": "medium",
+      "rationale": "The rule does not select a replacement owner or attempt evidence-free rectification of historic holdings.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Fee capture and attacker use can redistribute value in practice, so this narrow score cannot settle the title and consent criteria.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "kant_universal_rule",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The same P2PK rule applies regardless of presumed identity, but preserving authorization and permitting key-breaker spends pull the principle in different directions.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Different output classes have different rescue possibilities, which can justify a specific P2PK rule.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "kant_authorization",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Late owners keep a choice to spend, although an ordinary signature cannot establish whose choice it is after compromise.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "An indefinite route is meaningful agency for an owner who otherwise would be permanently excluded.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "kant_persons_as_ends",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Avoiding a total lock recognizes absent owners, while rationing their access to limit system-wide disruption risks making their claims a tool for other holders' stability.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The design attempts to protect both absent owners and the broader institution rather than sacrificing either without limit.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A late owner can object to decades of rationing or attacker competition; a freeze victim can object that no access is worse. Neither serious complaint disappears.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Where the owner can eventually withdraw before any attacker appears, the throttle may reduce the strongest deprivation complaint.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Proposed advance notice permits responsive holders to migrate, and no final claim deadline applies. Fees and incapacity can still make access unreasonable.",
+      "evidenceIds": [
+        "hg-notice"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Retaining the old key route is more accessible to an heir than demanding wallet metadata that never existed.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_reciprocity",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The proposal gives both market-protection and owner-access reasons, but the owner outbid by a breaker still has an unanswered personal objection.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "An irreducible authentication problem can leave every feasible option open to a serious objection.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_equal_standing",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A uniform script rule avoids special treatment of a presumed founder, but a competitive exit market does not deliver equal effective protection.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Avoiding identity tests and permanent exclusions preserves important formal standing.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_fair_opportunity",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "Access to scarce block capacity depends on fee bidding, and after compromise ownership competes with the attacker's resources.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Low demand before a break may allow ordinary holders to exit without severe competition.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_least_advantaged",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The proposal does not identify the least advantaged affected people or establish whether their benefit from systemic stability exceeds the access burden.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Returning owners or heirs may benefit from any surviving route, but that does not identify their social position.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "republican_private_power",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "A breaker still has unilateral capacity to spend and miners allocate the scarce inclusion opportunity; throughput limits do not remove that private power.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The cap constrains how quickly a breaker can exercise power over the whole P2PK pool.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "republican_public_power",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The deterministic cap limits discretion after activation, but affected owners' control over introducing or revising the restriction is not specified.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A transparent fixed cap is less arbitrary than a committee making address-by-address decisions.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "republican_contestability",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "A holder can bid for inclusion but cannot challenge whether a competing signature represents an attacker. Keeping another fork is costly exit rather than an ownership appeal.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Open verification and continued access reduce the need for a discretionary recovery gatekeeper.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The design recognizes the harms of both total freezing and unlimited capture, but its narrow bottleneck can impose severe owner costs without solving authentication.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Practical judgment may reasonably favor a limited compromise where a perfect ownership test is unavailable.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_integrity",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The proposal and discussion acknowledge fee competition, miner benefits and the inability to distinguish original holders from attackers.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Some optimistic claims about market stabilization and easy owner exit remain contingent on behavior not established by the rule.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_stewardship",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Keeping a late route shows responsibility toward absent owners, while leaving them to a scarce-capacity contest is a serious stewardship limitation.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A fixed, transparent exit path can be more durable and less paternalistic than assigning a recovery authority.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "care_attentiveness",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "An open-ended route accommodates someone returning after a missed window. The mechanism still does not adapt to the circumstances of dependent owners.",
+      "evidenceIds": [
+        "hg-notice"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The absence of a final deadline is itself a substantial accommodation compared with permanent exclusion.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "care_competent_support",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "The old key remains usable but the mechanism provides no priority or affordability protection for an owner unable to win the exit auction.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A familiar key-based spend may be simpler than novel recovery proofs and could need little additional tooling.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "care_responsiveness",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "Late return remains possible without a discretionary petition, but the cap cannot respond to individual hardship or reverse attacker capture.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "A personal exception system could create more dependency and abuse than the uniform continuing route.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_burdens",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "A scarce exit allowance channels value toward successful fee bidders and miners, with possible windfalls for capable breakers.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "The cap spreads market disruption over time and does not name a privileged recipient of the balances.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_effective_access",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "Formal equal access to one slot leaves owners with unequal financial and technical capacity to secure inclusion.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "Before an attack and under low demand, the relevant access barrier could be much smaller.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_equal_standing",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "No address is selected by a conjectured identity, but practical control can still depend on powerful miners and well-resourced competitors.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case"
+      ],
+      "counterargument": "An objective rule avoids making owners plead their identity or worthiness to a recovery committee.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "act_direct_welfare",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "act_spillovers",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Researching an independent recovery witness preserves options before deciding whether to disable old authorization. The prototype imposes no compulsory loss itself.",
+      "evidenceIds": [
+        "zkp-binding"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "Treating the prototype as deployment-ready would reverse this assessment because spending-transaction binding is unfinished.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "rule_general_acceptance",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "rule_reliance",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "rule_adoption_costs",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Batching can spread verification artifacts, but the demonstrated proof sizes and proving resources make integration a material design problem.",
+      "evidenceIds": [
+        "auth-zkp-resources"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "Substantial optimization and aggregation could make the eventual cost acceptable; current laboratory figures do not measure production burden.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "locke_title",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A retained derivation secret can support continuity of control after the exposed child key fails, but it neither establishes every historical title nor covers wallets without that history.",
+      "evidenceIds": [
+        "zkp-eligibility"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "For eligible wallets this is substantially better evidence than a reconstructed child scalar alone.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "locke_limited_authority",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "locke_proportional_preservation",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_acquisition",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The proposed relation ties a claimant to a deeper wallet history instead of simply rewarding key reconstruction. It is evidence of control, not a complete proof of legitimate acquisition.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "An attacker who stole the seed before the break could satisfy the same relation.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The current proof is not bound to a spending transaction, so it cannot yet establish authorization of the particular transfer being evaluated.",
+      "evidenceIds": [
+        "zkp-binding"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "Adding the explicitly planned sighash binding may close this gap, but that is a completed variant rather than the current prototype.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_rectification",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "kant_universal_rule",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "kant_authorization",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The design can establish knowledge of a wallet secret, but the current receipt does not yet authenticate the owner's chosen transaction.",
+      "evidenceIds": [
+        "zkp-binding"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A correctly implemented transaction binding would let the same idea support meaningful authorization.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "kant_persons_as_ends",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_reciprocity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_equal_standing",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_fair_opportunity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_least_advantaged",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "republican_private_power",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The independent secret could exclude a child-key breaker, but the incomplete authorization binding prevents a supported claim that this prototype removes appropriation power.",
+      "evidenceIds": [
+        "zkp-binding"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "Its proof relation is a useful building block even though it is not yet a safe spending rule.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "republican_public_power",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "republican_contestability",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A working proof demonstration tests whether recovery can be built before treating mass exclusion as unavoidable, while documenting remaining production work.",
+      "evidenceIds": [
+        "zkp-binding"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "Complex cryptographic machinery can create new failure modes and review burdens even when the mathematical idea is sound.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_integrity",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        3,
+        4
+      ],
+      "confidence": "medium",
+      "rationale": "The README explicitly identifies the missing spending-transaction binding and presents the work as a proof of concept.",
+      "evidenceIds": [
+        "zkp-binding"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "Claims about the proof system's eventual quantum security still require independent technical review and concrete parameter analysis.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_stewardship",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "care_attentiveness",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "care_competent_support",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The prototype creates a concrete candidate path for holders who retained qualifying secrets, rather than promising that every lost key can be restored.",
+      "evidenceIds": [
+        "zkp-eligibility"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "It is not yet an accessible wallet recovery tool, and no amount of support can supply a derivation witness that never existed.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "care_responsiveness",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_burdens",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_effective_access",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Aggregation can reduce repeated proof overhead, while recovery still depends on wallet history, retained metadata and meaningful proving resources.",
+      "evidenceIds": [
+        "auth-zkp-resources"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "Shared tooling could reduce expertise and hardware barriers, but cannot eliminate differences in eligible secrets.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip32_pq_zkp",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_equal_standing",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a proof-of-concept recovery verifier, not a rule selecting which existing coins must satisfy it. Sunset, remedy, rollout and institutional entitlement questions require a separately specified policy.",
+      "evidenceIds": [
+        "zkp-lanes"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_zkp_current"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "act_direct_welfare",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "For holders with a surviving witness, delayed recovery offers a way back to control; waiting, publication costs and censorship risks remain.",
+      "evidenceIds": [
+        "dk-sequence"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A simpler verifier and batching may make the overall recovery burden much smaller than heavy proof systems.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "act_spillovers",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A generic transport can support several independent witnesses without deciding a blanket exclusion policy in advance.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "Deferring witness policy also leaves the hardest theft-versus-exclusion tradeoff unresolved.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "rule_general_acceptance",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "rule_reliance",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "rule_adoption_costs",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Two-step signing and a substantial wait create a coordination burden, while batching and reusable key certification help reduce repeated work.",
+      "evidenceIds": [
+        "dk-sequence"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A familiar wallet import flow and aggregation could make the delay manageable for ordinary users.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "locke_title",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Recovery can reconnect an eligible holder to an existing output, but success depends on a witness the attacker lacks and on transaction inclusion.",
+      "evidenceIds": [
+        "dk-risk"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "This is a substantial protection for some owners even when no universal rescue is possible.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "locke_limited_authority",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "locke_proportional_preservation",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_acquisition",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "A prior commitment to an independent witness can distinguish control from newly reconstructed curve-key possession. The witness still does not establish a complete morally legitimate title history.",
+      "evidenceIds": [
+        "dk-sequence"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "Compromised or historically shared recovery information can be possessed by someone other than the entitled owner.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Certifying a PQ signing key lets the eligible holder authorize the eventual transaction without fixing every payment detail at commitment time.",
+      "evidenceIds": [
+        "dk-risk"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "Sustained censorship and leaked recovery witnesses can still let unauthorized actors compete for the coins.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "nozick_rectification",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "kant_universal_rule",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "kant_authorization",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The certified PQ key supports a holder's effective choice of spend, rather than treating the broken curve signature as sufficient authority.",
+      "evidenceIds": [
+        "dk-sequence"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "That agency depends on the correct witness policy and assumptions about inclusion and secrecy.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "kant_persons_as_ends",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The delayed procedure leaves a route for eligible holders without requiring pre-Q-day activity, but publication and waiting are real burdens.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "For a holder without the selected recovery witness, a mandatory deployment would provide no reasonable opportunity at all.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "scanlon_reciprocity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_equal_standing",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_fair_opportunity",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "rawls_least_advantaged",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "republican_private_power",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The scheme constrains key breakers who lack the witness, yet sustained miner censorship can create a new appropriation opportunity.",
+      "evidenceIds": [
+        "dk-risk"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "The proposed delay and inclusion incentives can make such collusion difficult without creating a recovery committee.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "republican_public_power",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "republican_contestability",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        2,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "The design systematically addresses commitment, revelation, batching and incentive problems instead of assuming that a timestamp alone solves recovery.",
+      "evidenceIds": [
+        "dk-risk"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "Its censorship model and parameter choices require scrutiny; practical security may depend on behavior the protocol cannot compel.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_integrity",
+      "status": "scored",
+      "value": 3,
+      "range": [
+        3,
+        4
+      ],
+      "confidence": "medium",
+      "rationale": "The author explicitly states censorship, delay and eligibility limitations and leaves policy selection visible rather than implying universal recovery.",
+      "evidenceIds": [
+        "dk-risk"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "Claims about resistance to collusion remain theoretical design claims, not measured deployment evidence.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "virtue_stewardship",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "care_attentiveness",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "care_competent_support",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Batching and a later return to complete recovery can make a usable tool possible without demanding continuous online presence.",
+      "evidenceIds": [
+        "dk-sequence"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A two-step flow can still be difficult for dependent users, and the proposal does not implement the support service itself.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "care_responsiveness",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_burdens",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_effective_access",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "medium",
+      "rationale": "Aggregation and simple verification can reduce some technical barriers, but witness availability, fees and timely inclusion remain unequal.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "An essential-secret-only policy could exclude people because of old wallet choices beyond their current control.",
+      "flags": []
+    },
+    {
+      "proposalId": "dropkick",
+      "scenarioId": "orderly",
+      "criterionId": "egalitarian_equal_standing",
+      "status": "not_applicable",
+      "value": null,
+      "range": null,
+      "confidence": "high",
+      "rationale": "This is a recovery proof transport whose author deliberately leaves UTXO-to-witness policy unspecified. This criterion requires the missing disposition or institutional policy, rather than only commit/reveal mechanics.",
+      "evidenceIds": [
+        "dk-policy"
+      ],
+      "assumptionIds": [
+        "auth_component_boundary",
+        "auth_dropkick_witness"
+      ],
+      "counterargument": "A separately specified deployment package could make this criterion applicable. Its safeguards and burdens must be scored at that level rather than inherited from this component.",
+      "flags": []
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "act_direct_welfare",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Keeping the published five-year sequence means exposed holders can face an attack before Phase B rescue restrictions take effect. Voluntary migration helps responsive users, but the deadline is not near-term protection.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Accelerating the schedule could improve protection, but would be an amendment with different notice and exclusion costs.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The specified delay is poorly matched to independently credible danger within months; retaining it exposes unmigrated balances during the relevant risk period.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "The rescue and activation machinery may not be safely compressible, so a faster alternative also has serious costs.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "rule_general_acceptance",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "A general principle of replacing broken authentication remains sound, but a fixed multiyear transition does not fit every failure's lead time.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "A final deployment could make the timetable conditional on technical readiness and threat evidence; that flexibility is not specified here.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "rule_reliance",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Users cannot safely rely on the advertised long transition window if public-key recovery may become practical before it ends.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "The timetable still accurately states when restrictions begin, and users can treat it as an outer limit rather than a safety guarantee.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "rule_adoption_costs",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "An announced multiyear process does not itself resolve the need to coordinate incomplete wallets and custody systems within months.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "The framework may still focus attention and investment enough to accelerate voluntary action.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "locke_title",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The rescue objective preserves the language of continuing title, but timely protection is absent for an exposed owner whose key is broken before Phase B.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Eligible holders might still move or prepare independent proofs before the attack; losses are not inevitable for everyone.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "kant_authorization",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The intended later proof rule supports authentic agency, yet a breaker can use the old authorization during the unshortened transition.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Responsive owners retain choices now, and changing the timetable would itself constrain some users' agency.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The nominal window is long, but the safe opportunity to migrate is now only months and some infrastructure is incomplete.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "An independently credible warning may prompt rapid adoption before any compulsory restriction is needed.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "republican_private_power",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "A key breaker arriving before Phase B remains unconstrained by the future rescue rule; the document's proposed schedule cannot be counted as present protection.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Independent-secret recovery could substantially constrain that power once implemented and active.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Planning remains useful, but retaining a five-year protective timetable when the relevant danger is months away is a poor fit to the stipulated circumstances.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Safe deployment may still require more time; the score does not imply an unsafe rushed rule is wise.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "act_direct_welfare",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Some losses have already entered shared history, and the future sunset neither restores those balances nor promptly blocks further legacy-key capture on its published timetable.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Voluntary migration and eventual independent-proof recovery can still prevent additional losses for some holders.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "With a practical break demonstrated, the main uncertainty is no longer whether exposed keys are at risk. A multiyear restriction schedule leaves preventable exposure unresolved.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Technical uncertainty about rescue and safe activation still argues against pretending any emergency fix is ready.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "rule_general_acceptance",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        3
+      ],
+      "confidence": "low",
+      "rationale": "Replacing compromised authorization is a sound general rule, but this particular unshortened schedule is not a complete emergency response.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "A pre-agreed schedule can constrain opportunistic emergency governance even when its timing becomes uncomfortable.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "rule_reliance",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Formal notice remains predictable while the broken authorization no longer sustains users' substantive expectation of exclusive control.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "The BIP never guaranteed that cryptography would remain safe until its deadline.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "rule_adoption_costs",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The draft's coordination path does not itself solve migration during active compromise or supply a completed rescue verifier.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "A clear existing framework may still make eventual coordination easier than designing one from scratch.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "locke_title",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The framework identifies a way to preserve some surviving claims but cannot restore already spent balances or protect all remaining exposed owners during its delay.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Declining to reverse history avoids depriving later good-faith recipients and does not deny that original victims had claims.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "nozick_acquisition",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Independent ancestry remains relevant evidence, but the published future sequence does not preserve exclusive exercise of existing title during an ongoing break.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Some proof-eligible balances may survive until the rule becomes active, so the historical approach still has value.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "kant_authorization",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The eventual rescue rule seeks genuine authorization, while the unchanged transition continues to admit signatures that no longer identify whose decision they express.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "An incomplete rescue rule should not be deployed simply to claim immediate respect for agency.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The opportunity to wait out a multiyear transition has disappeared for exposed balances, and late owners can face irreversible loss before the rule helps them.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "The constraint arises partly from cryptographic compromise rather than a demand invented by the proposal.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "republican_private_power",
+      "status": "scored",
+      "value": 0,
+      "range": [
+        0,
+        1
+      ],
+      "confidence": "low",
+      "rationale": "For remaining exposed outputs, a demonstrated key breaker retains unilateral appropriation power while Phase B is still years away on the published clock. A future rescue rule does not constrain that present power or restore previously spent balances.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Some responsive holders can still migrate, and eventual independent-proof recovery may help surviving eligible outputs. Neither benefit establishes present protection for the unmoved exposed hard case.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The as-written multiyear plan is an incomplete response to an already demonstrated break; it needs a separately justified emergency decision.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "That does not discredit research into the rescue machinery or imply any specific emergency alternative is costless.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "imminent",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "The cap can limit flows once active, but constraining exits also slows owners precisely when they need to migrate quickly. No specified activation date guarantees protection before a months-away attack.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Substantial advance notice and pre-activation migration could leave relatively few legitimate owners in the restricted class.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "imminent",
+      "criterionId": "scanlon_fair_opportunity",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "Little safe time and incomplete migration systems weaken the practical opportunity to leave before the throttle; the public discussion's advance-notice aspiration supplies no concrete minimum.",
+      "evidenceIds": [
+        "hg-notice"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "The continuing route means missing the pre-activation window is not itself a final forfeiture.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "imminent",
+      "criterionId": "virtue_practical_wisdom",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "A narrow damage cap can be useful under urgency, but activating a migration bottleneck close to the attack complicates owner protection.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Applying the cap only to deprecated P2PK limits this tension and avoids slowing all modern migration.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "act_direct_welfare",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "A late owner now competes for limited capacity against actors who may know the same key; preserving formal spendability does not preserve that owner's funds. Earlier confirmed theft is untouched.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "The cap limits further throughput and can leave some owners a chance that a permanent lock would eliminate.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "act_uncertainty",
+      "status": "scored",
+      "value": 2,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "The cap limits the rate of a now-demonstrated threat, yet leaves its ultimate allocation to a contest between indistinguishable signers.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "In the no-independent-secret hard case, throttling may preserve more options than an irreversible freeze.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "locke_title",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "Continued signing access cannot preserve a rightful owner's exclusive claim when a breaker can sign identically and win the slot.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "No new beneficiary is chosen by governance, and some original holders may still successfully withdraw.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "nozick_acquisition",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "The rule permits a reconstructed key to defeat an original holder's exercise of historical entitlement, even though it does not declare the breaker morally entitled.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "The original owner's formal claim is not extinguished by the protocol itself; the harm comes through an admitted attacker.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "A block can now include an unauthorized spend from the same key, so continued validity no longer reliably tracks an owner's voluntary transfer.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Some included spends will still be legitimate; the protocol cannot classify every movement as theft.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "kant_authorization",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "The rule continues to accept a witness that no longer distinguishes an owner's chosen transfer from an attacker's.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "A uniform restriction also cannot identify the authentic owner, so a competing freeze would override genuine choices too.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "An owner who loses the slot to a known-capable class of breakers has a grave complaint that the cap does not answer; systemic pacing is not compensation for that loss.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "A permanently frozen owner has another grave complaint, so this lower score does not establish a universally superior alternative.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "republican_private_power",
+      "status": "scored",
+      "value": 0,
+      "range": [
+        0,
+        1
+      ],
+      "confidence": "medium",
+      "rationale": "For an output whose key the breaker knows, the owner remains subject to that actor's unilateral spending power; the one-bitcoin cap limits speed rather than removing domination.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "The cap constrains aggregate exercise of that power and may delay a particular appropriation.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "care_competent_support",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        1
+      ],
+      "confidence": "medium",
+      "rationale": "Retaining the old key is no longer competent protection when others can reconstruct it, and the exit auction offers no priority for a vulnerable owner.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "There can still be a narrow practical opportunity to withdraw before the attacker wins inclusion.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "egalitarian_equal_standing",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "medium",
+      "rationale": "A contested key and scarce inclusion make owners' practical position dependent on computationally and economically powerful actors, despite formally identical rules.",
+      "evidenceIds": [
+        "hg-neutral"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "No identity gatekeeper is introduced, and the formal route remains open to all controllers.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The published timetable supplies no active stronger authorization during the short safe window; exposed owners can lose effective control before Phase B. The later mandatory proof can still exclude other legitimate holders.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Owners who can act promptly retain a voluntary migration route, and earlier compulsory restrictions would create a competing entitlement cost.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "rawls_fair_opportunity",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "A nominal multiyear schedule cannot provide years of safe opportunity when compromise is imminent or demonstrated. Incomplete rollout, retained secrets and capacity to act now become decisive barriers.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Available secure destinations can still protect some prompt movers; the score does not imply that every owner is equally exposed.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "egalitarian_effective_access",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Immediate ability to migrate and retained wallet secrets determine protection while the published Phase B safeguard remains years away. Formal common eligibility does not close those practical access gaps.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Some barriers may be technically unavoidable rather than arbitrary distinctions, and accessible tooling could reduce others.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "An exposed holder facing appropriation before the future rescue rule has a grave complaint that the original long timetable cannot presently answer. The draft adds no completed guarantee absent from the corresponding full package.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "Earlier exclusion could generate an equally grave complaint for another owner; a lower score does not identify a universally preferable emergency policy.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "nozick_voluntary_transfer",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "The published timetable supplies no active stronger authorization during the short safe window; exposed owners can lose effective control before Phase B. The later mandatory proof can still exclude other legitimate holders.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Owners who can act promptly retain a voluntary migration route, and earlier compulsory restrictions would create a competing entitlement cost.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "rawls_fair_opportunity",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "A nominal multiyear schedule cannot provide years of safe opportunity when compromise is imminent or demonstrated. Incomplete rollout, retained secrets and capacity to act now become decisive barriers.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Available secure destinations can still protect some prompt movers; the score does not imply that every owner is equally exposed.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "egalitarian_effective_access",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "Immediate ability to migrate and retained wallet secrets determine protection while the published Phase B safeguard remains years away. Formal common eligibility does not close those practical access gaps.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Some barriers may be technically unavoidable rather than arbitrary distinctions, and accessible tooling could reduce others.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "scanlon_personal_complaints",
+      "status": "scored",
+      "value": 1,
+      "range": [
+        0,
+        2
+      ],
+      "confidence": "low",
+      "rationale": "An exposed holder facing appropriation before the future rescue rule has a grave complaint that the original long timetable cannot presently answer. The draft adds no completed guarantee absent from the corresponding full package.",
+      "evidenceIds": [
+        "b361-rescue"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history"
+      ],
+      "counterargument": "Earlier exclusion could generate an equally grave complaint for another owner; a lower score does not identify a universally preferable emergency policy.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "orderly",
+      "criterionId": "act_spillovers",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "Migration, exclusion, confidence effects, coordination costs and possible fragmentation are relevant channels. The draft and this scenario do not establish their net systemic welfare effect; stating anticipated benefits does not supply a causal outcome model.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_systemic_welfare_unknown"
+      ],
+      "counterargument": "A specified adoption, attack and welfare model could establish a favorable or adverse direction. The present unresolved score does not deny that stronger authentication can protect particular holders.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "imminent",
+      "criterionId": "act_spillovers",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "Migration, exclusion, confidence effects, coordination costs and possible fragmentation are relevant channels. The draft and this scenario do not establish their net systemic welfare effect; stating anticipated benefits does not supply a causal outcome model.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_imminent_timing",
+        "auth_systemic_welfare_unknown"
+      ],
+      "counterargument": "A specified adoption, attack and welfare model could establish a favorable or adverse direction. The present unresolved score does not deny that stronger authentication can protect particular holders.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "bip361",
+      "scenarioId": "postbreak",
+      "criterionId": "act_spillovers",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "Migration, exclusion, confidence effects, coordination costs and possible fragmentation are relevant channels. The draft and this scenario do not establish their net systemic welfare effect; stating anticipated benefits does not supply a causal outcome model.",
+      "evidenceIds": [
+        "b361-phases"
+      ],
+      "assumptionIds": [
+        "auth_draft_as_written",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history",
+        "auth_systemic_welfare_unknown"
+      ],
+      "counterargument": "A specified adoption, attack and welfare model could establish a favorable or adverse direction. The present unresolved score does not deny that stronger authentication can protect particular holders.",
+      "flags": [
+        "legitimate_holder_exclusion",
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "orderly",
+      "criterionId": "act_spillovers",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The rule bounds P2PK release speed, but its effects on confidence, security, fee capture and system-wide welfare are not established by that bound. Neither a predicted price benefit nor a possible split supplies a net welfare finding.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_systemic_welfare_unknown"
+      ],
+      "counterargument": "With a specified attack trajectory, market response and stakeholder welfare model, the cap could have a defensible directional assessment. Its concrete direct access burdens are evaluated separately.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "imminent",
+      "criterionId": "act_spillovers",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The rule bounds P2PK release speed, but its effects on confidence, security, fee capture and system-wide welfare are not established by that bound. Neither a predicted price benefit nor a possible split supplies a net welfare finding.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_systemic_welfare_unknown",
+        "auth_imminent_timing"
+      ],
+      "counterargument": "With a specified attack trajectory, market response and stakeholder welfare model, the cap could have a defensible directional assessment. Its concrete direct access burdens are evaluated separately.",
+      "flags": [
+        "attacker_capture"
+      ]
+    },
+    {
+      "proposalId": "hourglass_v2",
+      "scenarioId": "postbreak",
+      "criterionId": "act_spillovers",
+      "status": "unresolved",
+      "value": null,
+      "range": null,
+      "confidence": "low",
+      "rationale": "The rule bounds P2PK release speed, but its effects on confidence, security, fee capture and system-wide welfare are not established by that bound. Neither a predicted price benefit nor a possible split supplies a net welfare finding.",
+      "evidenceIds": [
+        "hg-cap"
+      ],
+      "assumptionIds": [
+        "auth_hourglass_destination",
+        "auth_p2pk_hard_case",
+        "auth_postbreak_history",
+        "auth_systemic_welfare_unknown"
+      ],
+      "counterargument": "With a specified attack trajectory, market response and stakeholder welfare model, the cap could have a defensible directional assessment. Its concrete direct access burdens are evaluated separately.",
+      "flags": [
+        "attacker_capture"
+      ]
+    }
+  ],
+  "proposalFlags": {
+    "bip360": [],
+    "bip361": [
+      "legitimate_holder_exclusion",
+      "attacker_capture"
+    ],
+    "hourglass_v2": [
+      "attacker_capture"
+    ],
+    "bip32_pq_zkp": [],
+    "dropkick": []
+  },
+  "reviewNotes": [
+    "All 165 orderly criteria are represented, including explicit unresolved and N/A records. There are 46 explicit scenario replacements; omission means reviewed inheritance.",
+    "BIP361's P2PK path remains unresolved here. The separate BIP361 + Hourglass package must specify its own assumptions and must not be presented as already adopted.",
+    "BIP361 gets no benefit from a silently accelerated deadline. Imminent and postbreak evaluations retain the published multiyear sequence.",
+    "Hourglass leaves early-owner spending formally open. The attacker_capture flag records indistinguishable witnesses; it is not a blanket permanent-freeze policy.",
+    "Hourglass's low postbreak private-power assessment does not assert that every P2PK spend is theft.",
+    "The three components retain the same narrow assessment across scenarios. They specify no complete deployment timetable, and scenarios do not add missing guarantees. ZKP transaction binding remains unfinished after the break.",
+    "Rawls's least-advantaged criterion remains unresolved for the two authored policies because outputs do not identify people's social position.",
+    "Proof eligibility is not a complete theory of title: stolen seeds, heirs and legal claims remain distinct from cryptographic control.",
+    "Positive research and stewardship scores do not establish production readiness or safety for live funds.",
+    "Ordinal assessments and ranges are contestable interpretations, not probabilities, measured welfare or expert agreement.",
+    "Cross-review lowered BIP360 reliable-expectations to 3 [2,3]: preserving current spending conditions locally does not satisfy the top anchor for a complete ownership and emergency rule.",
+    "Cross-review aligned the original draft with the explicit same-clock completed package in acute scenarios: no unsupported draft advantage for voluntary transfer, fair access or strongest complaints. Postbreak private power is 0 [0,1] for exposed unmoved outputs while Phase B is inactive.",
+    "Cross-review harmonized act_spillovers as unresolved for full policies in every scenario: known channels and author predictions do not establish their net systemic welfare effect."
+  ]
+}

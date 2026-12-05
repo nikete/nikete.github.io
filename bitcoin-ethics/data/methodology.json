@@ -1,0 +1,328 @@
+{
+  "version": "1.0.0",
+  "asOf": "2026-12-05",
+  "title": "Bitcoin’s Social Contract",
+  "subtitle": "A pluralist benchmark of cryptographic migration",
+  "shortDescription": "Compare proposals through explicit ethical rubrics. Inspect the assumptions, evidence and trade-offs behind every assessment.",
+  "assessmentLabel": "AI-assisted analyst assessment",
+  "epistemicStatus": "A structured, contestable interpretation of proposal documents under hypothetical scenarios. These scores are not experimental results, expert consensus, a philosopher’s endorsement, or a forecast that Bitcoin’s cryptography will fail.",
+  "centralQuestion": "Which promises does a proposal preserve when original spending conditions no longer reliably authenticate authorized ownership?",
+  "scenarios": [
+    {
+      "id": "orderly",
+      "name": "Orderly transition",
+      "shortName": "Time to migrate",
+      "description": "A credible future threat is anticipated, a secure destination is available, and holders have several years of practical notice before the old authentication becomes vulnerable.",
+      "hypothetical": true,
+      "assumptions": [
+        "There is no demonstrated practical attack yet in this scenario.",
+        "The policy’s required secure output and signature system can be deployed before any restrictive deadline.",
+        "A multiyear migration period is technically and institutionally possible.",
+        "Some legitimate holders remain unable to respond despite reasonable notice.",
+        "Absence and inactivity do not establish abandonment, consent or death."
+      ],
+      "keyQuestion": "Does a fair opportunity to migrate justify the treatment of owners who still do not migrate?",
+      "deploymentWarning": "The secure destination is a scenario assumption. A proposal that depends on an unavailable destination is not thereby ready for deployment today."
+    },
+    {
+      "id": "imminent",
+      "name": "Credible imminent threat",
+      "shortName": "Little time",
+      "description": "Independent evidence makes practical recovery of exposed keys credible within months; migration is possible but incomplete and coordination time is scarce.",
+      "hypothetical": true,
+      "assumptions": [
+        "The threat is supported by independently assessable technical evidence, not merely a price move, rumor or dormant-coin transaction.",
+        "A secure destination exists, but wallet, custody and user migration is incomplete.",
+        "The threat concerns long-exposed keys; sufficiently fast attacks on keys revealed during spending are not automatically assumed.",
+        "A deadline of several years cannot be compressed without changing the proposal’s implementation or timetable.",
+        "The scope and cost of an attack remain uncertain."
+      ],
+      "keyQuestion": "How does the proposal balance urgency against deprivation, mistakes and the feasibility of migration?",
+      "deploymentWarning": "Score the document as written. A shortened deadline is a separate amendment, not a silently improved version of the original proposal."
+    },
+    {
+      "id": "postbreak",
+      "name": "Practical break demonstrated",
+      "shortName": "After compromise",
+      "description": "Exposed-key recovery is practical and some disputed transfers have already entered the shared chain history. New secure signatures and the relevant hash assumptions remain sound.",
+      "hypothetical": true,
+      "assumptions": [
+        "An attacker and the original keyholder may know the same private scalar.",
+        "Ordinary signatures from that scalar cannot establish which person was authorized to spend.",
+        "Some transfers may be theft, while other visually similar transfers may be legitimate migration, inheritance or sale.",
+        "A prospective legacy-signature restriction does not undo transfers already confirmed before its activation.",
+        "Any restoration of earlier balances must specify a historical cutoff, reversal or reassignment rule, including treatment of innocent downstream recipients."
+      ],
+      "keyQuestion": "Which losses remain preventable, which would require changing accepted history, and what evidence supports the distinction?",
+      "deploymentWarning": "A recovery mechanism requiring an earlier commitment cannot be retroactively prepared after the break. A supposedly quantum-safe proof must use a still-protected secret, not only the compromised key."
+    }
+  ],
+  "ownerProfiles": [
+    {
+      "id": "prepared_holder",
+      "name": "Prepared holder",
+      "description": "Can act before compromise and migrate or make a qualifying prior commitment."
+    },
+    {
+      "id": "unprepared_hardened_seed",
+      "name": "Holder with a protected derivation secret",
+      "description": "Did not prepare in advance but retains a qualifying secret independent of the recovered exposed key."
+    },
+    {
+      "id": "early_independent_key",
+      "name": "Early independent keyholder",
+      "description": "Retains an old exposed P2PK key but no independently verifiable earlier commitment or qualifying additional recovery secret."
+    },
+    {
+      "id": "absent_legitimate_holder",
+      "name": "Absent owner or heir",
+      "description": "May have a legitimate claim but cannot act during the migration window because of incapacity, imprisonment, inheritance administration or other circumstances."
+    },
+    {
+      "id": "downstream_recipient",
+      "name": "Downstream recipient",
+      "description": "Receives funds after a disputed transfer and may be affected by later rollback or reassignment."
+    }
+  ],
+  "comparisonGroups": [
+    {
+      "id": "policy",
+      "name": "Disposition policies",
+      "description": "Policies that specify what happens to legacy claims, including explicitly labeled analytical comparators.",
+      "eligibleForWithinGroupComparison": true
+    },
+    {
+      "id": "component",
+      "name": "Technical components",
+      "description": "Output formats or recovery techniques that can support several different disposition policies.",
+      "eligibleForWithinGroupComparison": false,
+      "warning": "A component cannot be judged a complete migration policy merely because it provides one useful primitive. Missing decisions outside its scope receive N/A rather than a moral failure score."
+    }
+  ],
+  "scopeRules": [
+    "Do not rank an output-format BIP against an entire migration policy as if they were substitutes.",
+    "BIP 360 can enable multiple policy packages; it does not automatically decide the fate of all existing exposed outputs.",
+    "BIP 361’s actual current rescue and Hourglass language must be assessed rather than substituting a hypothetical blanket burn.",
+    "A research recovery component may be evaluated for its own guarantees, while system-wide legitimacy, notice and deployment decisions remain N/A.",
+    "Comparator rows must be labeled analytical baselines, with their assumptions made explicit; they are not assigned BIP numbers or presented as adopted policies.",
+    "Combining components creates a separately named policy package whose guarantees must be rechecked. Scores are not added across component rows."
+  ],
+  "scoreScale": {
+    "type": "ordinal",
+    "minimum": 0,
+    "maximum": 4,
+    "labels": {
+      "0": "Conflicts with the criterion",
+      "1": "Weak protection",
+      "2": "Mixed or conditional",
+      "3": "Substantial protection",
+      "4": "Strong protection under stated assumptions"
+    },
+    "note": "Each criterion supplies its own substantive anchors. The generic labels are interface shorthand; they do not replace those anchors or make intervals between scores empirically measurable."
+  },
+  "assessmentSchema": {
+    "proposalId": "Identifier of an immutable proposal snapshot or labeled comparator",
+    "scenarioId": "orderly | imminent | postbreak",
+    "criterionId": "Unique identifier from the lens rubric",
+    "status": "scored | unresolved | not_applicable",
+    "value": "Integer 0–4 when scored; otherwise null",
+    "range": "Inclusive pair of integers [low, high] spanning defensible alternative readings; null when not scored",
+    "confidence": "high | medium | low; confidence in the assessment’s documentary basis, not probability that a moral judgment is true",
+    "rationale": "One to three sentences linking an actual design fact to the criterion anchor, identifying who benefits or bears the burden",
+    "evidenceIds": "References to primary proposal facts or authoritative contextual sources",
+    "assumptionIds": "Scenario or comparator assumptions needed for the assessment",
+    "counterargument": "The strongest plausible reason to score differently",
+    "flags": "Named rights conflicts or operational limitations; flags do not silently change the score",
+    "inheritedFrom": "Optional reference to the base assessment when unchanged across scenarios"
+  },
+  "missingEvidenceRules": {
+    "unresolved": "Use when the issue is within the proposal’s scope but the text or evidence is insufficient to assess it. Absence of evidence is not automatically a zero.",
+    "notApplicable": "Use only when the issue is outside the stated component’s scope or logically irrelevant. Explain why.",
+    "lowScore": "Use when the design affirmatively fails a substantive anchor, not merely because its author did not use the evaluator’s favored vocabulary.",
+    "conditionalScore": "A conditional score must name the dependency and be visibly marked. Do not display a conditional guarantee as an unconditional one."
+  },
+  "uncertainty": {
+    "label": "Interpretive range",
+    "meaning": "A bounded range of defensible analyst assessments arising from specification ambiguity, scenario uncertainty or a contested ethical interpretation.",
+    "notMeaning": "Not a statistical confidence interval, sampling error, probability of attack, or measured expert disagreement.",
+    "confidenceDefinitions": {
+      "high": "A clear specification directly establishes the relevant design feature; the ethical mapping is explicit and only modestly contested within the rubric.",
+      "medium": "The feature is specified, but important conditions or a reasonable competing interpretation materially affect the assessment.",
+      "low": "The design is incomplete, coverage is uncertain, or the score depends heavily on unresolved assumptions."
+    }
+  },
+  "aggregation": {
+    "primaryDisplay": "Criterion vectors and evidence remain primary. A per-lens total is only a convenient summary of that rubric.",
+    "lensSummary": "Sum the three criterion scores and display rubric points out of 12; a 0–4 normalized mean may be used for a heatmap if the interface labels it a rubric summary.",
+    "weights": "Equal criterion weights by default. Any user changes must be visible, resettable and exported with the result.",
+    "coverage": "Only complete applicable policy assessments receive comparable lens summaries. Show coverage and unresolved values; do not impute missing values or reward a component for excluding difficult questions.",
+    "range": "Sum or average criterion endpoints using the same declared aggregation; label the result an interpretive envelope, not a calibrated confidence interval.",
+    "crossLens": "No default grand moral total or universal winner. Lenses represent substantively different commitments and often include noncompensable objections.",
+    "customAggregate": "If a user creates a custom cross-lens index, label it their chosen preference model, expose all weights and explain that linear compensation between ordinal judgments is an additional normative assumption. Do not present it as the benchmark’s verdict.",
+    "constraints": "Optional dealbreakers are explicit user-selected constraints, with the excluded cases shown. A high average never silently overrides a flagged rights conflict."
+  },
+  "dominance": {
+    "eligibility": "Compare only complete disposition policies assessed under the same scenario, rubric version, owner coverage and explicitly selected lens set.",
+    "pointEstimate": "A weakly dominates B if its displayed per-lens rubric summary is at least as high in every selected lens and strictly higher in at least one. Label this point-score dominance within this assessment.",
+    "robust": "A robustly dominates B only if A’s lower interpretive bound is at least B’s upper bound in every selected lens and strictly greater in at least one. This conservative test may find no dominators.",
+    "limits": "Dominance does not prove technical feasibility, community acceptance, legal validity or moral truth. Components and incomplete rows are excluded. If user constraints differ, recompute rather than reusing a universal frontier.",
+    "recommendedLabel": "Non-dominated under these assumptions"
+  },
+  "readiness": {
+    "separateFromEthics": true,
+    "fields": [
+      "document_status",
+      "specified_mechanism",
+      "available_implementation",
+      "independent_review",
+      "required_consensus_changes",
+      "deployment_dependencies",
+      "recovery_coverage",
+      "known_operational_limits"
+    ],
+    "rule": "A morally attractive design is not automatically ready to deploy. A mature implementation is not automatically morally justified. Display documentary readiness and scenario fit separately from ethical scores.",
+    "statusWarning": "A published BIP number does not mean adoption. A research prototype does not establish security, scalable implementation or live-chain recoverability."
+  },
+  "efficientScoringWorkflow": {
+    "baseScenario": "orderly",
+    "steps": [
+      "Freeze proposal snapshots and evidence facts before scoring.",
+      "Assess each in-scope criterion for each disposition policy in the orderly scenario; attach rationale, evidence, range and confidence.",
+      "Review imminent and postbreak scenarios criterion by criterion, retaining the base record only when the rationale is genuinely unchanged.",
+      "Store each changed scenario score as an explicit absolute replacement with its own rationale, not an unexplained additive bonus or penalty.",
+      "Expand all inherited and overridden assessments in the downloadable dataset so every visible cell is reproducible.",
+      "Independently challenge the highest, lowest and allegedly dominated policies; record any unresolved disagreement instead of manufacturing agreement."
+    ],
+    "why": "This avoids independently writing hundreds of repeated explanations while preserving complete traceability and visible scenario dependence.",
+    "prohibitedShortcut": "Do not calculate eleven moral scores by relabeling the same generic security score. A feature can support one lens and count against another."
+  },
+  "rightsFlags": [
+    {
+      "id": "legitimate_holder_exclusion",
+      "label": "Some legitimate holders lose access",
+      "question": "Can an owner who followed the original rules be unable to spend under this policy?"
+    },
+    {
+      "id": "attacker_capture",
+      "label": "Key recovery can enable unauthorized capture",
+      "question": "Can someone who derives the same old key spend without independent authorization evidence?"
+    },
+    {
+      "id": "unconsented_reassignment",
+      "label": "Claims are reassigned without owner consent",
+      "question": "Does the policy allocate another person’s holdings to a new beneficiary rather than merely restricting spending?"
+    },
+    {
+      "id": "identity_targeting",
+      "label": "Treatment depends on attributed identity",
+      "question": "Does treatment rely on a presumed Satoshi list or an unverified owner classification?"
+    },
+    {
+      "id": "history_reversal",
+      "label": "Accepted transfers may be reversed",
+      "question": "Can the policy change balances already received by downstream counterparties?"
+    },
+    {
+      "id": "discretionary_gatekeeper",
+      "label": "An adjudicator can control access",
+      "question": "Does recovery depend on the discretion of an institution or identifiable coalition?"
+    },
+    {
+      "id": "finder_discretion",
+      "label": "Recovery depends on finder cooperation",
+      "question": "Can a finder choose to bypass the deposit-and-recovery convention? This does not imply discretionary adjudication inside the recovery contract."
+    }
+  ],
+  "adversarialChecks": [
+    "Dormancy, death, abandonment, lost keys and voluntary donation are distinct states; the chain does not identify all of them.",
+    "Prior knowledge of a key or derivation secret is evidence relevant to a recovery rule, not a complete history of morally legitimate title.",
+    "A valid signature from a compromised key does not distinguish owner, heir, ordinary thief or cryptanalytic attacker.",
+    "Returning already issued coins to circulation changes effective float, not the issuance cap.",
+    "A freeze can prevent theft while depriving a legitimate owner of spending power; both effects must appear in the evaluation.",
+    "An unchanged spending rule can preserve access while admitting attackers; both effects must appear in the evaluation.",
+    "Throttling controls speed, not the legitimacy of the spender, and can create fee competition or miner rents.",
+    "A hidden-key output or new output format does not retroactively hide a public key already revealed in an old output.",
+    "An unprepared P2PK holder cannot be assumed to possess a modern hardened derivation secret.",
+    "A recovery method must distinguish essential protected secrets from information that may legitimately have been shared.",
+    "A prospective sunset does not undo a prior transfer into a different output.",
+    "An owner’s voluntary sale and an attacker’s sale can cause similar selling pressure while having different ethical status.",
+    "Notice reduces unfair surprise but does not establish that every owner could consent or comply.",
+    "A user’s ability to run another fork does not guarantee preservation of the original chain’s liquidity, recognition or value.",
+    "A rule stated neutrally by output type can still impose unequal burdens on affected people.",
+    "Do not interpret an announced proposal, forum discussion, merged document or experimental implementation as adopted Bitcoin consensus.",
+    "Do not invent quantitative theft probabilities, affected-person counts, welfare losses, expert consensus or validation results."
+  ],
+  "reproducibility": {
+    "snapshot": "Store source URL, retrieval date, revision or commit when available, and the exact bounded claim used as evidence.",
+    "rubricVersion": "Every score records the rubric version. Changes to anchors require rescoring or an explicit compatibility note.",
+    "exports": [
+      "rubrics.json",
+      "proposals.json",
+      "assessments.json",
+      "methodology.json",
+      "assessments.csv"
+    ],
+    "authorDisclosure": "Rubrics and scores were produced with AI assistance and reviewed as an analytical exercise. No external philosopher, BIP author or independent expert panel has endorsed them unless expressly documented.",
+    "corrections": "A factual correction to a proposal and a disagreement with the evaluator’s moral mapping should be recorded separately.",
+    "noFakeValidation": "Do not report inter-rater reliability, scientific calibration or expert agreement without an actual predefined independent assessment process and its data."
+  },
+  "recommendedInterface": {
+    "tabs": [
+      "Compare",
+      "Rubrics",
+      "Evidence",
+      "Method"
+    ],
+    "defaultScenario": "orderly",
+    "matrix": "Proposals by ethical lens, with separate groups for disposition policies and technical components.",
+    "cellInspector": [
+      "Criterion anchors",
+      "Score and interpretive range",
+      "Rationale",
+      "Primary evidence",
+      "Assumptions",
+      "Strongest counterargument",
+      "Rights conflicts"
+    ],
+    "scenarioNotice": "Scenario, not forecast",
+    "componentsNotice": "Building blocks, not complete policies",
+    "summaryNotice": "No universal moral ranking",
+    "uncertaintyNotice": "Interpretive range, not statistical confidence",
+    "mobile": "Keep row and lens labels accessible; offer a single-proposal view instead of requiring horizontal navigation through the entire matrix."
+  },
+  "limitations": [
+    "Theories are operationalized by an analyst. Serious scholars and proponents of the same theory may reject these particular rubrics.",
+    "Criteria within and across lenses can overlap. Their scores are not independent measurements and must not be summed as independent evidence.",
+    "Economic consequences, rollout access and political legitimacy depend on facts not fully observable from proposal text.",
+    "The benchmark evaluates specified designs under stated assumptions. It does not certify cryptographic security, deployment readiness or legal compliance.",
+    "A technically impossible combination of guarantees cannot be achieved by improving a moral score. Recovery limits and ownership ambiguity remain real.",
+    "A proposal’s authors may intentionally leave policy decisions to other layers. Such omissions should not be turned into invented commitments.",
+    "The default owner profiles highlight important conflicts but cannot represent every custody arrangement, legal claim or personal circumstance."
+  ],
+  "sources": [
+    {
+      "id": "bip360",
+      "label": "BIP 360 — Pay-to-Merkle-Root",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+      "relevance": "Illustrates the distinction between an output-format component and a complete legacy-coin disposition policy."
+    },
+    {
+      "id": "bip361",
+      "label": "BIP 361 — Post Quantum Migration and Legacy Signature Sunset",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+      "relevance": "Current draft includes policy, dependencies, recovery conditions and discussion of P2PK treatment."
+    },
+    {
+      "id": "dryja2026",
+      "label": "Post Quantum Recovery Framework",
+      "url": "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099",
+      "relevance": "Prepared versus unprepared recovery, protected secrets, and the theft-versus-loss dilemma."
+    },
+    {
+      "id": "hourglass2026",
+      "label": "Hourglass V2 discussion",
+      "url": "https://delvingbitcoin.org/t/hourglass-v2-update/2246",
+      "relevance": "Illustrates rate limits, legitimate-owner access costs and the difference between slowing an attack and authenticating its claimant."
+    }
+  ]
+}

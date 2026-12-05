@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "sha256": {
+    "assessments.csv": "ec9b1c727eb7a094cc032d4408e9f0e612374ce5012584831fe408cf4c0c7fd0",
+    "assessments.json": "5f01cce5dc1e100cd47ed96ee82d6b222cb2e0d38c5580ae699c9dac55634faa",
+    "benchmark.json": "cc42d4231b86c260b24562b5f4954939184fb9a6a53971bfae0d3dc0effeaf5f",
+    "methodology.json": "49c708c946da080f6701bca68c4ddec39a75a4f0692eab02cc2dcbaddbf23cfe",
+    "proposals.json": "f4fff64a3bce505d65eef0bbfc46d7cb88a87ff2c0d70296e07a4f35fca1e2f1",
+    "rubrics.json": "cd163651bcbdf9cac641fbe427dc9947236dc0f354260df5973602439f314b90",
+    "scoring-worksheet.csv": "2be88c7784a98d8ede30512b19e21fdf81173596713a82762d6a0ac838119bd6"
+  }
+}
