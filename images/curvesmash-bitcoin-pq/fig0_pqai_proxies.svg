@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="492" viewBox="0 0 740 492" role="img" aria-labelledby="t0 d0">
+  <title id="t0">Multi-proxy PQAI evidence dashboard as of December 7, 2026</title>
+  <desc id="d0">Panel A compares reversible secp256k1 quantum point-addition Q times T scores across Litinski 2023 (24.57B), ECDSA.fail start (10.76B), Google private low-gate (2.99B), the coherent windowed-Shor adaptation (1.96B), and ECDSA.fail #1 (0.886B, classical offset with tail-nonce grinding). Panel B shows distinct non-commensurable cryptographic and on-chain proxies: Keccak-256 (6 of 24 rounds), SHA-256 reduced-round collisions (39 of 64 rounds), HAWK-256 concrete attack and withdrawal (2^64 to 2^38), RSA-896 GPU factoring vs RSA-2048, and Bitcoin on-chain BIP-362 exposure (25.8% avoidable reuse vs 8.5% raw P2PK).</desc>
+  <defs>
+    <style>.sans{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.halo{paint-order:stroke;stroke:#fafbfd;stroke-width:3.8px;stroke-linejoin:round}</style>
+    <clipPath id="btc-bar-clip"><rect x="238" y="432" width="300" height="18" rx="4" /></clipPath>
+  </defs>
+  <rect x="0" y="0" width="740" height="492" fill="#ffffff" />
+  <rect x="10" y="8" width="720" height="214" rx="9" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="24" y="29" class="sans" font-size="13.2" font-weight="700" fill="#1f2937">A. Quantum Arithmetic Proxy: ECDSA.fail (secp256k1 Point Addition, Q × T)</text>
+  <text x="716" y="29" text-anchor="end" class="mono" font-size="10" fill="#5b6472">log scale · lower is cheaper</text>
+  <line x1="257.8" y1="44" x2="257.8" y2="188" stroke="#e5e7eb" stroke-width="1" />
+  <text x="257.8" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#5b6472">0.5B</text>
+  <line x1="319.3" y1="44" x2="319.3" y2="188" stroke="#e5e7eb" stroke-width="1" />
+  <text x="319.3" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#5b6472">1B</text>
+  <line x1="416.9" y1="44" x2="416.9" y2="188" stroke="#e5e7eb" stroke-width="1" />
+  <text x="416.9" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#5b6472">3B</text>
+  <line x1="523.8" y1="44" x2="523.8" y2="188" stroke="#e5e7eb" stroke-width="1" />
+  <text x="523.8" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#5b6472">10B</text>
+  <line x1="605.1" y1="44" x2="605.1" y2="188" stroke="#e5e7eb" stroke-width="1" />
+  <text x="605.1" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#5b6472">25B</text>
+  <line x1="416.6" y1="44" x2="416.6" y2="188" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3" />
+  <text x="230" y="65" text-anchor="end" class="sans" font-size="10.8" font-weight="600" fill="#1f2937">Litinski '23 (prior published)</text>
+  <rect x="238" y="52" width="365.6" height="18" rx="4" fill="#94a3b8" fill-opacity="0.90" />
+  <text x="595.6" y="64.5" text-anchor="end" class="mono" font-size="9.3" font-weight="600" fill="#ffffff">24.57B  (8.19M T × 3,000 Q)</text>
+  <text x="230" y="92" text-anchor="end" class="sans" font-size="10.8" font-weight="600" fill="#1f2937">ECDSA.fail start (May 2026)</text>
+  <rect x="238" y="79" width="292.3" height="18" rx="4" fill="#64748b" fill-opacity="0.90" />
+  <text x="522.3" y="91.5" text-anchor="end" class="mono" font-size="9.3" font-weight="600" fill="#ffffff">10.76B  (3.96M T × 2,715 Q)</text>
+  <text x="230" y="119" text-anchor="end" class="sans" font-size="10.8" font-weight="600" fill="#1f2937">Google private low-gate (Mar '26)</text>
+  <rect x="238" y="106" width="178.6" height="18" rx="4" fill="#2563eb" fill-opacity="0.90" />
+  <text x="424.6" y="118.5" text-anchor="start" class="mono halo" font-size="9.3" font-weight="600" fill="#1f2937">2.99B  (2.10M T × 1,425 Q)</text>
+  <text x="230" y="146" text-anchor="end" class="sans" font-size="10.8" font-weight="600" fill="#1f2937">Coherent windowed-Shor (Sep '26)</text>
+  <rect x="238" y="133" width="141.1" height="18" rx="4" fill="#0d9488" fill-opacity="0.90" />
+  <text x="387.1" y="145.5" text-anchor="start" class="mono halo" font-size="9.3" font-weight="600" fill="#1f2937">1.96B  (1.68M T × 1,162 Q / p̂)</text>
+  <text x="230" y="173" text-anchor="end" class="sans" font-size="10.8" font-weight="600" fill="#1f2937">ECDSA.fail #1 (Dec 7, fbc0395)</text>
+  <rect x="238" y="160" width="70.6" height="18" rx="4" fill="#d97706" fill-opacity="0.90" />
+  <text x="316.6" y="172.5" text-anchor="start" class="mono halo" font-size="9.3" font-weight="600" fill="#1f2937">0.886B  (721.7K T × 1,227 Q)*</text>
+  <text x="24" y="214" class="sans" font-size="9.4" fill="#5b6472">*ECDSA.fail #1 passes the second point classically and uses a 48-bit TAIL_NONCE seed grinder; omits Clifford gates &amp; magic-state factories.</text>
+  <rect x="10" y="234" width="720" height="250" rx="9" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="24" y="255" class="sans" font-size="13.2" font-weight="700" fill="#1f2937">B. Concrete Security Margins &amp; On-Chain Exposure (Separate Scales)</text>
+  <text x="716" y="255" text-anchor="end" class="mono" font-size="10" fill="#5b6472">verified as of Dec 7, 2026</text>
+  <text x="230" y="284" text-anchor="end" class="sans" font-size="10.8" font-weight="700" fill="#1f2937">Keccak-256 / SHA-3</text>
+  <text x="230" y="296" text-anchor="end" class="mono" font-size="9" fill="#5b6472">PQAI #1 · 24 rounds</text>
+  <rect x="238" y="276" width="300" height="18" rx="4" fill="#e2e8f0" />
+  <rect x="238" y="276" width="75.0" height="18" rx="4" fill="#0d9488" fill-opacity="0.88" />
+  <text x="275.5" y="288.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#ffffff">6/24</text>
+  <text x="548" y="288.5" text-anchor="start" class="sans" font-size="9.8" fill="#374151">18 rounds untouched (5 practical)</text>
+  <text x="230" y="323" text-anchor="end" class="sans" font-size="10.8" font-weight="700" fill="#1f2937">SHA-256 (Collisions)</text>
+  <text x="230" y="335" text-anchor="end" class="mono" font-size="9" fill="#5b6472">HashSmash · 64 rounds</text>
+  <rect x="238" y="315" width="300" height="18" rx="4" fill="#e2e8f0" />
+  <rect x="238" y="315" width="182.8" height="18" rx="4" fill="#2563eb" fill-opacity="0.88" />
+  <text x="329.4" y="327.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#ffffff">39/64</text>
+  <text x="548" y="327.5" text-anchor="start" class="sans" font-size="9.8" fill="#374151">25 rounds untouched (35 practical)</text>
+  <text x="230" y="362" text-anchor="end" class="sans" font-size="10.8" font-weight="700" fill="#1f2937">HAWK-256 (NIST R3)</text>
+  <text x="230" y="374" text-anchor="end" class="mono" font-size="9" fill="#5b6472">Claude Mythos · Jul '26</text>
+  <rect x="238" y="354" width="300" height="18" rx="4" fill="#fee2e2" />
+  <rect x="238" y="354" width="300.0" height="18" rx="4" fill="#dc2626" fill-opacity="0.88" />
+  <text x="388.0" y="366.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#ffffff">2<tspan baseline-shift="super" font-size="7">64</tspan> → 2<tspan baseline-shift="super" font-size="7">38</tspan> (60h)</text>
+  <text x="548" y="366.5" text-anchor="start" class="sans" font-size="9.8" fill="#374151">Lattice break · withdrawn Jul 29</text>
+  <text x="230" y="401" text-anchor="end" class="sans" font-size="10.8" font-weight="700" fill="#1f2937">RSA-896 vs RSA-2048</text>
+  <text x="230" y="413" text-anchor="end" class="mono" font-size="9" fill="#5b6472">Claude GPU GNFS · Sep '26</text>
+  <rect x="238" y="393" width="300" height="18" rx="4" fill="#e2e8f0" />
+  <rect x="238" y="393" width="131.3" height="18" rx="4" fill="#7c3aed" fill-opacity="0.88" />
+  <text x="303.6" y="405.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#ffffff">896b factored</text>
+  <text x="548" y="405.5" text-anchor="start" class="sans" font-size="9.8" fill="#374151">30 GPU-yrs · 2048b ~3.5×10<tspan baseline-shift="super" font-size="7">10</tspan>× away</text>
+  <text x="230" y="440" text-anchor="end" class="sans" font-size="10.8" font-weight="700" fill="#1f2937">BTC On-Chain Exposure</text>
+  <text x="230" y="452" text-anchor="end" class="mono" font-size="9" fill="#5b6472">BIP-362 · 20.11M BTC</text>
+  <g clip-path="url(#btc-bar-clip)">
+    <rect x="238.0" y="432" width="26.0" height="18" fill="#dc2626" fill-opacity="0.90" />
+    <rect x="263.5" y="432" width="3.8" height="18" fill="#f59e0b" fill-opacity="0.90" />
+    <rect x="266.8" y="432" width="77.9" height="18" fill="#f97316" fill-opacity="0.90" />
+    <text x="305.5" y="444.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#ffffff">25.8% reuse</text>
+    <rect x="344.2" y="432" width="194.3" height="18" fill="#10b981" fill-opacity="0.90" />
+    <text x="441.1" y="444.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#ffffff">64.6% hashed</text>
+  </g>
+  <text x="548" y="444.5" text-anchor="start" class="sans" font-size="9.8" fill="#374151">8.5% P2PK · 1.1% P2TR · 25.8% reuse</text>
+  <rect x="238" y="457" width="9" height="9" rx="2" fill="#dc2626" /><text x="251" y="465" class="sans" font-size="9.2" fill="#4b5563">P2PK (1.71M)</text>
+  <rect x="328" y="457" width="9" height="9" rx="2" fill="#f59e0b" /><text x="341" y="465" class="sans" font-size="9.2" fill="#4b5563">P2TR (0.22M)</text>
+  <rect x="420" y="457" width="9" height="9" rx="2" fill="#f97316" /><text x="433" y="465" class="sans" font-size="9.2" fill="#4b5563">Reuse (~5.2M, no fork needed)</text>
+  <rect x="574" y="457" width="9" height="9" rx="2" fill="#10b981" /><text x="587" y="465" class="sans" font-size="9.2" fill="#4b5563">Hashed (13.0M)</text>
+</svg>
