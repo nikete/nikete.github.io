@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="392" viewBox="0 0 740 392" role="img" aria-labelledby="title desc">
+  <title id="title">Shifted crossing decomposition and Euclidean norm rigidity</title>
+  <desc id="desc">Splitting two crossing wires into two cut factorizations T+ and T- creates a subadditivity contradiction for every non-Euclidean norm such as L-infinity, while canceling exactly for the Euclidean L2 norm.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; }
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .halo-bg { paint-order: stroke; stroke: #fafbfd; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1f2937" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#c84b31" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#b45309" />
+    </marker>
+
+  </defs>
+  <rect x="0" y="0" width="740" height="392" fill="#ffffff" />
+
+  <!-- LEFT PANEL: Shifted Crossing Identity -->
+  <rect x="10" y="10" width="348" height="314" rx="10" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="184" y="34" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#1f2937">Shifted Crossing Identity (Theorem 4.1)</text>
+  <text x="184" y="51" text-anchor="middle" class="sans" font-size="11.5" fill="#5b6472">Two crossing wires split as an ordinary sum T<tspan baseline-shift="sub" font-size="9">+</tspan> + T<tspan baseline-shift="sub" font-size="9">−</tspan> over ℤ</text>
+
+  <!-- Crossing caption cleanly separated above the X -->
+  <text x="184" y="72" text-anchor="middle" class="mono" font-size="11" fill="#5b6472">wire bit-widths nt, nu  (S = t² + u²)</text>
+
+  <!-- Original crossing wires -->
+  <g transform="translate(184, 110)">
+    <line x1="-54" y1="-24" x2="54" y2="24" stroke="#1f2937" stroke-width="2.4" />
+    <line x1="-54" y1="24" x2="54" y2="-24" stroke="#1f2937" stroke-width="2.4" />
+    <circle cx="-54" cy="-24" r="4.5" fill="#1f2937" />
+    <circle cx="54" cy="24" r="4.5" fill="#1f2937" />
+    <circle cx="-54" cy="24" r="4.5" fill="#1f2937" />
+    <circle cx="54" cy="-24" r="4.5" fill="#1f2937" />
+    <text x="-64" y="-20" text-anchor="end" class="serif" font-style="italic" font-size="12" font-weight="700" fill="#1f2937">X<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+    <text x="64" y="28" text-anchor="start" class="serif" font-style="italic" font-size="12" font-weight="700" fill="#1f2937">X<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+    <text x="-64" y="28" text-anchor="end" class="serif" font-style="italic" font-size="12" font-weight="700" fill="#1f2937">Y<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+    <text x="64" y="-20" text-anchor="start" class="serif" font-style="italic" font-size="12" font-weight="700" fill="#1f2937">Y<tspan baseline-shift="sub" font-size="9">−</tspan></text>
+  </g>
+
+  <!-- Equals -->
+  <text x="184" y="164" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#5b6472">=</text>
+
+  <!-- T_+ (left bottom) -->
+  <g transform="translate(96, 226)">
+    <rect x="-74" y="-44" width="148" height="114" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" />
+    <line x1="-54" y1="-22" x2="-24" y2="0" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="-54" y1="22" x2="-24" y2="0" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="54" y1="-22" x2="24" y2="0" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="54" y1="22" x2="24" y2="0" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="-24" y1="0" x2="24" y2="0" stroke="#2563eb" stroke-width="3.6" />
+    <rect x="-30" y="-6" width="12" height="12" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+    <rect x="18" y="-6" width="12" height="12" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+    <circle cx="-54" cy="-22" r="3.8" fill="#1f2937" />
+    <circle cx="-54" cy="22" r="3.8" fill="#1f2937" />
+    <circle cx="54" cy="-22" r="3.8" fill="#1f2937" />
+    <circle cx="54" cy="22" r="3.8" fill="#1f2937" />
+    <text x="-58" y="-26" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">X₊</text>
+    <text x="-58" y="35" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">Y₊</text>
+    <text x="58" y="-26" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">Y₋</text>
+    <text x="58" y="35" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">X₋</text>
+    <text x="0" y="-13" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#2563eb">√(S+δ)</text>
+    <text x="0" y="56" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#2563eb">T<tspan baseline-shift="sub" font-size="9">+</tspan> (left | right)</text>
+  </g>
+
+  <text x="184" y="236" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#5b6472">+</text>
+
+  <!-- T_- (right bottom) -->
+  <g transform="translate(272, 226)">
+    <rect x="-74" y="-44" width="148" height="114" rx="7" fill="#ffffff" stroke="#c84b31" stroke-width="1.2" />
+    <line x1="-54" y1="-22" x2="0" y2="-16" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="54" y1="-22" x2="0" y2="-16" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="-54" y1="22" x2="0" y2="16" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="54" y1="22" x2="0" y2="16" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#c84b31" stroke-width="3.6" />
+    <rect x="-6" y="-22" width="12" height="12" rx="2" fill="#ffffff" stroke="#c84b31" stroke-width="2" />
+    <rect x="-6" y="10" width="12" height="12" rx="2" fill="#ffffff" stroke="#c84b31" stroke-width="2" />
+    <circle cx="-54" cy="-22" r="3.8" fill="#1f2937" />
+    <circle cx="-54" cy="22" r="3.8" fill="#1f2937" />
+    <circle cx="54" cy="-22" r="3.8" fill="#1f2937" />
+    <circle cx="54" cy="22" r="3.8" fill="#1f2937" />
+    <text x="-58" y="-26" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">X₊</text>
+    <text x="-58" y="35" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">Y₊</text>
+    <text x="58" y="-26" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">Y₋</text>
+    <text x="58" y="35" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#1f2937">X₋</text>
+    <text x="12" y="4" text-anchor="start" class="mono halo" font-size="10.5" font-weight="700" fill="#c84b31">√(S−δ)</text>
+    <text x="0" y="56" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#c84b31">T<tspan baseline-shift="sub" font-size="9">−</tspan> (top | bottom)</text>
+  </g>
+
+  <!-- RIGHT PANEL: Norm Rigidity -->
+  <rect x="372" y="10" width="358" height="314" rx="10" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="551" y="34" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#1f2937">Norm Rigidity: Why Only ℓ<tspan baseline-shift="sub" font-size="10">2</tspan> Survives</text>
+  <text x="551" y="51" text-anchor="middle" class="sans" font-size="11.5" fill="#5b6472">Place terminals at (0, ±1), (±1, 0) with t = u = 1, δ = 0</text>
+
+  <!-- L_inf unit square -->
+  <text x="465" y="86" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#c84b31">ℓ<tspan baseline-shift="sub" font-size="9">∞</tspan> Square — KILLED</text>
+  <polygon points="521.0,168.0 521.0,165.1 521.0,162.1 521.0,159.1 521.0,156.1 521.0,153.0 521.0,149.8 521.0,146.5 521.0,143.1 521.0,139.5 521.0,135.7 521.0,131.6 521.0,127.3 521.0,122.7 521.0,117.6 521.0,112.0 515.4,112.0 510.3,112.0 505.7,112.0 501.4,112.0 497.3,112.0 493.5,112.0 489.9,112.0 486.5,112.0 483.2,112.0 480.0,112.0 476.9,112.0 473.9,112.0 470.9,112.0 467.9,112.0 465.0,112.0 462.1,112.0 459.1,112.0 456.1,112.0 453.1,112.0 450.0,112.0 446.8,112.0 443.5,112.0 440.1,112.0 436.5,112.0 432.7,112.0 428.6,112.0 424.3,112.0 419.7,112.0 414.6,112.0 409.0,112.0 409.0,117.6 409.0,122.7 409.0,127.3 409.0,131.6 409.0,135.7 409.0,139.5 409.0,143.1 409.0,146.5 409.0,149.8 409.0,153.0 409.0,156.1 409.0,159.1 409.0,162.1 409.0,165.1 409.0,168.0 409.0,170.9 409.0,173.9 409.0,176.9 409.0,179.9 409.0,183.0 409.0,186.2 409.0,189.5 409.0,192.9 409.0,196.5 409.0,200.3 409.0,204.4 409.0,208.7 409.0,213.3 409.0,218.4 409.0,224.0 414.6,224.0 419.7,224.0 424.3,224.0 428.6,224.0 432.7,224.0 436.5,224.0 440.1,224.0 443.5,224.0 446.8,224.0 450.0,224.0 453.1,224.0 456.1,224.0 459.1,224.0 462.1,224.0 465.0,224.0 467.9,224.0 470.9,224.0 473.9,224.0 476.9,224.0 480.0,224.0 483.2,224.0 486.5,224.0 489.9,224.0 493.5,224.0 497.3,224.0 501.4,224.0 505.7,224.0 510.3,224.0 515.4,224.0 521.0,224.0 521.0,218.4 521.0,213.3 521.0,208.7 521.0,204.4 521.0,200.3 521.0,196.5 521.0,192.9 521.0,189.5 521.0,186.2 521.0,183.0 521.0,179.9 521.0,176.9 521.0,173.9 521.0,170.9" fill="#fee2e2" fill-opacity="0.5" stroke="#c84b31" stroke-width="2" />
+  <line x1="398" y1="168" x2="532" y2="168" stroke="#d8dee6" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="465" y1="101" x2="465" y2="235" stroke="#d8dee6" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="465" y1="112" x2="483" y2="150" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="521" y1="168" x2="483" y2="150" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="465" y1="224" x2="447" y2="186" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="409" y1="168" x2="447" y2="186" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="483" y1="150" x2="447" y2="186" stroke="#c84b31" stroke-width="3.2" />
+  <rect x="478.5" y="145.5" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#c84b31" stroke-width="2" />
+  <rect x="442.5" y="181.5" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#c84b31" stroke-width="2" />
+  <circle cx="465" cy="112" r="3.8" fill="#1f2937" />
+  <circle cx="465" cy="224" r="3.8" fill="#1f2937" />
+  <circle cx="521" cy="168" r="3.8" fill="#1f2937" />
+  <circle cx="409" cy="168" r="3.8" fill="#1f2937" />
+  <text x="465" y="256" text-anchor="middle" class="mono" font-size="11.5" fill="#1f2937">outer save: 2ε</text>
+  <text x="465" y="274" text-anchor="middle" class="mono" font-size="11.5" fill="#1f2937">bridge cost: √2·ε</text>
+  <text x="465" y="298" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#c84b31">Both cheaper by 0.586ε!</text>
+
+  <line x1="553" y1="76" x2="553" y2="306" stroke="#d8dee6" stroke-width="1" stroke-dasharray="4 3" />
+
+  <!-- L_2 unit circle -->
+  <text x="640" y="86" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0f766e">ℓ<tspan baseline-shift="sub" font-size="9">2</tspan> Circle — VALID</text>
+  <polygon points="696.0,168.0 695.9,165.1 695.7,162.1 695.3,159.2 694.8,156.4 694.1,153.5 693.3,150.7 692.3,147.9 691.2,145.2 689.9,142.6 688.5,140.0 687.0,137.5 685.3,135.1 683.5,132.8 681.6,130.5 679.6,128.4 677.5,126.4 675.2,124.5 672.9,122.7 670.5,121.0 668.0,119.5 665.4,118.1 662.8,116.8 660.1,115.7 657.3,114.7 654.5,113.9 651.6,113.2 648.8,112.7 645.9,112.3 642.9,112.1 640.0,112.0 637.1,112.1 634.1,112.3 631.2,112.7 628.4,113.2 625.5,113.9 622.7,114.7 619.9,115.7 617.2,116.8 614.6,118.1 612.0,119.5 609.5,121.0 607.1,122.7 604.8,124.5 602.5,126.4 600.4,128.4 598.4,130.5 596.5,132.8 594.7,135.1 593.0,137.5 591.5,140.0 590.1,142.6 588.8,145.2 587.7,147.9 586.7,150.7 585.9,153.5 585.2,156.4 584.7,159.2 584.3,162.1 584.1,165.1 584.0,168.0 584.1,170.9 584.3,173.9 584.7,176.8 585.2,179.6 585.9,182.5 586.7,185.3 587.7,188.1 588.8,190.8 590.1,193.4 591.5,196.0 593.0,198.5 594.7,200.9 596.5,203.2 598.4,205.5 600.4,207.6 602.5,209.6 604.8,211.5 607.1,213.3 609.5,215.0 612.0,216.5 614.6,217.9 617.2,219.2 619.9,220.3 622.7,221.3 625.5,222.1 628.4,222.8 631.2,223.3 634.1,223.7 637.1,223.9 640.0,224.0 642.9,223.9 645.9,223.7 648.8,223.3 651.6,222.8 654.5,222.1 657.3,221.3 660.1,220.3 662.8,219.2 665.4,217.9 668.0,216.5 670.5,215.0 672.9,213.3 675.2,211.5 677.5,209.6 679.6,207.6 681.6,205.5 683.5,203.2 685.3,200.9 687.0,198.5 688.5,196.0 689.9,193.4 691.2,190.8 692.3,188.1 693.3,185.3 694.1,182.5 694.8,179.6 695.3,176.8 695.7,173.9 695.9,170.9" fill="#ccfbf1" fill-opacity="0.55" stroke="#0f766e" stroke-width="2" />
+  <line x1="573" y1="168" x2="707" y2="168" stroke="#d8dee6" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="640" y1="101" x2="640" y2="235" stroke="#d8dee6" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="640" y1="112" x2="652.7" y2="155.3" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="696" y1="168" x2="652.7" y2="155.3" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="640" y1="224" x2="627.3" y2="180.7" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="584" y1="168" x2="627.3" y2="180.7" stroke="#1f2937" stroke-width="1.7" />
+  <line x1="652.7" y1="155.3" x2="627.3" y2="180.7" stroke="#0f766e" stroke-width="3.2" />
+  <rect x="648.2" y="150.8" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+  <rect x="622.8" y="176.2" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+  <circle cx="640" cy="112" r="3.8" fill="#1f2937" />
+  <circle cx="640" cy="224" r="3.8" fill="#1f2937" />
+  <circle cx="696" cy="168" r="3.8" fill="#1f2937" />
+  <circle cx="584" cy="168" r="3.8" fill="#1f2937" />
+  <text x="640" y="256" text-anchor="middle" class="mono" font-size="11.5" fill="#1f2937">outer save: √2·ε</text>
+  <text x="640" y="274" text-anchor="middle" class="mono" font-size="11.5" fill="#1f2937">bridge cost: √2·ε</text>
+  <text x="640" y="298" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#0f766e">Exact tie (0 margin) ✓</text>
+
+  <!-- Bottom implication strip -->
+  <rect x="10" y="334" width="720" height="48" rx="8" fill="#ccfbf1" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.2" />
+  <text x="370" y="354" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0f766e">Tuning δ forces the dual parallelogram law:  ‖tf + ug‖<tspan baseline-shift="sub" font-size="9">*</tspan><tspan baseline-shift="super" font-size="9">2</tspan> + ‖tf − ug‖<tspan baseline-shift="sub" font-size="9">*</tspan><tspan baseline-shift="super" font-size="9">2</tspan> ≤ 2(t² + u²)</text>
+  <text x="370" y="373" text-anchor="middle" class="sans" font-size="11.5" fill="#1f2937">Every normed spectral plane is Euclidean; rescaling triangles at midpoints makes every complete geodesic spectral space CAT(0).</text>
+
+</svg>

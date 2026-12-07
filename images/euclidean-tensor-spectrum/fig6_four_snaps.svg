@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="504" viewBox="0 0 740 504" role="img" aria-labelledby="title desc">
+  <title id="title">Four applications of Euclidean and CAT(0) tensor prices</title>
+  <desc id="desc">Four panels showing how Euclidean and CAT(0) tensor prices yield the FFT square-root-log-N lower bound, the matrix multiplication exponent 9/4 via a 3-arm tripod, Valiant's hierarchy separations, and the exponential sunflower bound.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; }
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .halo-bg { paint-order: stroke; stroke: #fafbfd; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1f2937" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#c84b31" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#b45309" />
+    </marker>
+
+  </defs>
+  <rect x="0" y="0" width="740" height="504" fill="#ffffff" />
+
+  <!-- ================= CARD A: FFT Rectangle Test ================= -->
+  <rect x="10" y="10" width="354" height="236" rx="10" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="24" y="34" class="sans" font-size="13" font-weight="700" fill="#1f2937">A. FFT Lower Bound Ω(N√log N)</text>
+  <text x="24" y="50" class="sans" font-size="11.2" fill="#5b6472">1 × L rectangle interpolates rank (L=0) and sparsity (w=0)</text>
+
+  <!-- 1 x L rectangle diagram -->
+  <rect x="54" y="96" width="84" height="58" fill="#dbeafe" fill-opacity="0.5" stroke="#2563eb" stroke-width="2" />
+  <line x1="54" y1="96" x2="138" y2="154" stroke="#c84b31" stroke-width="2" stroke-dasharray="4 3" />
+  <circle cx="54" cy="96" r="4" fill="#1f2937" /><circle cx="54" cy="154" r="4" fill="#1f2937" />
+  <circle cx="138" cy="96" r="4" fill="#1f2937" /><circle cx="138" cy="154" r="4" fill="#1f2937" />
+  <text x="46" y="100" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#5b6472">row</text>
+  <text x="46" y="158" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#5b6472">row</text>
+  <text x="145" y="100" text-anchor="start" class="sans" font-size="11" font-weight="600" fill="#5b6472">col</text>
+  <text x="145" y="158" text-anchor="start" class="sans" font-size="11" font-weight="600" fill="#5b6472">col</text>
+  <text x="96" y="88" text-anchor="middle" class="mono" font-size="11" fill="#1f2937">1</text>
+  <text x="44" y="129" text-anchor="end" class="serif" font-style="italic" font-size="11.5" fill="#1f2937">L</text>
+  <text x="96" y="172" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#c84b31">√(1+L²)</text>
+
+  <!-- Mini curves plot -->
+  <line x1="196" y1="178" x2="342" y2="178" stroke="#d8dee6" stroke-width="1.4" />
+  <line x1="196" y1="178" x2="196" y2="70" stroke="#d8dee6" stroke-width="1.4" />
+  <polygon points="196.0,169.7 199.7,168.2 203.3,166.7 206.9,165.1 210.6,163.5 214.2,161.8 217.9,160.1 221.6,158.3 225.2,156.5 228.8,154.6 232.5,152.7 236.2,150.7 239.8,148.7 243.4,146.7 247.1,144.6 250.8,142.5 254.4,140.4 258.1,138.2 261.7,136.0 265.4,133.7 269.0,131.4 272.6,129.1 276.3,126.8 279.9,124.5 283.6,122.1 287.2,119.7 290.9,117.3 294.6,114.8 298.2,112.4 301.9,109.9 305.5,107.4 309.1,104.9 312.8,102.3 316.4,99.8 320.1,97.2 323.8,94.7 327.4,92.1 331.1,89.5 334.7,86.9 338.4,84.2 342.0,81.6 342.0,111.5 338.4,113.0 334.7,114.4 331.1,115.9 327.4,117.4 323.8,118.8 320.1,120.3 316.4,121.7 312.8,123.2 309.1,124.6 305.5,126.1 301.9,127.5 298.2,129.0 294.6,130.4 290.9,131.9 287.2,133.3 283.6,134.8 279.9,136.3 276.3,137.7 272.6,139.2 269.0,140.6 265.4,142.1 261.7,143.5 258.1,145.0 254.4,146.4 250.8,147.9 247.1,149.3 243.4,150.8 239.8,152.2 236.2,153.7 232.5,155.2 228.8,156.6 225.2,158.1 221.6,159.5 217.9,161.0 214.2,162.4 210.6,163.9 206.9,165.3 203.3,166.8 199.7,168.2 196.0,169.7" fill="#fef3c7" fill-opacity="0.7" />
+  <polyline points="196.0,169.7 199.7,168.2 203.3,166.8 206.9,165.3 210.6,163.9 214.2,162.4 217.9,161.0 221.6,159.5 225.2,158.1 228.8,156.6 232.5,155.2 236.2,153.7 239.8,152.2 243.4,150.8 247.1,149.3 250.8,147.9 254.4,146.4 258.1,145.0 261.7,143.5 265.4,142.1 269.0,140.6 272.6,139.2 276.3,137.7 279.9,136.3 283.6,134.8 287.2,133.3 290.9,131.9 294.6,130.4 298.2,129.0 301.9,127.5 305.5,126.1 309.1,124.6 312.8,123.2 316.4,121.7 320.1,120.3 323.8,118.8 327.4,117.4 331.1,115.9 334.7,114.4 338.4,113.0 342.0,111.5" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polyline points="196.0,169.7 199.7,168.2 203.3,166.7 206.9,165.1 210.6,163.5 214.2,161.8 217.9,160.1 221.6,158.3 225.2,156.5 228.8,154.6 232.5,152.7 236.2,150.7 239.8,148.7 243.4,146.7 247.1,144.6 250.8,142.5 254.4,140.4 258.1,138.2 261.7,136.0 265.4,133.7 269.0,131.4 272.6,129.1 276.3,126.8 279.9,124.5 283.6,122.1 287.2,119.7 290.9,117.3 294.6,114.8 298.2,112.4 301.9,109.9 305.5,107.4 309.1,104.9 312.8,102.3 316.4,99.8 320.1,97.2 323.8,94.7 327.4,92.1 331.1,89.5 334.7,86.9 338.4,84.2 342.0,81.6" fill="none" stroke="#c84b31" stroke-width="2.4" />
+  <line x1="269.0" y1="140.6" x2="269.0" y2="131.4" stroke="#b45309" stroke-width="2.6" />
+  <text x="340" y="76" text-anchor="end" class="sans" font-size="11" font-weight="700" fill="#c84b31">DFT: L+√(1+L²)</text>
+  <text x="340" y="152" text-anchor="end" class="sans" font-size="11" font-weight="700" fill="#2563eb">Perm: 1+L</text>
+  <text x="269.0" y="194" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">height L</text>
+  <text x="187" y="218" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#b45309">Pythagorean gap ≈ ½L² log N  ⇒  L ∼ 1/√log N</text>
+  <text x="187" y="235" text-anchor="middle" class="sans" font-size="10.8" fill="#5b6472">Matches n(log n)<tspan baseline-shift="super" font-size="8.5">½+o(1)</tspan> tape integer mult (lower bound: Weak ETH).</text>
+
+  <!-- ================= CARD B: Matrix Mult ω = 9/4 ================= -->
+  <rect x="376" y="10" width="354" height="236" rx="10" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="390" y="34" class="sans" font-size="13" font-weight="700" fill="#1f2937">B. Matrix Multiplication ω = 9/4</text>
+  <text x="390" y="50" class="sans" font-size="11.2" fill="#5b6472">Curved CAT(0) tripod beats the Euclidean ratio of 2</text>
+
+  <text x="460" y="74" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#2563eb">Euclidean Flat</text>
+  <polygon points="460.0,90.0 416.7,165.0 503.3,165.0" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2" />
+  <circle cx="460.0" cy="90.0" r="4" fill="#1f2937" />
+  <circle cx="416.7" cy="165.0" r="4" fill="#1f2937" />
+  <circle cx="503.3" cy="165.0" r="4" fill="#1f2937" />
+  <text x="460" y="182" text-anchor="middle" class="mono" font-size="11" fill="#5b6472">sides 2,2,2 · bit 3</text>
+  <text x="460" y="199" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#2563eb">ω ≥ 6 / 3 = 2</text>
+
+  <line x1="549" y1="64" x2="549" y2="206" stroke="#d8dee6" stroke-width="1" stroke-dasharray="4 3" />
+
+  <text x="638" y="74" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#c84b31">CAT(0) Spectral Tripod</text>
+  <polygon points="638.0,90.0 594.7,165.0 681.3,165.0" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+  <line x1="638" y1="140" x2="638.0" y2="90.0" stroke="#c84b31" stroke-width="3.4" />
+  <line x1="638" y1="140" x2="594.7" y2="165.0" stroke="#c84b31" stroke-width="3.4" />
+  <line x1="638" y1="140" x2="681.3" y2="165.0" stroke="#c84b31" stroke-width="3.4" />
+  <circle cx="638" cy="140" r="5.5" fill="#ffffff" stroke="#c84b31" stroke-width="2.4" />
+  <circle cx="638.0" cy="90.0" r="4" fill="#1f2937" />
+  <circle cx="594.7" cy="165.0" r="4" fill="#1f2937" />
+  <circle cx="681.3" cy="165.0" r="4" fill="#1f2937" />
+  <text x="647" y="114" class="mono halo-bg" font-size="10.5" fill="#c84b31">arm=1</text>
+  <text x="638" y="182" text-anchor="middle" class="mono" font-size="11" fill="#5b6472">tip dist 2 · bit 8/3</text>
+  <text x="638" y="199" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#c84b31">ω ≥ 6 / (8/3) = 9/4!</text>
+  <text x="553" y="228" text-anchor="middle" class="sans" font-size="11" fill="#1f2937">Matches 9/4 upper bound (OpenAI over ℂ; extended to <tspan font-weight="700">every field</tspan>).</text>
+
+  <!-- ================= CARD C: Valiant's Hierarchy ================= -->
+  <rect x="10" y="258" width="354" height="236" rx="10" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="24" y="282" class="sans" font-size="13" font-weight="700" fill="#1f2937">C. Valiant’s Hierarchy: VF ⊊ VBP ⊊ VP ⊊ VNP</text>
+  <text x="24" y="298" class="sans" font-size="11" fill="#5b6472">One Euclidean price charges every term’s cut simultaneously</text>
+
+  <g transform="translate(68, 370)">
+    <text x="0" y="-44" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#0f766e">Path</text>
+    <line x1="-38" y1="0" x2="38" y2="0" stroke="#0f766e" stroke-width="2.4" />
+    <circle cx="-38" cy="0" r="4" fill="#1f2937" /><circle cx="-13" cy="0" r="4" fill="#1f2937" />
+    <circle cx="13" cy="0" r="4" fill="#1f2937" /><circle cx="38" cy="0" r="4" fill="#1f2937" />
+    <line x1="0" y1="-26" x2="0" y2="26" stroke="#c84b31" stroke-width="1.5" stroke-dasharray="3 3" />
+    <line x1="-25" y1="-16" x2="-25" y2="16" stroke="#c84b31" stroke-width="1.2" stroke-dasharray="2 3" />
+    <line x1="25" y1="-16" x2="25" y2="16" stroke="#c84b31" stroke-width="1.2" stroke-dasharray="2 3" />
+    <text x="0" y="46" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">nested splits</text>
+    <text x="0" y="62" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0f766e">VF ⊊ VBP</text>
+  </g>
+
+  <g transform="translate(186, 370)">
+    <text x="0" y="-44" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#2563eb">Binary Tree</text>
+    <line x1="0" y1="-26" x2="-24" y2="-2" stroke="#2563eb" stroke-width="2" />
+    <line x1="0" y1="-26" x2="24" y2="-2" stroke="#2563eb" stroke-width="2" />
+    <line x1="-24" y1="-2" x2="-36" y2="22" stroke="#2563eb" stroke-width="2" />
+    <line x1="-24" y1="-2" x2="-12" y2="22" stroke="#2563eb" stroke-width="2" />
+    <line x1="24" y1="-2" x2="12" y2="22" stroke="#2563eb" stroke-width="2" />
+    <line x1="24" y1="-2" x2="36" y2="22" stroke="#2563eb" stroke-width="2" />
+    <circle cx="0" cy="-26" r="3.8" fill="#1f2937" />
+    <circle cx="-24" cy="-2" r="3.8" fill="#1f2937" /><circle cx="24" cy="-2" r="3.8" fill="#1f2937" />
+    <circle cx="-36" cy="22" r="3.8" fill="#1f2937" /><circle cx="-12" cy="22" r="3.8" fill="#1f2937" />
+    <circle cx="12" cy="22" r="3.8" fill="#1f2937" /><circle cx="36" cy="22" r="3.8" fill="#1f2937" />
+    <path d="M -42 10 Q 0 -18 42 10" fill="none" stroke="#c84b31" stroke-width="1.6" stroke-dasharray="4 3" />
+    <text x="0" y="46" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">k-prefix cuts</text>
+    <text x="0" y="62" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#2563eb">VBP ⊊ VP</text>
+  </g>
+
+  <g transform="translate(304, 370)">
+    <text x="0" y="-44" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#c84b31">Square Grid</text>
+    <line x1="-28" y1="-26" x2="28" y2="-26" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="-28" y1="-2" x2="28" y2="-2" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="-28" y1="22" x2="28" y2="22" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="-28" y1="-26" x2="-28" y2="22" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="0" y1="-26" x2="0" y2="22" stroke="#1f2937" stroke-width="1.8" />
+    <line x1="28" y1="-26" x2="28" y2="22" stroke="#1f2937" stroke-width="1.8" />
+    <path d="M -38 12 Q 0 -22 38 -14" fill="none" stroke="#c84b31" stroke-width="2" stroke-dasharray="4 3" />
+    <circle cx="-28" cy="-26" r="3.2" fill="#1f2937" /><circle cx="0" cy="-26" r="3.2" fill="#1f2937" /><circle cx="28" cy="-26" r="3.2" fill="#1f2937" />
+    <circle cx="-28" cy="-2" r="3.2" fill="#1f2937" /><circle cx="0" cy="-2" r="3.2" fill="#1f2937" /><circle cx="28" cy="-2" r="3.2" fill="#1f2937" />
+    <circle cx="-28" cy="22" r="3.2" fill="#1f2937" /><circle cx="0" cy="22" r="3.2" fill="#1f2937" /><circle cx="28" cy="22" r="3.2" fill="#1f2937" />
+    <text x="0" y="46" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">Ω(r) balanced cut</text>
+    <text x="0" y="62" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#c84b31">VP ⊊ VNP</text>
+  </g>
+  <text x="187" y="476" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">Edges placed on orthogonal axes ±e<tspan baseline-shift="sub" font-size="8.5">edge</tspan> in ℝ<tspan baseline-shift="super" font-size="8.5">|E|</tspan>; hubs slide per term.</text>
+
+  <!-- ================= CARD D: Sunflowers ================= -->
+  <rect x="376" y="258" width="354" height="236" rx="10" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+  <text x="390" y="282" class="sans" font-size="13" font-weight="700" fill="#1f2937">D. Erdős–Rado Sunflowers (M<tspan baseline-shift="sub" font-size="9">r</tspan>(k) ≤ C<tspan baseline-shift="sub" font-size="9">r</tspan><tspan baseline-shift="super" font-size="9">k</tspan>)</text>
+  <text x="390" y="298" class="sans" font-size="11" fill="#5b6472">Killing partial repeats turns r independent words into 1 shared word</text>
+
+  <!-- Actual §3.2 planar placement: two parallel unit anchor segments A, B at distance 1+η, satellites Z_i inside -->
+  <rect x="414" y="330" width="118" height="90" fill="#dbeafe" fill-opacity="0.35" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" />
+  <!-- Width label 1+η along top -->
+  <text x="473" y="324" text-anchor="middle" class="mono" font-size="10.5" fill="#2563eb">1 + η</text>
+  <!-- Anchor A (left vertical unit segment) -->
+  <line x1="414" y1="330" x2="414" y2="420" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round" />
+  <circle cx="414" cy="330" r="3.5" fill="#0f766e" />
+  <circle cx="414" cy="356" r="3" fill="#0f766e" />
+  <circle cx="414" cy="375" r="3" fill="#0f766e" />
+  <circle cx="414" cy="394" r="3" fill="#0f766e" />
+  <circle cx="414" cy="420" r="3.5" fill="#0f766e" />
+  <text x="404" y="379" text-anchor="end" class="sans" font-size="11.5" font-weight="700" fill="#0f766e">A</text>
+  <!-- Anchor B (right vertical unit segment) -->
+  <line x1="532" y1="330" x2="532" y2="420" stroke="#c84b31" stroke-width="3.6" stroke-linecap="round" />
+  <circle cx="532" cy="330" r="3.5" fill="#c84b31" />
+  <circle cx="532" cy="356" r="3" fill="#c84b31" />
+  <circle cx="532" cy="375" r="3" fill="#c84b31" />
+  <circle cx="532" cy="394" r="3" fill="#c84b31" />
+  <circle cx="532" cy="420" r="3.5" fill="#c84b31" />
+  <text x="542" y="379" text-anchor="start" class="sans" font-size="11.5" font-weight="700" fill="#c84b31">B</text>
+  <!-- Interior satellite points Z_i -->
+  <circle cx="444" cy="356" r="4" fill="#b45309" stroke="#ffffff" stroke-width="1.2" />
+  <circle cx="444" cy="375" r="4" fill="#b45309" stroke="#ffffff" stroke-width="1.2" />
+  <circle cx="444" cy="394" r="4" fill="#b45309" stroke="#ffffff" stroke-width="1.2" />
+  <text x="454" y="360" text-anchor="start" class="sans" font-size="10.5" font-weight="700" fill="#b45309">Z<tspan baseline-shift="sub" font-size="8">i</tspan> (w=0)</text>
+  <text x="488" y="394" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#2563eb">gap ρ = η</text>
+  <text x="473" y="446" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">W(∪) − ∑w<tspan baseline-shift="sub" font-size="8.5">i</tspan> = (2+η) − 2 = η</text>
+
+  <g transform="translate(570, 318)">
+    <rect x="0" y="0" width="144" height="114" rx="7" fill="#ffffff" stroke="#d8dee6" stroke-width="1.2" />
+    <text x="26" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#0f766e">core ✓</text>
+    <text x="72" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#0f766e">petals ✓</text>
+    <text x="118" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#c84b31">kill ✗</text>
+    <rect x="11" y="25" width="30" height="78" rx="4" fill="#ccfbf1" fill-opacity="0.6" />
+    <rect x="103" y="25" width="30" height="54" rx="4" fill="#fee2e2" fill-opacity="0.7" />
+    <text x="26" y="45" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#1f2937">a</text>
+    <text x="72" y="45" text-anchor="middle" class="mono" font-size="12.5" fill="#1f2937">b</text>
+    <text x="118" y="45" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#c84b31">d</text>
+
+    <text x="26" y="70" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#1f2937">a</text>
+    <text x="72" y="70" text-anchor="middle" class="mono" font-size="12.5" fill="#1f2937">c</text>
+    <text x="118" y="70" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#c84b31">d</text>
+
+    <text x="26" y="95" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#1f2937">a</text>
+    <text x="72" y="95" text-anchor="middle" class="mono" font-size="12.5" fill="#1f2937">f</text>
+    <text x="118" y="95" text-anchor="middle" class="mono" font-size="12.5" fill="#1f2937">e</text>
+  </g>
+  <text x="642" y="446" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">filter cost ≤ f / col</text>
+
+  <text x="553" y="476" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#2563eb">ρ · log₂ N ≤ k · f   ⇒   M<tspan baseline-shift="sub" font-size="8.5">r</tspan>(k) ≤ e<tspan baseline-shift="super" font-size="8.5">k</tspan>·2<tspan baseline-shift="super" font-size="8.5">k·f/ρ</tspan> = C<tspan baseline-shift="sub" font-size="8.5">r</tspan><tspan baseline-shift="super" font-size="8.5">k</tspan></text>
+
+</svg>

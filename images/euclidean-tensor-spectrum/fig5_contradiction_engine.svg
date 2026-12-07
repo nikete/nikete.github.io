@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="472" viewBox="0 0 740 472" role="img" aria-labelledby="title desc">
+  <title id="title">Proof by contradiction that Euclidean spectral flats exist in every finite dimension</title>
+  <desc id="desc">Assuming a maximum flat dimension k excludes (k+1)-cubes, enabling both global network compression and local catalyst-wire routing to compress any universal computation to size V/(log V)^A and trigger a diagonalization contradiction.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; }
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .halo-bg { paint-order: stroke; stroke: #fafbfd; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1f2937" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#c84b31" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#b45309" />
+    </marker>
+
+  </defs>
+  <rect x="0" y="0" width="740" height="472" fill="#ffffff" />
+
+  <!-- Arrows (routed cleanly without touching track labels!) -->
+  <line x1="295" y1="84" x2="295" y2="116" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="445" y1="84" x2="445" y2="116" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+  <line x1="185" y1="186" x2="185" y2="206" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)" />
+  <line x1="555" y1="186" x2="555" y2="206" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+  <path d="M 185 278 L 275 304" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arr-blue)" />
+  <path d="M 555 278 L 465 304" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#arr-teal)" />
+  <line x1="370" y1="376" x2="370" y2="394" stroke="#c84b31" stroke-width="2.2" marker-end="url(#arr-coral)" />
+
+  <!-- STEP 1: Top box -->
+  <rect x="75" y="12" width="590" height="72" rx="10" fill="#fafbfd" stroke="#1f2937" stroke-width="1.8" />
+
+    <polygon points="122.0,31.0 136.6,40.4 122.0,50.0 107.4,40.4" fill="#fee2e2" stroke="#c84b31" stroke-width="1.4" />
+    <polygon points="107.4,40.4 122.0,50.0 122.0,65.0 107.4,57.4" fill="#ffffff" stroke="#c84b31" stroke-width="1.4" />
+    <polygon points="122.0,50.0 136.6,40.4 136.6,57.4 122.0,65.0" fill="#fee2e2" fill-opacity="0.45" stroke="#c84b31" stroke-width="1.4" />
+    <line x1="101" y1="67" x2="143" y2="29" stroke="#c84b31" stroke-width="2.4" stroke-linecap="round" />
+
+  <text x="160" y="36" class="sans" font-size="13.2" font-weight="700" fill="#1f2937">1. Assume a finite largest flat dimension k ≥ 1 (over finite prime field F)</text>
+  <text x="160" y="55" class="sans" font-size="12" fill="#5b6472">If any spectral space approached a (k+1)-cube, CAT(0) interpolation + zoom</text>
+  <text x="160" y="71" class="sans" font-size="12" fill="#5b6472">would build a (k+1)-flat → <tspan font-weight="700" fill="#c84b31">all spectral spaces exclude (k+1)-cubes uniformly.</tspan></text>
+
+  <!-- Track headers cleanly to the outer side of the vertical drop arrows -->
+  <text x="20" y="109" class="sans" font-size="10.5" font-weight="700" fill="#2563eb">LEFT TRACK: GLOBAL COMPRESSION (Part III)</text>
+  <text x="720" y="109" text-anchor="end" class="sans" font-size="10.5" font-weight="700" fill="#0f766e">RIGHT TRACK: CATALYST ROUTING (Part II)</text>
+
+  <!-- Left 1: Port graphs -->
+  <rect x="18" y="118" width="334" height="68" rx="8" fill="#dbeafe" fill-opacity="0.35" stroke="#2563eb" stroke-width="1.5" />
+  <text x="185" y="140" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1f2937">2a. Bounded-degree port graphs</text>
+  <text x="185" y="159" text-anchor="middle" class="sans" font-size="11.5" fill="#5b6472">Mendel–Naor nonlinear spectral calculus controls</text>
+  <text x="185" y="175" text-anchor="middle" class="sans" font-size="11.5" fill="#5b6472">all-pairs squared distance by edge squared distance.</text>
+
+  <!-- Left 2: Exact network compression -->
+  <rect x="18" y="208" width="334" height="70" rx="8" fill="#dbeafe" fill-opacity="0.35" stroke="#2563eb" stroke-width="1.5" />
+  <text x="185" y="231" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1f2937">2b. Compress exact tensor networks</text>
+  <text x="185" y="250" text-anchor="middle" class="sans" font-size="11.5" fill="#5b6472">Strassen duality turns cube exclusion into a fixed</text>
+  <text x="185" y="266" text-anchor="middle" class="sans" font-size="11.5" fill="#5b6472">wire-replacement motif — <tspan font-style="italic">needs tagged-permutation gates.</tspan></text>
+
+  <!-- Right 1: Local tests with k catalyst axes -->
+  <rect x="388" y="118" width="334" height="68" rx="8" fill="#ccfbf1" fill-opacity="0.4" stroke="#0f766e" stroke-width="1.5" />
+  <g transform="translate(418, 152)">
+    <line x1="-18" y1="0" x2="18" y2="0" stroke="#0f766e" stroke-width="2" />
+    <line x1="0" y1="-18" x2="0" y2="18" stroke="#0f766e" stroke-width="2" />
+    <circle cx="-18" cy="0" r="3" fill="#0f766e" /><circle cx="18" cy="0" r="3" fill="#0f766e" />
+    <circle cx="0" cy="-18" r="3" fill="#0f766e" /><circle cx="0" cy="18" r="3" fill="#0f766e" />
+  </g>
+  <text x="448" y="140" class="sans" font-size="13" font-weight="700" fill="#1f2937">3a. Local probes on k catalyst axes</text>
+  <text x="448" y="159" class="sans" font-size="11.5" fill="#5b6472">Thread catalyst wires I along ±Me<tspan baseline-shift="sub" font-size="9">j</tspan>.</text>
+  <text x="448" y="177" class="sans" font-size="11.5" fill="#5b6472">No (k+1)-th direction ⇒ probes guide routing.</text>
+
+  <!-- Right 2: Approximate permutation gates -->
+  <rect x="388" y="208" width="334" height="70" rx="8" fill="#ccfbf1" fill-opacity="0.4" stroke="#0f766e" stroke-width="1.5" />
+  <text x="555" y="231" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1f2937">3b. Build cheap tagged-permutation gates</text>
+  <text x="555" y="250" text-anchor="middle" class="sans" font-size="11.5" fill="#5b6472">Drop low-spending terms → O(2<tspan baseline-shift="super" font-size="9">h</tspan>h<tspan baseline-shift="super" font-size="9">1+ε</tspan>) trivalent gates</text>
+  <text x="555" y="268" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#0f766e">error X − f⊗I has price ≤ H(I) − D</text>
+
+  <!-- STEP 4: Merge (Grid Lens Super-Compression) -->
+  <rect x="75" y="306" width="590" height="70" rx="9" fill="#fef3c7" fill-opacity="0.45" stroke="#b45309" stroke-width="1.6" />
+  <g transform="translate(116, 341)">
+    <line x1="-24" y1="-12" x2="24" y2="-12" stroke="#b45309" stroke-width="1.4" />
+    <line x1="-24" y1="0" x2="24" y2="0" stroke="#b45309" stroke-width="1.4" />
+    <line x1="-24" y1="12" x2="24" y2="12" stroke="#b45309" stroke-width="1.4" />
+    <rect x="-12" y="-16" width="24" height="32" rx="2" fill="#ffffff" fill-opacity="0.75" stroke="#1f2937" stroke-width="1.2" />
+    <circle cx="-24" cy="0" r="3.2" fill="#b45309" /><circle cx="24" cy="0" r="3.2" fill="#b45309" />
+  </g>
+  <text x="158" y="328" class="sans" font-size="13" font-weight="700" fill="#1f2937">4. Tile on a k-grid (Lens Estimate) → Amortized Super-Compression</text>
+  <text x="158" y="347" class="sans" font-size="11.5" fill="#5b6472">Catalyst rails run −Re<tspan baseline-shift="sub" font-size="9">j</tspan> → +Re<tspan baseline-shift="sub" font-size="9">j</tspan>; any size-V RAM “tick” shrinks to</text>
+  <text x="158" y="366" class="mono" font-size="11.5" font-weight="700" fill="#b45309">amortized size V / (log V)ᴬ   with strict error bound   H(Z − Ẑ) &lt; H(I)</text>
+
+  <!-- STEP 5: Diagonalization Contradiction -->
+  <rect x="44" y="396" width="652" height="66" rx="9" fill="#fee2e2" fill-opacity="0.6" stroke="#c84b31" stroke-width="2" />
+  <text x="370" y="418" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#c84b31">5. Diagonalize (Ryan Williams style): program the exact grid to compute Z(a) = Ẑ(a) + I</text>
+  <text x="370" y="437" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1f2937">Error is Z(a) − Ẑ(a) = I   ⇒   H(I) = H(Z − Ẑ) &lt; H(I)   ⇒   <tspan fill="#c84b31">CONTRADICTION!</tspan></text>
+  <text x="370" y="454" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">No finite max dimension k can exist ⇒ Euclidean flats exist in every dimension d ⇒ Hilbert space by Gaussian concentration.</text>
+
+</svg>
