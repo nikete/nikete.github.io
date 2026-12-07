@@ -85,7 +85,7 @@
   <circle cx="681.3" cy="165.0" r="4" fill="#1f2937" />
   <text x="647" y="114" class="mono halo-bg" font-size="10.5" fill="#c84b31">arm=1</text>
   <text x="638" y="182" text-anchor="middle" class="mono" font-size="11" fill="#5b6472">tip dist 2 · bit 8/3</text>
-  <text x="638" y="199" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#c84b31">ω ≥ 6 / (8/3) = 9/4!</text>
+  <text x="638" y="199" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#c84b31">ω ≥ 6 / (8/3) = 9/4</text>
   <text x="553" y="228" text-anchor="middle" class="sans" font-size="11" fill="#1f2937">Matches 9/4 upper bound (OpenAI over ℂ; extended to <tspan font-weight="700">every field</tspan>).</text>
 
   <!-- ================= CARD C: Valiant's Hierarchy ================= -->

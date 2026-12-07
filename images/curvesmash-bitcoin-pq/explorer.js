@@ -16,7 +16,7 @@
     { id: "acc",   label: "Post-Acc 43D",  startIso: "2026-10-25T07:02:00Z" },
     { id: "ram",   label: "Stored-Leaf 35D", startIso: "2026-11-02T14:06:00Z" },
     { id: "30d",   label: "30D (Nov 7+)",  startIso: "2026-11-07T10:21:00Z" },
-    { id: "7d",    label: "7D Sprint",     startIso: "2026-11-29T21:01:00Z" }
+    { id: "7d",    label: "Final 7.8D",    startIso: "2026-11-29T21:01:00Z" }
   ];
 
   let activeId = "post";
@@ -60,7 +60,7 @@
     <div class="cs-controls" id="cs-btns"></div>
     <div class="cs-toggles">
       <label><input type="checkbox" id="cs-chk-ols" checked /><span>Time-weighted OLS line</span></label>
-      <label><input type="checkbox" id="cs-chk-exp" checked /><span>Exp decay fit (122.40b asymptote)</span></label>
+      <label><input type="checkbox" id="cs-chk-exp" checked /><span>Exp decay fit (event-level; asymptote unstable)</span></label>
       <label><input type="checkbox" id="cs-chk-ram" checked /><span>Shade Nov 2+ stored-leaf RAM era (&le;2<sup>140.25</sup> B)</span></label>
     </div>
     <div class="cs-stats" id="cs-stats"></div>
@@ -270,11 +270,11 @@
 
     const noteMap = {
       all: "Full 46-day window is dominated by the initial 32-hour drop (145.0 → 126.37) from naive BSGS to textbook 6-class GLV Pollard’s rho.",
-      post: "Excludes the Oct 22–23 easy-pickings drop. Captures the transition from low-memory Pollard’s rho to stored-leaf birthday searches (Nov 2+) and exponential saturation near ~122.4 bits.",
+      post: "Excludes the Oct 22–23 easy-pickings drop. Captures the transition from low-memory Pollard’s rho to stored-leaf birthday searches (Nov 2+) and a slowing frontier. The event-level exponential fit asymptotes near 122.4 bits, but that level shifts with weighting and window.",
       acc: "Starts at the track’s sole Accepted result (blocksek, 126.0864, <2^72 B RAM). Every subsequent record is Awaiting review.",
       ram: "Stored-leaf birthday era only (peak RAM up to 2^140.25 B). Note how time-weighted slope drops to −15.80 b/yr and flattens rapidly.",
-      "30d": "30-day saturation window (−8.75 b/yr TW-OLS). Even if extrapolated linearly, constant-factor O(√n) squeezing can never cross the ~116.7-bit 1-insn/leaf floor.",
-      "7d": "Dec 2–7 burst (48 records in 7.8 days, −23.00 b/yr TW-OLS) driven by Even/Odd 6D sub-banked AArch64 kernels (≤32.94 insns/leaf)."
+      "30d": "30-day saturation window (−8.75 b/yr TW-OLS). Even if extrapolated linearly, constant-factor squeezing of these O(√n) searches cannot go below the ~116.7-bit 1-insn/leaf floor.",
+      "7d": "Final 7.8 days (48 records, 47 of them on Dec 2–7; −23.00 b/yr TW-OLS), driven by Even/Odd 6D sub-banked AArch64 kernels (≤32.94 insns/leaf claimed)."
     };
     noteEl.textContent = noteMap[activeId] || "";
 

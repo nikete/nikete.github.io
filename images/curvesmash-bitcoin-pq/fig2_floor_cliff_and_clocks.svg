@@ -65,7 +65,7 @@
 <line x1="111.4" y1="103.9" x2="714" y2="103.9" stroke="#0f766e" stroke-width="2.4" />
 <line x1="98" y1="122.1" x2="714" y2="122.1" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5 3" />
 <circle cx="111.4" cy="103.0" r="4.2" fill="#1e40af" stroke="#ffffff" stroke-width="1.2" />
-<text x="124.8" y="97.9" class="sans halo" font-size="10.2" font-weight="700" fill="#0f766e">CurveSmash plateau ≈ 122.4b (O(√n), ≤2<tspan baseline-shift="super" font-size="7.5">140.25</tspan> B RAM)</text>
+<text x="124.8" y="97.9" class="sans halo" font-size="10.2" font-weight="700" fill="#0f766e">CurveSmash frontier ≈ 122.7b, slowing (O(√n), ≤2<tspan baseline-shift="super" font-size="7.5">140.25</tspan> B RAM)</text>
 <text x="264.7" y="134.1" class="sans halo" font-size="9.7" font-weight="600" fill="#0f766e">Hard O(√n) floor ≈ 116.7b (1 AArch64 insn/leaf @ C=1,000)</text>
 <line x1="111.4" y1="103.0" x2="597.3" y2="292.2" stroke="#9ca3af" stroke-width="1.7" stroke-dasharray="4 4" />
 <text x="322.7" y="178.2" text-anchor="middle" transform="rotate(21.28 322.7 178.2)" class="sans halo" font-size="9.0" font-style="italic" fill="#6b7280">Naive 30D slope (−8.75 b/yr) — invalid below 116.7b</text>

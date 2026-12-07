@@ -39,7 +39,7 @@ For almost forty years, however, the cupboard of universal spectral points was s
 
 Here is the main theorem of [*Euclidean geometry in the asymptotic spectrum of tensors*](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) (Theorem 1.1):
 
-> **Theorem (Euclidean Spectral Prices).** Over *every* field $$F$$, you can place your sites anywhere in a real Hilbert space $$\mathcal{H}$$ (in particular, in $$\mathbb{R}^d$$ for any finite $$d$$), and there exists a compatible assignment of spectral prices $$H(T; x) = W(S)\log_2 F_S(T)$$ (unchanged when enlarging $$S$$) such that:
+> **Theorem (Euclidean Spectral Prices).** Over *every* field $$F$$, you can place your sites anywhere in a real Hilbert space $$\mathcal{H}$$ (in particular, in $$\mathbb{R}^d$$ for any finite $$d$$), and there exists a compatible assignment of prices $$H(T; x)$$ to every tensor $$T$$ with its indices placed at sites $$x$$, of the form $$H(T; x) = W(S)\log_2 \phi_S(T)$$ for a spectral point $$\phi_S$$ on each finite site set $$S$$ (and unchanged when enlarging $$S$$), such that:
 > 1. **A single bit shared between two sites $$x, y$$** (a "wire" $$\Delta_{\{x,y\}}(2) = e_0 \otimes e_0 + e_1 \otimes e_1$$) costs *exactly* their Euclidean distance:
 >
 >    $$H\bigl(\Delta_{\{x,y\}}(2)\bigr) = \lVert x - y \rVert_2.$$
@@ -52,8 +52,8 @@ In two dimensions, the normalized mean width of any convex polygon is **half its
 Try it on a concrete **3–4–5 right triangle** with vertices $$A = (0,0)$$, $$B = (4,0)$$, $$C = (0,3)$$:
 
 - **One shared bit broadcast to $$A, B, C$$** ($$\Delta_{\{A,B,C\}}(2) = e_0^{\otimes 3} + e_1^{\otimes 3}$$): its price is half the perimeter, $$(3 + 4 + 5) / 2 = 6$$.
-- **Even wilder — free interior copying:** Drop a fourth site $$z$$ anywhere *inside* the triangle $$ABC$$ and broadcast the exact same shared bit to $$z$$ as well. Because $$z$$ lies inside the convex hull $$\operatorname{conv}(A,B,C)$$, the hull doesn't grow, so the price stays **exactly 6**! Adding an interior copy costs **0 bits**. Move $$z'$$ outside the triangle, however, and the hull stretches like a rubber membrane — you immediately pay half the extra perimeter.
-- **Three independent wires around the triangle** (the $$2 \times 2$$ matrix multiplication tensor $$T_2 = \sum_{i,j,k \in \{0,1\}} e_{ik} \otimes e_{ij} \otimes e_{jk}$$): wire $$i$$ spans $$AB$$ (cost 4), wire $$j$$ spans $$BC$$ (cost 5), wire $$k$$ spans $$CA$$ (cost 3). Because prices add across tensor products, the total price is $$3 + 4 + 5 = 12$$ — **exactly double** the cost of a shared bit!
+- **Even wilder — free interior copying:** Drop a fourth site $$z$$ anywhere *inside* the triangle $$ABC$$ and broadcast the exact same shared bit to $$z$$ as well. Because $$z$$ lies inside the convex hull $$\operatorname{conv}(A,B,C)$$, the hull doesn't grow, so the price stays **exactly 6**. Adding an interior copy costs **0 bits**. Move $$z'$$ outside the triangle, however, and the hull stretches like a rubber membrane — you immediately pay half the extra perimeter.
+- **Three independent wires around the triangle** (the $$2 \times 2$$ matrix multiplication tensor $$T_2 = \sum_{i,j,k \in \{0,1\}} e_{ik} \otimes e_{ij} \otimes e_{jk}$$): wire $$i$$ spans $$AB$$ (cost 4), wire $$j$$ spans $$BC$$ (cost 5), wire $$k$$ spans $$CA$$ (cost 3). Because prices add across tensor products, the total price is $$3 + 4 + 5 = 12$$ — **exactly double** the cost of a shared bit.
 
 <figure>
   <img src="/images/euclidean-tensor-spectrum/fig1_triangle_and_membrane.svg" alt="Left panel: a 3-4-5 right triangle where one shared bit costs half the perimeter (6) and an interior copy at z is free while an exterior point z' stretches the convex hull. Right panel: three independent wires around the same 3-4-5 triangle (matrix multiplication T_2) cost the full perimeter (12), an exact 2x ratio." />
@@ -76,18 +76,18 @@ Test this on two tiny tensors:
 - Let $$U$$ be a single horizontal wire across the top edge. The vertical cut slices it (rank 2), the horizontal cut misses it (rank 1). Geometric mean: $$\sqrt{2 \cdot 1} = \sqrt{2} \approx 1.414$$.
 - Let $$V$$ be a single vertical wire down the left edge. The vertical cut misses it (rank 1), the horizontal cut slices it (rank 2). Geometric mean: $$\sqrt{1 \cdot 2} = \sqrt{2} \approx 1.414$$.
 
-Now take their **direct sum** $$U \oplus V$$. Matrix rank adds across direct sums, so the vertical cut has rank $$2 + 1 = 3$$ and the horizontal cut has rank $$1 + 2 = 3$$. Their geometric mean jumps to $$\sqrt{3 \cdot 3} = 3$$ — strictly larger than $$\sqrt{2} + \sqrt{2} = 2\sqrt{2} \approx 2.828$$!
+Now take their **direct sum** $$U \oplus V$$. Matrix rank adds across direct sums, so the vertical cut has rank $$2 + 1 = 3$$ and the horizontal cut has rank $$1 + 2 = 3$$. Their geometric mean jumps to $$\sqrt{3 \cdot 3} = 3$$ — strictly larger than $$\sqrt{2} + \sqrt{2} = 2\sqrt{2} \approx 2.828$$.
 
 <figure>
-  <img src="/images/euclidean-tensor-spectrum/fig2_two_cut_failure.svg" alt="Horizontal wire U has cut ranks (2,1) and geometric mean sqrt(2). Vertical wire V has cut ranks (1,2) and geometric mean sqrt(2). Their direct sum U oplus V has cut ranks (3,3) and geometric mean 3, violating additivity (3 != 2*sqrt(2)) and giving an L1 Hamming metric that fails CAT(0)." />
+  <img src="/images/euclidean-tensor-spectrum/fig2_two_cut_failure.svg" alt="Horizontal wire U has cut ranks (2,1) and geometric mean sqrt(2). Vertical wire V has cut ranks (1,2) and geometric mean sqrt(2). Their direct sum U oplus V has cut ranks (3,3) and geometric mean 3, violating additivity (3 .= 2*sqrt(2)) and giving an L1 Hamming metric that fails CAT(0)." />
   <figcaption><strong>Figure 2.</strong> Why you cannot fake a 2D geometry by averaging cut ranks. Even on a 4-corner square, the geometric mean of vertical and horizontal cut ranks breaks direct-sum additivity (3 &ne; 2&radic;2) and induces an &ell;<sub>1</sub> Hamming metric whose squared diagonals exceed its four squared sides.</figcaption>
 </figure>
 
 Two fatal things broke simultaneously:
-1. **Algebraic death:** By Cauchy–Schwarz / Minkowski's inequality, any nontrivial geometric average of different cuts is *super-additive* on direct sums, violating Strassen's direct-sum additivity $$F(U \oplus V) = F(U) + F(V)$$.
+1. **Algebraic death:** By Cauchy–Schwarz / Minkowski's inequality, any nontrivial geometric average of different cuts is *super-additive* on direct sums, violating Strassen's direct-sum additivity $$\phi(U \oplus V) = \phi(U) + \phi(V)$$.
 2. **Geometric death:** Even on pure wires, averaging cuts produces an $$\ell_1$$ (Manhattan) metric, not $$\ell_2$$ (Euclidean). On the unit square with sides $$1/2$$ and diagonals $$1$$, the sum of squared diagonals is $$1^2 + 1^2 = 2$$, strictly exceeding the sum of the four squared sides $$4 \cdot (1/2)^2 = 1$$.
 
-In metric geometry, a space where triangles are "at least as thin as Euclidean triangles" (and cyclic quads satisfy $$p^2 + q^2 \le a^2 + b^2 + c^2 + d^2$$) is called a **$$\mathrm{CAT}(0)$$ space** (non-positively curved). Cuts only know $$\ell_1$$. Something completely new has to force $$\ell_2$$ curvature.
+In metric geometry, a space where triangles are "at least as thin as Euclidean triangles" (and every quadrilateral with sides $$a, b, c, d$$ and diagonals $$p, q$$ satisfies $$p^2 + q^2 \le a^2 + b^2 + c^2 + d^2$$) is called a **$$\mathrm{CAT}(0)$$ space** (non-positively curved). Cuts only know $$\ell_1$$. Something completely new has to force $$\ell_2$$ curvature.
 
 ---
 
@@ -97,13 +97,13 @@ Here is the first miracle of the paper. Instead of *guessing* a formula for a Eu
 
 > Suppose you already have *any* metric space $$X$$ embedded inside the asymptotic spectrum (meaning a valid pricing rule $$H$$ on $$X$$ where wire cost equals distance $$d(x, y)$$). **What geometries are even algebraically allowed?**
 
-Their answer (Part I, Sections 3–5): **Every spectral metric space is automatically $$\mathrm{CAT}(0)$$, and every normed plane that embeds in the spectrum MUST be Euclidean ($$\ell_2$$)!**
+Their answer (Part I, Sections 3–5): **Every spectral metric space is automatically $$\mathrm{CAT}(0)$$, and every normed plane that embeds in the spectrum MUST be Euclidean ($$\ell_2$$).**
 
 How could an abstract algebraic identity on tensors possibly know the Pythagorean theorem?
 
 ### The Shifted Crossing Identity
 
-Look at two crossing wires on four terminals: a horizontal wire of bit-width $$nt$$ connecting $$X_+$$ to $$X_-$$, and a vertical wire of bit-width $$nu$$ connecting $$Y_+$$ to $$Y_-$$. Set $$S = t^2 + u^2$$ and choose any small tilt parameter $$\delta \in (-S, S)$$.
+Look at two crossing wires on four terminals: a horizontal wire of bit-width $$nt$$ connecting $$X_+$$ to $$X_-$$, and a vertical wire of bit-width $$nu$$ connecting $$Y_+$$ to $$Y_-$$. Set $$S = t^2 + u^2$$ (in this section $$S$$ is this number, as in the paper, and not the site set) and choose any shift parameter $$\delta \in (-S, S)$$.
 
 **Theorem 4.1 (Shifted Crossing Identity)** splits that pair of crossing wires as an *ordinary sum* of two tensors over the integers $$\mathbb{Z}$$:
 
@@ -113,23 +113,23 @@ where:
 - $$T_+$$ factors across the **left/right** cut $$(X_+ Y_+ \mid X_- Y_-)$$ through a single internal bridge wire of bit-width at most $$n\sqrt{S + \delta} + o(n)$$;
 - $$T_-$$ factors across the **top/bottom** cut $$(X_+ Y_- \mid X_- Y_+)$$ through a single internal bridge wire of bit-width at most $$n\sqrt{S - \delta} + o(n)$$.
 
-(In a remarkable footnote to the AI-math ecosystem of late 2026, the paper explicitly cites earlier unshifted crossing decompositions by [Claude (Anthropic)](https://hexagonmath.org/2610.00577v1) (Appendix B) and [Kirill Khoruzhii](https://lemmata.iol.berlin/crossing-decomposition), building on Khoruzhii's integral exterior-algebra/fermionic construction over $$\mathbb{Z}$$ — which already specializes to every field — and extracting a shifted coefficient to add the $$\delta$$-shift knob that trades the two energy bounds by equal and opposite amounts!)
+(In a remarkable footnote to the AI-math ecosystem of late 2026, the paper explicitly cites earlier unshifted crossing decompositions by [Claude (Anthropic)](https://hexagonmath.org/2610.00577v1) (Appendix B) and [Kirill Khoruzhii](https://lemmata.iol.berlin/crossing-decomposition), building on Khoruzhii's integral exterior-algebra/fermionic construction over $$\mathbb{Z}$$ — which already specializes to every field — and extracting a shifted coefficient to add the $$\delta$$-shift knob that trades the two energy bounds by equal and opposite amounts)
 
 Now watch this algebraic identity act like a guillotine on non-Euclidean norms.
 
 ### Killing the $$\ell_\infty$$ Square in Three Lines
 
-Place the four terminals at the midpoints of a diamond in a normed plane $$(\mathbb{R}^2, \lVert \cdot \rVert)$$: $$X_\pm = (\mp 1, 0)$$ and $$Y_\pm = (0, \mp 1)$$, with equal wire widths $$t = u = 1$$ and $$\delta = 0$$. Then $$S = 1^2 + 1^2 = 2$$, so the crossing's total cost is $$2 + 2 = 4$$, and the internal bridge in both $$T_+$$ and $$T_-$$ has bit-width $$\sqrt{2}$$.
+Place the four terminals in a normed plane $$(\mathbb{R}^2, \lVert \cdot \rVert)$$ at $$X_\pm = (\mp 1, 0)$$ and $$Y_\pm = (0, \mp 1)$$ (the midpoints of the sides of the $$\ell_\infty$$ unit square), with equal wire widths $$t = u = 1$$ and $$\delta = 0$$. Then $$S = 1^2 + 1^2 = 2$$, so the crossing's total cost is $$2 + 2 = 4$$, and the internal bridge in both $$T_+$$ and $$T_-$$ has bit-width $$\sqrt{2}$$.
 
-Because the crossing equals $$T_+ + T_-$$, the scaled sum rule implies that **at least one** of $$T_+$$ or $$T_-$$ must have per-$$n$$ price $$\ge 4 - o(1)$$. (Summing two tensors adds at most a constant $$W(S)$$ to the total price, which vanishes as $$W(S)/n \to 0$$ when we divide by $$n \to \infty$$!)
+Because the crossing equals $$T_+ + T_-$$, the scaled sum rule implies that **at least one** of $$T_+$$ or $$T_-$$ must have per-$$n$$ price $$\ge 4 - o(1)$$. (Summing two tensors adds at most a constant, the mean width of the site set, to the total price, and that constant vanishes when we divide by $$n \to \infty$$.)
 
-Now remember: the two internal hubs of $$T_+$$ are dummy sites — you are allowed to place them *anywhere* in the plane to make $$T_+$$ as cheap as possible! Start with both hubs at the origin $$(0, 0)$$, where the 4 outer wires have length 1 each (total cost 4) and the bridge has length 0. Now pull the two hubs apart along the $$45^\circ$$ diagonal so that the bridge between them has **norm-length $$\varepsilon$$**. Because the bridge carries $$\sqrt{2}$$ bits, **the bridge always costs $$\sqrt{2}\,\varepsilon$$**. What do we *save* on the four outer wires?
+Now remember: the two internal hubs of $$T_+$$ are dummy sites — you are allowed to place them *anywhere* in the plane to make $$T_+$$ as cheap as possible. Start with both hubs at the origin $$(0, 0)$$, where the 4 outer wires have length 1 each (total cost 4) and the bridge has length 0. Now pull the two hubs apart along the $$45^\circ$$ diagonal so that the bridge between them has **norm-length $$\varepsilon$$**. Because the bridge carries $$\sqrt{2}$$ bits, **the bridge always costs $$\sqrt{2}\,\varepsilon$$**. What do we *save* on the four outer wires?
 
 - **In the $$\ell_\infty$$ square norm:** The $$45^\circ$$ vector of $$\ell_\infty$$-length $$\varepsilon/2$$ reaches $$(\varepsilon/2, \varepsilon/2)$$. Every one of the four outer wires shrinks by $$\varepsilon/2$$ (from $$1$$ to $$1 - \varepsilon/2$$). Total outer saving: $$4 \cdot (\varepsilon/2) = 2\varepsilon$$.
-  Net change in cost: $$\sqrt{2}\,\varepsilon - 2\varepsilon \approx -0.586\,\varepsilon < 0$$!
-  By symmetry, pulling the hubs of $$T_-$$ along the anti-diagonal saves the exact same $$0.586\,\varepsilon$$. So **both** $$T_+$$ and $$T_-$$ cost strictly less than 4 — **contradiction!** The $$\ell_\infty$$ plane cannot exist in the spectrum.
+  Net change in cost: $$\sqrt{2}\,\varepsilon - 2\varepsilon \approx -0.586\,\varepsilon < 0$$.
+  By symmetry, pulling the hubs of $$T_-$$ along the anti-diagonal saves the exact same $$0.586\,\varepsilon$$. So **both** $$T_+$$ and $$T_-$$ cost strictly less than 4 — **contradiction.** The $$\ell_\infty$$ plane cannot exist in the spectrum.
 - **In the $$\ell_2$$ Euclidean circle:** The $$45^\circ$$ vector of $$\ell_2$$-length $$\varepsilon/2$$ only reaches $$\bigl(\frac{\varepsilon}{2\sqrt{2}}, \frac{\varepsilon}{2\sqrt{2}}\bigr)$$. Each of the four outer wires shrinks by $$\frac{\varepsilon}{2\sqrt{2}} + O(\varepsilon^2)$$. Total outer saving: $$4 \cdot \frac{\varepsilon}{2\sqrt{2}} = \sqrt{2}\,\varepsilon.$$
-  Net change in cost: $$\sqrt{2}\,\varepsilon - \sqrt{2}\,\varepsilon = 0$$! **Exact tie — zero margin to spare!**
+  Net change in cost: $$\sqrt{2}\,\varepsilon - \sqrt{2}\,\varepsilon = 0$$. **Exact tie — zero margin to spare.**
 
 <figure>
   <img src="/images/euclidean-tensor-spectrum/fig3_exterior_and_crossing.svg" alt="Left: Shifted Crossing Identity splitting two crossing wires into T_+ (left/right bridge of width sqrt(S+delta)) plus T_- (top/bottom bridge of width sqrt(S-delta)). Right: On the L-infinity square, separating hubs by norm-length epsilon saves 2*epsilon on outer wires while paying only sqrt(2)*epsilon on the bridge, killing L-infinity; on the L2 circle, outer saving sqrt(2)*epsilon exactly ties bridge cost sqrt(2)*epsilon." />
@@ -144,19 +144,19 @@ for all unit dual vectors $$f, g$$. By Jordan–von Neumann, the norm *must* com
 
 ### Bonus: The Hexagon Squeeze (Why a Shared Bit Costs Half the Perimeter)
 
-Once you *do* have a Euclidean plane in the spectrum, why must a shared bit on a triangle $$T$$ cost exactly half its perimeter $$P/2$$? The paper gives a jewel of a proof (Section 5, Theorem 5.3; formalized in [`SpectralFlatLaw.lean`](https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean)):
+Once you *do* have a Euclidean plane in the spectrum, why must a shared bit on a triangle $$T$$ cost exactly half its perimeter $$P/2$$? (In this subsection $$T$$ is a triangle, and $$\delta(\cdot)$$ is the paper's notation for the price of one shared bit on a set of sites; it is unrelated to the shift $$\delta$$ above.) The paper gives a jewel of a proof (Section 5, Theorem 5.3; formalized in [`SpectralFlatLaw.lean`](https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean)):
 
 1. **Upper bound ($$\delta(T) \le P/2$$):** Using Behrend's progression-free set trick — the same trick Coppersmith–Winograd used for fast matrix multiplication — three $$n$$-dimensional edge wires (total cost $$P \log_2 n$$) restrict to a shared diagonal of size $$n^{2-o(1)}$$ on $$T$$, giving at most $$P/2$$ per shared bit: $$\delta(T) \le P/2$$ (and identically $$\delta(-T) \le P/2$$ for the reflected triangle $$-T$$).
 2. **Minkowski subadditivity from geodesic convexity:** After rescaling so $$\delta$$ is positively homogeneous (Lemma 5.1), joint convexity along geodesics makes $$\delta$$ subadditive under **Minkowski sums**: give a single diagonal one leg per vertex pair $$(x_i, y_j)$$ of $$K \times L$$, then slide each leg halfway from $$x_i$$ to $$y_j$$ to reach the midpoint placement $$\frac{1}{2}(K + L)$$. Joint convexity and homogeneity immediately give $$\delta(K + L) \le \delta(K) + \delta(L)$$. And the Minkowski sum of any triangle $$T$$ (with oriented edges $$e_1 + e_2 + e_3 = 0$$) and its reflection $$-T$$ is the centrally symmetric **hexagon** tiled by three parallelograms:
 
    $$T + (-T) = [0, e_1] + [0, e_2] + [0, e_3].$$
-3. **Segment additivity pins the hexagon's price to $$P$$:** Applying the copying-a-common-label inequality (intersecting submodularity, Proposition 5.2) $$m$$ times along any vector $$v$$ gives $$m\lVert v \rVert \le \delta(K + [0, mv]) \le \delta(K) + m\bigl(\delta(K + [0, v]) - \delta(K)\bigr)$$. Letting $$m \to \infty$$ and combining with subadditivity locks in **segment additivity**, $$\delta(K + [0, v]) = \delta(K) + \lVert v \rVert$$. Applying this three times to $$[0, e_1] + [0, e_2] + [0, e_3]$$ fixes the hexagon's exact price to $$\lVert e_1 \rVert + \lVert e_2 \rVert + \lVert e_3 \rVert = P$$!
+3. **Segment additivity pins the hexagon's price to $$P$$:** Applying the copying-a-common-label inequality (intersecting submodularity, Proposition 5.2) $$m$$ times along any vector $$v$$ gives $$m\lVert v \rVert \le \delta(K + [0, mv]) \le \delta(K) + m\bigl(\delta(K + [0, v]) - \delta(K)\bigr)$$. Letting $$m \to \infty$$ and combining with subadditivity locks in **segment additivity**, $$\delta(K + [0, v]) = \delta(K) + \lVert v \rVert$$. Applying this three times to $$[0, e_1] + [0, e_2] + [0, e_3]$$ fixes the hexagon's exact price to $$\lVert e_1 \rVert + \lVert e_2 \rVert + \lVert e_3 \rVert = P$$.
 
 Now chain the inequalities together:
 
 $$P = \delta\bigl(T + (-T)\bigr) \le \delta(T) + \delta(-T) \le \frac{P}{2} + \frac{P}{2} = P.$$
 
-Every inequality locks tight: $$\delta(T) = P/2$$! Because the support functions of triangles span a uniformly dense subspace of continuous functions on the sphere (Lemma 5.4 / Schneider's theorem), approximating any polytope's support function by linear combinations (differences of Minkowski sums) of triangles forces $$\delta(V) = W(V)$$ for *every* nonempty finite set $$V$$ in $$\mathbb{R}^d$$.
+Every inequality locks tight: $$\delta(T) = P/2$$. Because the support functions of triangles span a uniformly dense subspace of continuous functions on the sphere (Lemma 5.4 / Schneider's theorem), approximating any polytope's support function by linear combinations (differences of Minkowski sums) of triangles forces $$\delta(V) = W(V)$$ for *every* nonempty finite set $$V$$ in $$\mathbb{R}^d$$.
 
 <figure>
   <img src="/images/euclidean-tensor-spectrum/fig4_hexagon_squeeze.svg" alt="Triangle T with oriented edges e1, e2, e3 plus reflected triangle -T equals a centrally symmetric hexagon tiled by three parallelograms, equal to the Minkowski sum of three line segments [0,e1]+[0,e2]+[0,e3]. Because segment additivity fixes the hexagon cost to P while Behrend gives delta(T) <= P/2, every inequality locks tight at delta(T) = P/2." />
@@ -165,21 +165,21 @@ Every inequality locks tight: $$\delta(T) = P/2$$! Because the support functions
 
 ---
 
-## 4. Parts II & III: Proving Euclidean Space Actually Exists (By Breaking Computer Science!)
+## 4. Parts II & III: Proving Euclidean Space Actually Exists (By Breaking Computer Science)
 
-Pause and appreciate the catch. Part I showed that *if* a normed space lives in the asymptotic spectrum, it must be Euclidean, and *if* you have a Euclidean flat, its shared-bit prices equal mean width. It has **not yet proved** that even a 2-dimensional Euclidean plane exists in the spectrum! For all Part I knows, the asymptotic spectrum could consist only of 1-dimensional lines and trees (which are trivially $$\mathrm{CAT}(0)$$)!
+Pause and appreciate the catch. Part I showed that *if* a normed space lives in the asymptotic spectrum, it must be Euclidean, and *if* you have a Euclidean flat, its shared-bit prices equal mean width. It has **not yet proved** that even a 2-dimensional Euclidean plane exists in the spectrum. For all Part I knows, the asymptotic spectrum could consist only of 1-dimensional lines and trees (which are trivially $$\mathrm{CAT}(0)$$).
 
 This is where the paper executes one of the wildest arguments in modern mathematics — a proof by contradiction straight out of [Ryan Williams's "algorithms imply lower bounds" playbook](https://doi.org/10.1137/10080703X), fused with [Mendel–Naor nonlinear spectral calculus](https://arxiv.org/abs/1207.4705) and Strassen duality.
 
 Here is the bold assumption we are going to blow up:
 
-> **Assume for contradiction** that over some **finite prime field** $$F$$, the asymptotic spectrum contains Euclidean flats up to some *finite* maximum dimension $$k \ge 1$$, and **no** $$(k+1)$$-dimensional Euclidean flat!
+> **Assume for contradiction** that over some **finite prime field** $$F$$, the asymptotic spectrum contains Euclidean flats up to some *finite* maximum dimension $$k \ge 1$$, and **no** $$(k+1)$$-dimensional Euclidean flat.
 
 (We already have $$k \ge 1$$ for free, because a single line of flattening cuts is a 1-dimensional Euclidean flat.)
 
-What happens if $$k+1$$ dimensions never appear? By $$\mathrm{CAT}(0)$$ geodesic interpolation and zooming in (blowing up a sequence of increasingly Euclidean $$(k+1)$$-cubes would produce a $$(k+1)$$-flat in the limit), **every spectral space over $$F$$ must uniformly exclude $$(k+1)$$-dimensional Euclidean cubes!** That is, no matter how you try to embed a $$(k+1)$$-cube into a spectral metric space, it is forced to buckle by at least a fixed geometric defect $$\eta > 0$$.
+What happens if $$k+1$$ dimensions never appear? By $$\mathrm{CAT}(0)$$ geodesic interpolation and zooming in (blowing up a sequence of increasingly Euclidean $$(k+1)$$-cubes would produce a $$(k+1)$$-flat in the limit), **every spectral space over $$F$$ must uniformly exclude $$(k+1)$$-dimensional Euclidean cubes.** That is, no matter how you try to embed a $$(k+1)$$-cube into a spectral metric space, it is forced to buckle by at least a fixed geometric defect $$\eta > 0$$.
 
-Now comes the twist: **excluding $$(k+1)$$-cubes turns into an impossible universal super-compression algorithm for circuits!** The proof runs two tracks in parallel and smashes them together in a diagonalization contradiction:
+Now comes the twist: **excluding $$(k+1)$$-cubes turns into an impossible universal super-compression algorithm for circuits.** The proof runs two tracks in parallel and smashes them together in a diagonalization contradiction:
 
 ### Left Track: Global Tensor-Network Compression (Part III, Sections 11–14)
 
@@ -189,9 +189,9 @@ Combined with cube exclusion and Strassen's Positivstellensatz (duality between 
 
 ### Right Track: Local Catalyst Routing (Part II, Sections 8–10)
 
-Where do those cheap tagged-permutation gates come from? From the exact same hypothesis that no $$(k+1)$$-th perpendicular direction exists!
+Where do those cheap tagged-permutation gates come from? From the exact same hypothesis that no $$(k+1)$$-th perpendicular direction exists.
 
-Thread long **catalyst wires** $$I$$ along the $$k$$ coordinate axes $$\pm M e_1, \dots, \pm M e_k$$ of a $$k$$-dimensional flat. Place a tiny local probe tensor at the origin. Because there is no $$(k+1)$$-th Euclidean direction for the probe's ports to escape into, the catalyst axes force the ports to line up cleanly along the $$k$$ coordinates. Dropping low-spending terms in the resulting spectral decomposition builds an approximate tagged-permutation gate for $$2^h$$ records with $$h$$-bit addresses and $$h$$-bit payloads using only $$O(2^h h^{1+\varepsilon})$$ trivalent gates (Theorem 10.1), whose error $$X - f \otimes I$$ has spectral price strictly below the catalyst cost: $$H(X - f \otimes I) \le H(I) - D$$!
+Thread long **catalyst wires** $$I$$ along the $$k$$ coordinate axes $$\pm M e_1, \dots, \pm M e_k$$ of a $$k$$-dimensional flat. Place a tiny local probe tensor at the origin. Because there is no $$(k+1)$$-th Euclidean direction for the probe's ports to escape into, the catalyst axes force the ports to line up cleanly along the $$k$$ coordinates. Dropping low-spending terms in the resulting spectral decomposition builds an approximate tagged-permutation gate for $$2^h$$ records with $$h$$-bit addresses and $$h$$-bit payloads using only $$O(2^h h^{1+\varepsilon})$$ trivalent gates (Theorem 10.1), whose error $$X - f \otimes I$$ has spectral price strictly below the catalyst cost: $$H(X - f \otimes I) \le H(I) - D$$.
 
 ### The Crash: Lens Estimate + Diagonalization (Sections 15–16)
 
@@ -203,20 +203,20 @@ Now pull the Ryan Williams diagonalization trigger (Section 16): because the com
 
 $$Z(a) := \widehat{Z}(a) + I.$$
 
-Since $$V / (\log V)^A \ll V$$, the exact grid machine has *more* than enough budget to evaluate $$\widehat{Z}(a)$$ and add $$I$$! Subtract the two sides: the error is literally $$Z(a) - \widehat{Z}(a) = I$$. Plug that into the error bound:
+Since $$V / (\log V)^A \ll V$$, the exact grid machine has *more* than enough budget to evaluate $$\widehat{Z}(a)$$ and add $$I$$. Subtract the two sides: the error is literally $$Z(a) - \widehat{Z}(a) = I$$. Plug that into the error bound:
 
-$$H(I) = H\bigl(Z - \widehat{Z}\bigr) < H(I) \quad \Longrightarrow \quad \text{CONTRADICTION!}$$
+$$H(I) = H\bigl(Z - \widehat{Z}\bigr) < H(I) \quad \Longrightarrow \quad \text{contradiction}$$
 
 <figure>
   <img src="/images/euclidean-tensor-spectrum/fig5_contradiction_engine.svg" alt="Flowchart of the contradiction engine in Parts II and III. Step 1 assumes a finite maximum flat dimension k over a finite prime field F, uniformly excluding (k+1)-cubes. Left Track (Part III) uses Mendel-Naor spectral calculus and Strassen duality for global compression. Right Track (Part II) threads catalyst wires along k axes to build cheap tagged-permutation gates. Step 4 tiles them on a k-grid (Lens Estimate) for amortized size V/(log V)^A with error price H(Z - Z_hat) < H(I). Step 5 diagonalizes by computing Z(a) = Z_hat(a) + I, yielding H(I) < H(I), contradiction." />
   <figcaption><strong>Figure 5.</strong> The contradiction engine of Parts II &amp; III. If Euclidean space in the asymptotic spectrum ever topped out at a finite dimension <i>k</i>, you could compress arbitrary computations by a polylogarithmic factor on a <i>k</i>-grid and diagonalize against yourself.</figcaption>
 </figure>
 
-Read that again, because it is breathtaking. **The reason high-dimensional Euclidean geometry exists inside the asymptotic spectrum of tensors is that if it stopped at any finite dimension $$k$$, you could super-compress universal computation and break diagonalization!**
+Read that again, because it is breathtaking. **The reason high-dimensional Euclidean geometry exists inside the asymptotic spectrum of tensors is that if it stopped at any finite dimension $$k$$, you could super-compress universal computation and break diagonalization.**
 
 Once Euclidean flats $$\mathbb{R}^d$$ exist for *every* finite dimension $$d$$ over every finite prime field, field-extension and ultraproduct transfer (Lemma 7.1) handle arbitrary fields (including characteristic zero), and Gaussian concentration / compactness (Section 6) lift finite-dimensional $$\mathbb{R}^d$$ to an infinite-dimensional real Hilbert space $$\mathcal{H}$$.
 
-Notice how completely non-constructive this existence proof is! Nobody wrote down an explicit formula for a 2-dimensional Euclidean spectral point — we know it exists the same way Cantor knew transcendental numbers exist or Ryan Williams knew $$\mathsf{NEXP} \not\subseteq \mathsf{ACC}^0$$, because a universe without it implodes under self-reference.
+Notice how completely non-constructive this existence proof is. Nobody wrote down an explicit formula for a 2-dimensional Euclidean spectral point — we know it exists the same way Cantor knew transcendental numbers exist or Ryan Williams knew $$\mathsf{NEXP} \not\subseteq \mathsf{ACC}^0$$, because a universe without it implodes under self-reference.
 
 ---
 
@@ -231,54 +231,54 @@ Once you have the Euclidean spectral lego brick in your toolbox, four legendary 
 
 ### A. Why FFT (and Integer Multiplication) Has Optimal Exponent $$\sqrt{\log N}$$
 
-Every computer science undergrad learns Cooley–Tukey's $$O(N \log N)$$ Fast Fourier Transform and wonders: *is $$\log N$$ optimal?* Even for linear circuits with arbitrary constants, the best lower bound since Morgenstern (1973) only worked when scalar constants were bounded!
+Every computer science undergrad learns Cooley–Tukey's $$O(N \log N)$$ Fast Fourier Transform and wonders: *is $$\log N$$ optimal?* Morgenstern's 1973 lower bound for linear circuits applies only when the scalar constants are bounded; for arbitrary constants the question stayed open.
 
-In [*The logarithmic exponent of finite Fourier transforms*](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf), the authors prove that the true logarithmic exponent is **neither $$0$$ nor $$1$$, but exactly $$1/2$$**: over any admissible field (where $$N$$ is invertible and the required primitive roots of unity exist), every linear circuit for an order-$$N$$ finite abelian Fourier transform requires $$\Omega(N \sqrt{\log N})$$ gates, and $$O_\varepsilon(N (\log N)^{1/2+\varepsilon})$$ gates suffice!
+In [*The logarithmic exponent of finite Fourier transforms*](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf), the authors prove that the true logarithmic exponent is **neither $$0$$ nor $$1$$, but exactly $$1/2$$**: over any admissible field (where $$N$$ is invertible and the required primitive roots of unity exist), every linear circuit for an order-$$N$$ finite abelian Fourier transform requires $$\Omega(N \sqrt{\log N})$$ gates, and $$O_\varepsilon(N (\log N)^{1/2+\varepsilon})$$ gates suffice.
 
 Why $$\sqrt{\log N}$$? Turn an $$N \times N$$ matrix $$M$$ into a 4-legged tensor ($$e_x \otimes e_y \mapsto M_{xy}\, e_x \otimes e_y$$) placed on a **thin $$1 \times L$$ Euclidean rectangle** (Figure 6A):
 - Place **two copies of the full row label** at the top-left and bottom-left corners (separated vertically by $$L$$), and **two copies of the full column label** at the top-right and bottom-right corners (separated horizontally by $$1$$).
 - This $$1 \times L$$ rectangle **smoothly interpolates** between two classical measures that previously couldn't talk to each other: collapsing height to $$L = 0$$ merges the duplicate indices and measures pure **log-rank** ($$\log_2 \operatorname{rank} M$$); collapsing width to $$0$$ pairs row and column at each end and measures **log-sparsity** ($$L \log_2 \lvert \operatorname{supp} M \rvert$$).
 - A **permutation matrix** links each row to a single column, sharing one $$N$$-valued label across all four corners: its Euclidean price is half the rectangle's perimeter times $$\log_2 N$$, namely $$(1 + L)\log_2 N$$.
-- A **Discrete Fourier Transform** (character table) attains the maximum possible rectangle price (Theorem 2.2), forcing information across the **diagonal** of length $$\sqrt{1 + L^2}$$: its price is $$\bigl(L + \sqrt{1 + L^2}\bigr)\log_2 N$$!
+- A **Discrete Fourier Transform** (character table) attains the maximum possible rectangle price (Theorem 2.2), forcing information across the **diagonal** of length $$\sqrt{1 + L^2}$$: its price is $$\bigl(L + \sqrt{1 + L^2}\bigr)\log_2 N$$.
 - Expand the Pythagorean gap for small $$L$$:
 
   $$\Bigl[\bigl(L + \sqrt{1 + L^2}\bigr) - (1 + L)\Bigr]\log_2 N = \bigl(\sqrt{1 + L^2} - 1\bigr)\log_2 N \approx \frac{1}{2} L^2 \log_2 N.$$
 
-  Set $$L = \Theta(1/\sqrt{\log N})$$ so this Pythagorean gap is a **constant** $$\Theta(1)$$, cleanly separating the character table from sparse matrices even after a tiny rank loss. Now repeat a proposed $$s$$-gate linear circuit across $$d$$ time steps (Lemma 3.3): making the time shift nilpotent subtracts a rank-$$\le s$$ matrix (one unit of rank per gate) and truncates every dependency path at length $$d$$, leaving at most $$d 2^{d-1}$$ nonzeros per row. Under the height-$$L$$ rectangle test, $$2^d$$ nonzeros per row contribute $$O(L \cdot d)$$ to the price — which stays below the DFT's $$\Theta(1)$$ gap all the way up to $$d = \Theta(1/L) = \Theta(\sqrt{\log N})$$. For the rank-$$\le s$$ correction across $$dN$$ time-expanded rows not to collapse the transform's rank, the circuit must have **$$s = \Omega(dN) = \Omega(N \sqrt{\log N})$$** gates!
+  Set $$L = \Theta(1/\sqrt{\log N})$$ so this Pythagorean gap is a **constant** $$\Theta(1)$$, cleanly separating the character table from sparse matrices even after a tiny rank loss. Now repeat a proposed $$s$$-gate linear circuit across $$d$$ time steps (Lemma 3.3): making the time shift nilpotent subtracts a rank-$$\le s$$ matrix (one unit of rank per gate) and truncates every dependency path at length $$d$$, leaving at most $$d 2^{d-1}$$ nonzeros per row. Under the height-$$L$$ rectangle test, $$2^d$$ nonzeros per row contribute $$O(L \cdot d)$$ to the price — which stays below the DFT's $$\Theta(1)$$ gap all the way up to $$d = \Theta(1/L) = \Theta(\sqrt{\log N})$$. For the rank-$$\le s$$ correction across $$dN$$ time-expanded rows not to collapse the transform's rank, the circuit must have **$$s = \Omega(dN) = \Omega(N \sqrt{\log N})$$** gates.
 
-The matching companion paper [*The logarithmic exponent of integer multiplication on tapes*](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf) then pushes the September algorithm Vitalik wrote about all the way down to a deterministic multitape Turing machine running in $$n (\log n)^{1/2 + o(1)}$$ time and $$O(n)$$ space, with a matching $$\Omega(n \sqrt{\log n})$$ conditional lower bound under Weak ETH!
+The matching companion paper [*The logarithmic exponent of integer multiplication on tapes*](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf) then pushes the September algorithm Vitalik wrote about all the way down to a deterministic multitape Turing machine running in $$n (\log n)^{1/2 + o(1)}$$ time and $$O(n)$$ space, with a matching $$\Omega(n \sqrt{\log n})$$ conditional lower bound under Weak ETH (a weaker assumption than the Exponential Time Hypothesis, which the paper notes is compatible with October's subexponential 3-SAT algorithms).
 
 ### B. Matrix Multiplication: Why $$\omega = 9/4$$ (and Why Euclidean Flats Alone Weren't Enough)
 
-Remember Figure 1? On *any* triangle in a Euclidean flat, three independent wires cost the perimeter $$P$$ and one shared bit costs $$P/2$$, so the ratio is stuck at $$P / (P/2) = 2$$. Euclidean flats alone can never beat $$\omega \ge 2$$!
+Remember Figure 1? On *any* triangle in a Euclidean flat, three independent wires cost the perimeter $$P$$ and one shared bit costs $$P/2$$, so the ratio is stuck at $$P / (P/2) = 2$$. Euclidean flats alone can never beat $$\omega \ge 2$$.
 
 To prove [*The matrix multiplication exponent is nine fourths*](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf) (matching the $$9/4$$ upper bound proved over $$\mathbb{C}$$ in OpenAI's October 2 [preprint](https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf) and extended to every field by Lü and Amanov–van den Berg–Zuiddam), you need a **curved $$\mathrm{CAT}(0)$$ spectral space**: specifically, a **symmetric 3-arm tripod** whose three arms each have length $$1$$ (Figure 6B).
 
 - Any two tips of the tripod sit at distance $$1 + 1 = 2$$ through the hub. So the three independent wires of matrix multiplication cost $$2 + 2 + 2 = 6$$.
-- What does a single shared bit on the three tips cost on this tripod? **$$8/3$$** (strictly less than the Euclidean value $$3$$ because the tripod has negative curvature pinching the hub inward!).
+- What does a single shared bit on the three tips cost on this tripod? **$$8/3$$** (strictly less than the Euclidean value $$3$$ because the tripod has negative curvature pinching the hub inward).
 - Take the ratio:
 
-  $$\omega \ge \frac{6}{8/3} = \frac{18}{8} = \frac{9}{4}!$$
+  $$\omega \ge \frac{6}{8/3} = \frac{18}{8} = \frac{9}{4}$$
 
-And how does the paper prove $$\omega_F \ge 9/4$$ (and hence that such a critical tripod exists, Corollary 11.1)? By running the **exact same contradiction-by-exclusion paradigm**! Assume for contradiction that $$\omega < 9/4$$. Then no critical unit-arm tripod with shared-label rate $$8/3$$ can occur in the spectrum. Excluding that tripod synchronizes the prices of a family of "sphere tensors", which feeds into stable sorting, bit concentration, and tensor-power compression — ultimately compressing a batch of distinctness-testing tensor networks below a routing lower bound. Contradiction! Therefore $$\omega_F = 9/4$$ over every field $$F$$. While the November 24 preprint itself states $$1/2 \le \alpha_F \le 2/3$$ (Corollary 1.3), OpenAI's accompanying Lean 4 development ([`lean/docs/379.md`](https://github.com/openai/math/blob/main/lean/docs/379.md)) pins down the exact dual exponent $$\alpha_F = 1/2$$ and the exact rectangular exponent for $$n^a \times n^b$$ by $$n^b \times n^c$$ multiplication (with $$x \ge y \ge z > 0$$ the sorted weights):
+And how does the paper prove $$\omega_F \ge 9/4$$ (and hence that such a critical tripod exists, Corollary 11.1)? By running the **exact same contradiction-by-exclusion paradigm**. Assume for contradiction that $$\omega < 9/4$$. Then no critical unit-arm tripod with shared-label rate $$8/3$$ can occur in the spectrum. Excluding that tripod synchronizes the prices of a family of "sphere tensors", which feeds into stable sorting, bit concentration, and tensor-power compression — ultimately compressing a batch of distinctness-testing tensor networks below a routing lower bound. Contradiction. Therefore $$\omega_F = 9/4$$ over every field $$F$$. While the November 24 preprint itself states $$1/2 \le \alpha_F \le 2/3$$ (Corollary 1.3), OpenAI's accompanying Lean 4 development ([`lean/docs/379.md`](https://github.com/openai/math/blob/main/lean/docs/379.md)) pins down the exact dual exponent $$\alpha_F = 1/2$$ and the exact rectangular exponent for $$n^a \times n^b$$ by $$n^b \times n^c$$ multiplication (with $$x \ge y \ge z > 0$$ the sorted weights):
 
 $$\omega(F; a, b, c) = x + y + \frac{\bigl[\max\bigl(0,\, (x + y)z - xy\bigr)\bigr]^2}{4xyz}.$$
 
 ### C. Separating Valiant's Entire Arithmetic Hierarchy: $$\mathrm{VF} \subsetneq \mathrm{VBP} \subsetneq \mathrm{VP} \subsetneq \mathrm{VNP}$$
 
-For 47 years, Valiant's algebraic analogue of $$\mathsf{P}$$ vs. $$\mathsf{NP}$$ — whether $$\mathsf{VP} \ne \mathsf{VNP}$$ — resisted every lower-bound technique (partial derivatives, shifted partial derivatives, evaluation dimension) because any single linear projection only sees *one* bipartition of the variables at a time. A circuit or branching program can always route its multiplication gates to dodge whatever single cut you chose!
+For 47 years, Valiant's algebraic analogue of $$\mathsf{P}$$ vs. $$\mathsf{NP}$$ — whether $$\mathsf{VP} \ne \mathsf{VNP}$$ — resisted every lower-bound technique (partial derivatives, shifted partial derivatives, evaluation dimension) because any single linear projection only sees *one* bipartition of the variables at a time. A circuit or branching program can always route its multiplication gates to dodge whatever single cut you chose.
 
 In [*Paths, trees and grids separate Valiant's hierarchy*](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf), Euclidean tensor prices crush that evasion tactic in one stroke. Take a graph $$G = (V, E)$$ (with $$q$$ states per edge) and define its **state-sum polynomial**:
 
 $$Z_{G,q}(X) = \sum_{a \in [q]^E} \prod_{v \in V} X_{v,\, a\rvert_{E(v)}}.$$
 
-Place the sites in high-dimensional Euclidean space $$\mathbb{R}^{\lvert E \rvert}$$ by assigning every edge of $$G$$ its **own mutually orthogonal coordinate axis** $$\pm e_{\text{edge}}$$!
+Place the sites in high-dimensional Euclidean space $$\mathbb{R}^{\lvert E \rvert}$$ by assigning every edge of $$G$$ its **own mutually orthogonal coordinate axis** $$\pm e_{\text{edge}}$$.
 
-- Because a single Euclidean spectral point prices *every* direction in $$\mathbb{R}^{\lvert E \rvert}$$ simultaneously, no matter how a circuit, branching program, or formula chooses to split a product term $$A \cdot B$$ across variables, the Euclidean price automatically places a sliding hub at the optimal geometric centroid and **charges every term for its own worst-case cut**!
+- Because a single Euclidean spectral point prices *every* direction in $$\mathbb{R}^{\lvert E \rvert}$$ simultaneously, no matter how a circuit, branching program, or formula chooses to split a product term $$A \cdot B$$ across variables, the Euclidean price automatically places a sliding hub at the optimal geometric centroid and **charges every term for its own worst-case cut**.
 - Choosing $$G$$ to be a **path**, a **complete binary tree**, and an **$$n \times n$$ square grid** (Figure 6C) cleanly separates all four classes over *every* field $$F$$:
-  - **Path on $$n$$ vertices:** in $$\mathsf{VBP}$$, but requires arithmetic formula size $$n^{\Omega(\log\log n)}$$ $$\implies \mathsf{VF} \subsetneq \mathsf{VBP}$$ (and the same formula lower bound applies to the $$n \times n$$ determinant!).
+  - **Path on $$n$$ vertices:** in $$\mathsf{VBP}$$, but requires arithmetic formula size $$n^{\Omega(\log\log n)}$$ $$\implies \mathsf{VF} \subsetneq \mathsf{VBP}$$ (and the same formula lower bound applies to the $$n \times n$$ determinant).
   - **Complete binary tree:** in $$\mathsf{VP}$$, but requires algebraic branching program size $$n^{\Omega(\sqrt{\log\log n})}$$ $$\implies \mathsf{VBP} \subsetneq \mathsf{VP}$$.
-  - **$$n \times n$$ square grid:** in $$\mathsf{VNP}$$, but requires arithmetic circuit size $$n^{\Omega((\log n)^{1/12})}$$ (even for degree-component border circuits!) $$\implies \mathsf{VP} \subsetneq \mathsf{VNP}$$.
+  - **$$n \times n$$ square grid:** in $$\mathsf{VNP}$$, but requires arithmetic circuit size $$n^{\Omega((\log n)^{1/12})}$$ (even for degree-component border circuits) $$\implies \mathsf{VP} \subsetneq \mathsf{VNP}$$.
 
 A companion paper, [*Circuit lower bounds for Hamiltonian cycle and the permanent*](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf), transfers this machinery to the classical $$\mathsf{VNP}$$-complete benchmarks themselves, proving superpolynomial exact arithmetic circuit lower bounds for directed Hamiltonian cycle in every characteristic and for the permanent whenever $$\operatorname{char}(F) \ne 2$$.
 
@@ -291,14 +291,14 @@ In [*An exponential bound for sunflowers*](https://github.com/openai/math/blob/m
 The geometric intuition is astonishingly clean (Figure 6D):
 - First, random color-coding reduces a general $$k$$-uniform family to a $$k$$-partite family of length-$$k$$ words (one symbol per column) at a cost of at most $$k^k/k! \le e^k$$. Take $$r$$ copies of this sunflower-free word family $$\mathcal{F}$$ of size $$N$$ and place them on $$r$$ groups of sites in the Euclidean plane: **two anchor groups $$A, B$$ on parallel vertical unit segments** separated by width $$1 + \eta$$, and the remaining **$$r - 2$$ satellite groups $$Z_i$$ as single points inside the rectangle between them** (Section 3.2).
 - In any $$r$$ words from $$\mathcal{F}$$, a column where all $$r$$ symbols are **equal** is a valid core element, and a column where all $$r$$ symbols are **distinct** is a valid set of disjoint petals. The *only* bad column is a **partial repetition** (some symbol repeats at least twice, but not all $$r$$ times).
-- Build a per-column filter tensor (costing at most $$f$$ bits per column in our Euclidean price, independent of alphabet size!) that **annihilates every partial repetition** across all $$k$$ columns. Placing the satellites inside the rectangle between the two anchor segments is what makes this possible: it guarantees both free convex-hull copying when the anchors agree and a positive overlap margin $$g = w(P) + w(T) - w(P \cup T) > 0$$ for every equality test (Theorem 3.1).
-- Because $$\mathcal{F}$$ has *no* $$r$$-sunflower, the only tuples of $$r$$ words that survive all $$k$$ filters are the **diagonal tuples** $$(w, w, \dots, w)$$ — i.e., **one shared word** broadcast across all $$r$$ groups!
-- Now compare prices! Each satellite point has mean width $$0$$, and the two vertical anchor segments have mean width $$1$$ each, while the full $$1 \times (1 + \eta)$$ rectangle has normalized mean width (semiperimeter) $$2 + \eta$$. So the union's width exceeds the sum of group widths by a strict positive gap $$\rho = W(U) - \sum_{i=1}^r w_i = \eta > 0$$ (or $$\eta/(2+\eta)$$ when normalized by the total semiperimeter).
+- Build a per-column filter tensor (costing at most $$f$$ bits per column in our Euclidean price, independent of alphabet size) that **annihilates every partial repetition** across all $$k$$ columns. Placing the satellites inside the rectangle between the two anchor segments is what makes this possible: it guarantees both free convex-hull copying when the anchors agree and a positive overlap margin $$g = w(P) + w(T) - w(P \cup T) > 0$$ for every equality test (Theorem 3.1).
+- Because $$\mathcal{F}$$ has *no* $$r$$-sunflower, the only tuples of $$r$$ words that survive all $$k$$ filters are the **diagonal tuples** $$(w, w, \dots, w)$$ — i.e., **one shared word** broadcast across all $$r$$ groups.
+- Now compare prices. Each satellite point has mean width $$0$$, and the two vertical anchor segments have mean width $$1$$ each, while the full $$1 \times (1 + \eta)$$ rectangle has normalized mean width (semiperimeter) $$2 + \eta$$. So the union's width exceeds the sum of group widths by a strict positive gap $$\rho = W(U) - \sum_{i=1}^r w_i = \eta > 0$$ (or $$\eta/(2+\eta)$$ when normalized by the total semiperimeter).
 - Therefore, turning $$r$$ independent words (cost $$\sum w_i \cdot \log_2 N$$) into one shared word (cost $$W(U) \cdot \log_2 N$$) increases the spectral price by $$\rho \cdot \log_2 N$$. Since $$k$$ column filters pay at most $$k \cdot f$$, we immediately get:
 
-$$\rho \cdot \log_2 N \le k \cdot f \quad \Longrightarrow \quad N \le 2^{(f/\rho) k}, \quad \text{so } M_r(k) \le e^k \cdot 2^{(f/\rho) k} = C_r^k!$$
+$$\rho \cdot \log_2 N \le k \cdot f \quad \Longrightarrow \quad N \le 2^{(f/\rho) k}, \quad \text{so } M_r(k) \le e^k \cdot 2^{(f/\rho) k} = C_r^k.$$
 
-One line of Euclidean bookkeeping sweeps away a 66-year-old barrier.
+This planar argument already removes the $$k$$-dependence from the base of a 66-year-old bound, with $$\log B_r = O(r^5)$$. The polylogarithmic dependence on $$r$$ quoted above comes from the paper's Part II, which tests a whole column at once.
 
 ---
 
@@ -355,7 +355,7 @@ One of the sharpest habits when reading an AI math dump is separating **what has
 </table>
 </div>
 
-This is not a sketchy proof sketch waiting for referees to find a fatal bug on page 63. Every headline qualitative theorem — finite-dimensional Euclidean tensor prices, $$\mathrm{VF} \subsetneq \mathrm{VBP} \subsetneq \mathrm{VP} \subsetneq \mathrm{VNP}$$, $$\omega = 9/4$$ over every field, the $$\sqrt{\log N}$$ Fourier and integer-multiplication exponents, and the exponential sunflower bound $$M_r(k) \le C_r^k$$ — has already been compiled down to Lean 4's trusted kernel.
+The headline qualitative theorems have Lean 4 proofs: finite-dimensional Euclidean tensor prices, $$\mathrm{VF} \subsetneq \mathrm{VBP} \subsetneq \mathrm{VP} \subsetneq \mathrm{VNP}$$, $$\omega = 9/4$$ over every field, the $$\sqrt{\log N}$$ Fourier exponent, the integer-multiplication exponent (upper bound unconditional, lower bound under Weak ETH), and the exponential sunflower bound $$M_r(k) \le C_r^k$$. The right-hand column is what still rests on the papers alone, including the infinite-dimensional Hilbert-space form of the main theorem and the explicit quantitative bounds.
 
 ---
 
@@ -363,7 +363,7 @@ This is not a sketchy proof sketch waiting for referees to find a fatal bug on p
 
 Return now to [Vitalik's framing](https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html). When you look closely at *Euclidean geometry in the asymptotic spectrum of tensors*, it both **challenges** and **refines** his observation about AI math:
 
-1. **Yes, this is genuinely a new lego brick.** Nobody had previously suspected that $$\mathbb{R}^d$$ — let alone a Hilbert space — embeds isometrically into Strassen's asymptotic spectrum of tensors over every field, with shared bits priced by convex mean width. You can tell it is a true primitive because it immediately simplifies and solves *half a dozen* unrelated problems that had resisted different subfields for 40 to 65 years, and human mathematicians are already picking it up as a black box.
+1. **Yes, this is genuinely a new lego brick.** Nobody had previously suspected that $$\mathbb{R}^d$$ — let alone a Hilbert space — embeds isometrically into Strassen's asymptotic spectrum of tensors over every field, with shared bits priced by convex mean width. You can tell it is a true primitive because it immediately simplifies and solves *half a dozen* unrelated problems that had resisted different subfields for roughly 40 to 66 years, and human mathematicians are already picking it up as a black box.
 2. **Yet notice *how* the AI discovered the new brick!** It did not invent an explicit algebraic invariant out of thin air the way Grothendieck invented schemes or Strassen invented support functionals. Instead, it forged the brick out of an **unprecedented cross-field synthesis of existing giant bricks**:
    - Strassen's Positivstellensatz (algebraic complexity),
    - Clifford/exterior crossing identities (representation theory — building directly on prior AI and human notes),
