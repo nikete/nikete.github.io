@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="550" viewBox="0 0 740 550" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Why CurveSmash hits an O(sqrt(n)) floor while quantum and algorithmic cliff risks collide with Bitcoin governance timelines</title>
+  <desc id="d2">Upper panel plots 2026 to 2035 on a unified C=1,000 scalar-instruction security scale, showing CurveSmash flattening near 122.4 bits above the hard 116.7-bit O(sqrt(n)) floor, why naive linear extrapolation is invalid, the unit-adjusted BN254 score at 80.0 bits (75.65 in C=20,000 units), and hypothetical step-function cliff drops versus the 2030-2035 CNSA 2.0 and NIST IR 8547 danger zone. Lower panel aligns Solana, Ethereum, and illustrative Bitcoin BIP migration timelines.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .halo { paint-order: stroke; stroke: #fafbfd; stroke-width: 3.8px; stroke-linejoin: round; }
+      .halo-r { paint-order: stroke; stroke: #fdf2f2; stroke-width: 3.8px; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="740" height="550" fill="#ffffff" />
+
+<rect x="10" y="8" width="720" height="534" rx="9" fill="#fafbfd" stroke="#d8dee6" stroke-width="1.2" />
+<text x="24" y="30" class="sans" font-size="13.8" font-weight="700" fill="#1f2937">The Constant-Factor Wall vs. Cliff Risk — Aligned with L1 Governance Clocks (2026–2035)</text>
+<text x="24" y="46" class="sans" font-size="10.2" fill="#5b6472">Unified CurveSmash secp256k1 scale (C = 1,000 scalar AArch64 insns; BN254 shifted +4.32 bits from C = 20,000)</text>
+<rect x="333.5" y="60" width="362.4" height="450" fill="#fee2e2" fill-opacity="0.35" />
+<line x1="333.5" y1="60" x2="333.5" y2="510" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7" />
+<line x1="550.9" y1="60" x2="550.9" y2="510" stroke="#ef4444" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.5" />
+<rect x="98" y="103.9" width="616" height="18.3" fill="#ccfbf1" fill-opacity="0.55" />
+<line x1="98" y1="292.2" x2="714" y2="292.2" stroke="#e5e7eb" stroke-width="1" />
+<text x="90" y="295.7" text-anchor="end" class="mono" font-size="10.2" fill="#5b6472">64</text>
+<line x1="98" y1="240.6" x2="714" y2="240.6" stroke="#e5e7eb" stroke-width="1" />
+<text x="90" y="244.1" text-anchor="end" class="mono" font-size="10.2" fill="#5b6472">80</text>
+<line x1="98" y1="189.0" x2="714" y2="189.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="90" y="192.5" text-anchor="end" class="mono" font-size="10.2" fill="#5b6472">96</text>
+<line x1="98" y1="137.4" x2="714" y2="137.4" stroke="#e5e7eb" stroke-width="1" />
+<text x="90" y="140.9" text-anchor="end" class="mono" font-size="10.2" fill="#5b6472">112</text>
+<line x1="98" y1="85.8" x2="714" y2="85.8" stroke="#e5e7eb" stroke-width="1" />
+<text x="90" y="89.3" text-anchor="end" class="mono" font-size="10.2" fill="#5b6472">128</text>
+<line x1="116.1" y1="60" x2="116.1" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="116.1" y1="344" x2="116.1" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="116.1" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2027</text>
+<line x1="188.6" y1="60" x2="188.6" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="188.6" y1="344" x2="188.6" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="188.6" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2028</text>
+<line x1="261.1" y1="60" x2="261.1" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="261.1" y1="344" x2="261.1" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="261.1" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2029</text>
+<line x1="333.5" y1="60" x2="333.5" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="333.5" y1="344" x2="333.5" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="333.5" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2030</text>
+<line x1="406.0" y1="60" x2="406.0" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="406.0" y1="344" x2="406.0" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="406.0" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2031</text>
+<line x1="478.5" y1="60" x2="478.5" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="478.5" y1="344" x2="478.5" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="478.5" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2032</text>
+<line x1="550.9" y1="60" x2="550.9" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="550.9" y1="344" x2="550.9" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="550.9" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2033</text>
+<line x1="623.4" y1="60" x2="623.4" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="623.4" y1="344" x2="623.4" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="623.4" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2034</text>
+<line x1="695.9" y1="60" x2="695.9" y2="318" stroke="#e5e7eb" stroke-width="0.9" />
+<line x1="695.9" y1="344" x2="695.9" y2="510" stroke="#e5e7eb" stroke-width="0.9" />
+<text x="695.9" y="333" text-anchor="middle" class="sans" font-size="10.2" font-weight="600" fill="#374151">2035</text>
+<text x="36" y="189.0" text-anchor="middle" transform="rotate(-90 36 189.0)" class="sans" font-size="10.2" fill="#5b6472">Security level · log<tspan baseline-shift="sub" font-size="7.5">2</tspan>(T) at C=1,000</text>
+<line x1="98" y1="318" x2="714" y2="318" stroke="#9ca3af" stroke-width="1.1" />
+<line x1="98" y1="60" x2="98" y2="318" stroke="#9ca3af" stroke-width="1.1" />
+<text x="514.7" y="74.5" text-anchor="middle" class="sans halo-r" font-size="9.8" font-weight="700" fill="#b91c1c">CNSA 2.0 (2030–33) · NIST IR 8547 (2035) · CRQC Window</text>
+<line x1="111.4" y1="103.9" x2="714" y2="103.9" stroke="#0f766e" stroke-width="2.4" />
+<line x1="98" y1="122.1" x2="714" y2="122.1" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5 3" />
+<circle cx="111.4" cy="103.0" r="4.2" fill="#1e40af" stroke="#ffffff" stroke-width="1.2" />
+<text x="124.8" y="97.9" class="sans halo" font-size="10.2" font-weight="700" fill="#0f766e">CurveSmash plateau ≈ 122.4b (O(√n), ≤2<tspan baseline-shift="super" font-size="7.5">140.25</tspan> B RAM)</text>
+<text x="264.7" y="134.1" class="sans halo" font-size="9.7" font-weight="600" fill="#0f766e">Hard O(√n) floor ≈ 116.7b (1 AArch64 insn/leaf @ C=1,000)</text>
+<line x1="111.4" y1="103.0" x2="597.3" y2="292.2" stroke="#9ca3af" stroke-width="1.7" stroke-dasharray="4 4" />
+<text x="322.7" y="178.2" text-anchor="middle" transform="rotate(21.28 322.7 178.2)" class="sans halo" font-size="9.0" font-style="italic" fill="#6b7280">Naive 30D slope (−8.75 b/yr) — invalid below 116.7b</text>
+<line x1="250.2" y1="105.9" x2="250.2" y2="225.5" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)" />
+<text x="242.2" y="180.9" text-anchor="end" class="sans halo" font-size="9.8" font-weight="700" fill="#dc2626">Real threat: vertical cliff</text>
+<text x="242.2" y="196.7" text-anchor="end" class="sans" font-size="9.2" fill="#b91c1c">concrete O(n<tspan baseline-shift="super" font-size="6.8">1/3</tspan>) ≈ 85b or CRQC</text>
+<line x1="98" y1="240.6" x2="714" y2="240.6" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 3" />
+<text x="709" y="235.6" text-anchor="end" class="sans halo" font-size="9.6" font-weight="700" fill="#b45309">80-bit zone · BN254 live: ~80.0b in C=1,000 units (75.65 at C=20,000; 0 accepted)</text>
+<line x1="98" y1="292.2" x2="714" y2="292.2" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4 3" />
+<text x="104" y="287.2" class="sans halo" font-size="9.8" font-weight="700" fill="#991b1b">64-bit practical classical break zone</text>
+<rect x="98" y="344" width="616" height="166" fill="none" stroke="#d1d5db" stroke-width="1" />
+<text x="89" y="370" text-anchor="end" class="sans" font-size="11.5" font-weight="700" fill="#7c3aed">Solana</text>
+<text x="89" y="383" text-anchor="end" class="sans" font-size="8.8" fill="#6b7280">Official roadmap</text>
+<line x1="98" y1="399.3" x2="714" y2="399.3" stroke="#e5e7eb" stroke-width="1" />
+<text x="89" y="425" text-anchor="end" class="sans" font-size="11.5" font-weight="700" fill="#2563eb">Ethereum</text>
+<text x="89" y="438" text-anchor="end" class="sans" font-size="8.8" fill="#6b7280">Competing targets</text>
+<line x1="98" y1="454.6" x2="714" y2="454.6" stroke="#e5e7eb" stroke-width="1" />
+<text x="89" y="480" text-anchor="end" class="sans" font-size="11.5" font-weight="700" fill="#d97706">Bitcoin</text>
+<text x="89" y="493" text-anchor="end" class="sans" font-size="8.8" fill="#6b7280">Illustrative only*</text>
+<line x1="110.3" y1="372" x2="187.9" y2="372" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" />
+<circle cx="134.2" cy="372" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3" />
+<text x="141.2" y="361" class="sans halo" font-size="9.6" font-weight="600" fill="#5b21b6">Mar 31 ’27: Recovery keys</text>
+<circle cx="187.9" cy="372" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3" />
+<text x="194.9" y="389" class="sans halo" font-size="9.6" font-weight="600" fill="#5b21b6">End ’27: Quantumglow (Ax)</text>
+<line x1="111.8" y1="427" x2="330.6" y2="427" stroke="#2563eb" stroke-width="4" stroke-linecap="round" />
+<circle cx="111.8" cy="427" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3" />
+<text x="115.8" y="415" text-anchor="start" class="sans halo" font-size="9.6" font-weight="600" fill="#1d4ed8">Dec ’26: pq-devnet-2</text>
+<circle cx="170.5" cy="427" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3" />
+<text x="170.5" y="444" text-anchor="middle" class="sans halo" font-size="9.6" font-weight="600" fill="#1d4ed8">’27: pqai27 push</text>
+<circle cx="258.2" cy="427" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3" />
+<text x="246.2" y="415" text-anchor="start" class="sans halo" font-size="9.6" font-weight="600" fill="#1d4ed8">Dec ’28: Mission 2028</text>
+<circle cx="330.6" cy="427" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3" />
+<text x="344.6" y="444" text-anchor="middle" class="sans halo" font-size="9.6" font-weight="600" fill="#1d4ed8">Dec ’29: Official EF target</text>
+<line x1="121.9" y1="482" x2="612.5" y2="482" stroke="#d97706" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" />
+<circle cx="121.9" cy="482" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.2" />
+<text x="125.9" y="470" text-anchor="start" class="sans halo" font-size="9.6" font-weight="600" fill="#92400e">Jan ’27: 9-dev drafts</text>
+<circle cx="250.2" cy="482" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.2" />
+<text x="250.2" y="499" text-anchor="middle" class="sans halo" font-size="9.6" font-weight="600" fill="#92400e">~Late ’28: Taproot-pace opt-in PQ</text>
+<circle cx="467.6" cy="482" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.2" />
+<text x="467.6" y="470" text-anchor="middle" class="sans halo" font-size="9.6" font-weight="600" fill="#92400e">~2031–32: BIP-361 Phase A</text>
+<circle cx="612.5" cy="482" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.2" />
+<text x="608.5" y="499" text-anchor="middle" class="sans halo" font-size="9.6" font-weight="600" fill="#92400e">~2033–34: Phase B</text>
+<text x="24" y="530" class="sans" font-size="9.5" fill="#6b7280">*Bitcoin has no numbered PQ signature BIP and no activation date; timeline illustrates Taproot’s ~22-month numbering-to-activation pace from early 2027.</text>
+</svg>
