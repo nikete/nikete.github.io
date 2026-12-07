@@ -201,7 +201,73 @@ Second, **Ethereum's dormant-coin advantage is about *abandonment*, not total ex
 
 ---
 
-## 4. Inside Bitcoin’s “Big Tent”: Three Principled Views on Early Dormant Coins
+## 4. Post-Quantum vs. Post-AI: Where the Two Defenses Collide
+
+Notice why Ethereum's researchers stopped calling this a purely "post-quantum" migration in November 2026 and renamed it **PQAI** (*post-quantum, post-AI*). That raises a deeper design question: is there a tension between hardening a protocol against quantum computers and hardening it against AI?
+
+At the level of pure mathematical assumptions, the two goals mostly **converge**—both reward problems with minimal exploitable algebraic structure. The sharp tension appears the moment engineers try to make post-quantum cryptography *compact, fast, and deployable* on constrained blockchains. Almost every shortcut used to make PQC practical weakens you against AI—either mathematically or at the implementation layer:
+
+1. **Structured math: compact PQC is catnip for AI cryptanalysis.** Unstructured post-quantum primitives—stateless hash-based signatures (`SLH-DSA`), unstructured lattices (`FrodoKEM`), or Goppa codes (`Classic McEliece`)—carry huge keys or signatures. To shrink keys and speed up verification, practical PQC injects extra algebraic structure: cyclotomic rings and modules in structured lattices (`ML-KEM`, `ML-DSA`, `Falcon`, `HAWK`), or low-degree algebraic ZK-friendly hashes (`Poseidon`, `Poseidon2`) to compress giant PQ signatures inside SNARKs. That exact combination—rich algebraic structure plus far fewer decades of cryptanalysis—is where AI-assisted math excels. In 2026 alone, Anthropic's [Claude Mythos Preview](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) concretely weakened the young NIST round-3 lattice candidate `HAWK-256` (cutting key recovery from $$2^{64}$$ to $$2^{38}$$ via a hidden Galois automorphism and prompting its withdrawal); Anthropic's November 30 lattice papers found an asymptotic quantum speedup *specifically* by exploiting the ring structure of module lattices while *strengthening* the security evidence for unstructured lattices; and the Ethereum Foundation's [`PQAI #1`](https://blog.ethereum.org/2026/11/24/pqai-1) (November 24) walked away from `Poseidon`/`Poseidon2` after persistent round-reduced algebraic attacks, reverting to battle-tested **Keccak-256** once binary-field provers (`Binius`/`leanVM`) made standard hashes fast enough to prove.
+2. **Implementation and state complexity: PQC widens the AI bug-hunting surface.** AI-proofing is not only about theorem-proving; it is also about surviving autonomous exploit-finding at scale. Classical `secp256k1` signing is tiny and hardened by fifteen years of scrutiny (`libsecp256k1`). Practical PQ replacements expand the code and operational attack surface dramatically: lattice signers require delicate rejection sampling or constant-time floating-point FFTs (`Falcon`); compact hash-based schemes (stateful `SHRINCS`, `XMSS`) introduce **stateful signing counters** where a single backup restore or HSM failover enables forgery; and stateless hash-based aggregation shifts soundness onto a complex zkVM prover/verifier (which is why Ethereum made end-to-end formal verification of `leanVM` a prerequisite).
+3. **Migration speed vs. premature ossification.** Quantum risk (Harvest-Now-Decrypt-Later and Bitcoin's multi-year soft-fork cycle) argues for moving early; AI cryptanalysis argues for distrusting young primitives. Historically, `SIKE` and `Rainbow` survived years of NIST review before falling to classical laptop attacks—and AI compresses that discovery window from years into days. Moving too fast locks a slow-moving protocol like Bitcoin into a primitive that AI could weaken before quantum hardware even arrives.
+4. **The hybrid and agility catch-22.** Pairing a classical scheme with a lattice (`ECDSA + ML-DSA`) hedges against an AI lattice break *only while `ECDSA` still holds*—the day a CRQC arrives, the classical leg evaporates and you are back to lattice-only (unless you combine two independent PQ families, such as hash + lattice, paying the witness cost of both). Conversely, full multi-scheme crypto-agility multiplies verification backends, parsers, and DoS surfaces for AI exploit agents to probe.
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Cryptographic Family</th>
+      <th>Quantum Resistance</th>
+      <th>AI-Math Resistance</th>
+      <th>AI-Bug / Ops Resistance</th>
+      <th>Primary Price Paid</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Elliptic curves</strong> (<code>secp256k1</code>, <code>Ed25519</code>)</td>
+      <td>Fails (Shor)</td>
+      <td>Pressured at perimeter (galactic subexp; BN254 warnings)</td>
+      <td>Very high (tiny, battle-tested)</td>
+      <td>Broken by CRQC</td>
+    </tr>
+    <tr>
+      <td><strong>Structured lattices</strong> (<code>ML-DSA</code>, <code>Falcon</code>)</td>
+      <td>High (asymptotic caveat)</td>
+      <td><strong>Medium–Low</strong> (ring structure = AI target; <code>HAWK</code> weakened)</td>
+      <td>Medium–Low (rejection sampling / FFT side channels)</td>
+      <td>Algebraic &amp; implementation risk</td>
+    </tr>
+    <tr>
+      <td><strong>Unstructured lattices / codes</strong> (<code>FrodoKEM</code>, <code>McEliece</code>)</td>
+      <td>Very high</td>
+      <td>High (minimal algebraic structure)</td>
+      <td>Medium</td>
+      <td>Very large keys / slower</td>
+    </tr>
+    <tr>
+      <td><strong>Stateless hash-based</strong> (<code>SLH-DSA</code>, <code>leanSPHINCS</code> on SHA-256/Keccak)</td>
+      <td><strong>Very high</strong> (Grover only)</td>
+      <td><strong>Highest</strong> (decades of symmetric analysis, no algebraic traps)</td>
+      <td>High (simple verifier, no signing state)</td>
+      <td>Large signatures (5–8 KB)</td>
+    </tr>
+    <tr>
+      <td><strong>Stateful hash-based</strong> (stateful <code>SHRINCS</code>, <code>XMSS</code>)</td>
+      <td><strong>Very high</strong></td>
+      <td><strong>Highest</strong></td>
+      <td><strong>Low operationally</strong> (counter-reuse hazard)</td>
+      <td>Key-management fragility</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+You *can* satisfy both post-quantum and post-AI security at once—the emerging PQAI sweet spot is **conservative, unstructured symmetric hashes (`SHA-256` or `Keccak-256`) paired with formal verification and clean key rotation**—but there is no free lunch. Every shortcut taken to claw back block space or throughput directly re-introduces the exact surfaces AI is best at exploiting.
+
+---
+
+## 5. Inside Bitcoin’s “Big Tent”: Three Principled Views on Early Dormant Coins
 
 Even if Bitcoin activates opt-in post-quantum outputs and gives active holders years to migrate, roughly **1.7 million BTC in early 2009–2010 P2PK outputs** (including the ~1.0–1.1 million BTC commonly attributed to the Patoshi pattern) may never move—and Jameson Lopp estimates at least **2.6 million BTC** stays exposed even if every active user upgrades.
 
@@ -225,7 +291,7 @@ What makes this dilemma genuinely tragic is that **all three camps inside Bitcoi
 
 ---
 
-## 5. The Looming Fork Risk: Worse Than 2017
+## 6. The Looming Fork Risk: Worse Than 2017
 
 During the 2017 Blocksize War, both sides agreed on property rights and cryptographic validity; they fought over scaling topology and node decentralization. A contentious legacy-coin sunset would pit deeply principled, heavily capitalized coalitions against each other over the definition of ownership itself.
 
@@ -238,7 +304,7 @@ Replay ambiguity, Lightning channel force-closures, wrapped-BTC bridge pegs, and
 
 ---
 
-## 6. Six Concrete Steps Bitcoin Can Take Right Now
+## 7. Six Concrete Steps Bitcoin Can Take Right Now
 
 1. **Sweep avoidable exposure today—zero consensus change required.** Roughly **5.2 million BTC (25.8% of supply)** sits in reused addresses, including **~2.3 million BTC** on exchanges. Exchanges, custodians, and wallet vendors can cut Bitcoin's exposed surface by more than two-thirds right now by stopping address reuse, rotating balances to fresh single-use non-Taproot `bc1q` outputs, and adopting **BIP-362** (`EXPOSED_AT_REST` / `EXPOSED_ON_SPEND`) labeling across wallets and block explorers.
 2. **Strictly decouple opt-in post-quantum migration from legacy coin freezing.** Ship the uncontroversial exit door first: finalize BIP-360 `P2MR` alongside the January 2027 nine-developer post-quantum signature proposals, prioritizing hash-based conservatism or hybrid mathematical diversity. Never hold active users' right to opt into post-quantum custody hostage to an unresolvable fight over Satoshi-era coins.
@@ -253,5 +319,5 @@ Replay ambiguity, Lightning channel force-closures, wrapped-BTC bridge pegs, and
 
 - **CurveSmash live data & cost model:** [Yukon CurveSmash `secp256k1-ecdlp`](https://www.yukon.org/curvesmash?track=secp256k1-ecdlp#curve-track-detail), [`Layr-Labs/curvesma.sh`](https://github.com/Layr-Labs/curvesma.sh) (`tracks/classical-group-work-v2.json` & `tracks/docs/COST_MODEL.md`), and our archived 266-record snapshot ([`frontier_secp256k1.csv`](/images/curvesmash-bitcoin-pq/frontier_secp256k1.csv), captured Dec 7, 2026 16:47 UTC).
 - **Bitcoin BIPs & proposals:** [BIP-360 (P2MR)](https://bips.dev/360/), [BIP-361](https://bips.dev/361/), [BIP-362 PR `#2294`](https://github.com/bitcoin/bips/pull/2294), [P2MR ML-DSA-65 PR `#2398`](https://github.com/bitcoin/bips/pull/2398), [SHRINCS draft BIP](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md), [Hourglass V2](https://github.com/cryptoquick/bips/blob/hourglass-v2/bip-hourglass-v2.mediawiki), and the [Dec 3 nine-developer joint statement on Delving Bitcoin](https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166).
-- **Cryptanalysis & quantum estimates:** Babbush, Drake, Boneh et al., [`arXiv:2603.28846`](https://arxiv.org/abs/2603.28846) (Mar 2026); [CIRG Initial Assessment of Anthropic's Lattice Findings](https://cirg.org/statements/1/) (Nov 30, 2026); Akshima et al., [*A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm*](https://raw.githubusercontent.com/bochum-crypto/subexponential-ecdl/refs/heads/main/subexponential-ecdl.pdf) (Oct–Dec 2026); [Ethereum Foundation BN254 Security Warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning) (Dec 6, 2026).
+- **Cryptanalysis & quantum estimates:** Babbush, Drake, Boneh et al., [`arXiv:2603.28846`](https://arxiv.org/abs/2603.28846) (Mar 2026); Anthropic, [*Discovering Cryptographic Weaknesses with Claude*](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) (Jul 28, 2026); [CIRG Initial Assessment of Anthropic's Lattice Findings](https://cirg.org/statements/1/) (Nov 30, 2026); Akshima et al., [*A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm*](https://raw.githubusercontent.com/bochum-crypto/subexponential-ecdl/refs/heads/main/subexponential-ecdl.pdf) (Oct–Dec 2026); [Ethereum Foundation BN254 Security Warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning) (Dec 6, 2026); Ethereum Foundation, [`PQAI #1`: Keccak-256 for Ethereum's Post-Quantum, Post-AI Era](https://blog.ethereum.org/2026/11/24/pqai-1) (Nov 24, 2026).
 - **Ecosystem roadmaps & exposure analyses:** [Solana Foundation Post-Quantum Roadmap](https://solana.com/news/solana-is-going-post-quantum) (Dec 3, 2026); [PostQuantum.com Ethereum vs. Bitcoin Deadlines](https://postquantum.com/security-pqc/ethereum-bitcoin-post-quantum-deadlines/) (Dec 1, 2026); [Stakefish Ethereum PQ Roadmap](https://blog.stake.fish/ethereum-post-quantum-roadmap/) (Nov 9, 2026); [Jameson Lopp, *Bitcoin's Quantum Migration Debate*](https://blog.lopp.net/bitcoin-quantum-migration-debate/) (Sep 17, 2026); [DeFi Due Diligence PQ Guides](https://defi-due-diligence.com/blog/bitcoin-quantum-migration-proposals-compared/) (Dec 3, 2026).
