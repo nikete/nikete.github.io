@@ -176,7 +176,7 @@
     <rect x="0" y="0" width="144" height="114" rx="7" fill="#ffffff" stroke="#d8dee6" stroke-width="1.2" />
     <text x="26" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#0f766e">core ✓</text>
     <text x="72" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#0f766e">petals ✓</text>
-    <text x="118" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#c84b31">kill ✗</text>
+    <text x="118" y="18" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#c84b31">excluded ✗</text>
     <rect x="11" y="25" width="30" height="78" rx="4" fill="#ccfbf1" fill-opacity="0.6" />
     <rect x="103" y="25" width="30" height="54" rx="4" fill="#fee2e2" fill-opacity="0.7" />
     <text x="26" y="45" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#1f2937">a</text>

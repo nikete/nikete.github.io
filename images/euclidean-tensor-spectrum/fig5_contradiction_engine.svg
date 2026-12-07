@@ -99,7 +99,7 @@
   <!-- STEP 5: Diagonalization Contradiction -->
   <rect x="44" y="396" width="652" height="66" rx="9" fill="#fee2e2" fill-opacity="0.6" stroke="#c84b31" stroke-width="2" />
   <text x="370" y="418" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#c84b31">5. Diagonalize (Ryan Williams style): program the exact grid to compute Z(a) = Ẑ(a) + I</text>
-  <text x="370" y="437" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1f2937">Error is Z(a) − Ẑ(a) = I   ⇒   H(I) = H(Z − Ẑ) &lt; H(I)   ⇒   <tspan fill="#c84b31">CONTRADICTION!</tspan></text>
+  <text x="370" y="437" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1f2937">Error is Z(a) − Ẑ(a) = I   ⇒   H(I) = H(Z − Ẑ) &lt; H(I)   ⇒   <tspan fill="#c84b31">contradiction</tspan></text>
   <text x="370" y="454" text-anchor="middle" class="sans" font-size="11" fill="#5b6472">No finite max dimension k can exist ⇒ Euclidean flats exist in every dimension d ⇒ Hilbert space by Gaussian concentration.</text>
 
 </svg>
