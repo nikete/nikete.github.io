@@ -72,19 +72,11 @@ There is a big difference between selling a lab what you know about factories an
 
 **If agents can also acquire and verify the evidence**, I'd look at who can authorize disclosure, commit resources, accept liability or decide among conflicting objectives. An agent can work out the terms under which two parties would benefit from a deal. Each party still has to give somebody authority to bind them. Delegation itself can become routine. In that case much of the return goes to the owners of the relevant rights and assets. There needn't be a highly paid human cognitive occupation left at the end of this argument.
 
-## Two measurements for 2027
+## What to watch in 2027
 
 [Luis Garicano and Alex Imas](https://www.siliconcontinent.com/p/are-we-approaching-an-intelligence) have put down a useful marker. Track how many AECI points Anthropic gets per doubling of cumulative R&D expenditure. They expect about 14 to 15 if recent returns hold. Nine or ten would support the one-time jump interpretation. Sustained gains well above 15 would make me take accelerating feedback much more seriously. I'd also want to see the result survive changes in the benchmark mix and the lag between spending and usable models.
 
-The second measurement is one I'd like to make at [GroupLang](https://grouplang.ai/). **Which pieces of human information become more valuable with each successive model release?**
-
-Suppose we're deciding whether to pay for a backup shipment in case the original delivery is late. Agree in advance on the cost of the backup and the loss from a delay. Before the shipment is due, freeze the public record and have someone obtain a dated, independently checkable report from the supplier. Keep the report separate from the investigator's recommendation.
-
-Run a two-by-two experiment for each model. Give it either the public record or the public record plus the new report. In each case let it decide alone or with an expert who sees exactly the same evidence. Add a comparison in which the money spent on the expert buys more inference. Randomize across cases, record the decisions before outcomes are known, and score each decision against the original shipment’s arrival time. Keep tracking the original shipments even when buyers order backups. Otherwise we selectively lose the observations we were most worried about.
-
-With the costs of information collection, expert time and inference recorded separately, we can estimate the value of the report, the expert's interpretation and their interaction. [Alur and coauthors](https://arxiv.org/abs/2410.08783) give a related way of looking for information in expert judgments that a predictor cannot recover from its inputs.
-
-A better model can make the report worthless by inferring its contents from public data. It can also make the report much more valuable by working out which of a thousand downstream decisions should change in response to it. I'd expect to see both effects.
+[Alur and coauthors](https://arxiv.org/abs/2410.08783) offer a way to look for information in expert judgments that a predictor cannot recover from its inputs.
 
 My bet is that the premium for a second opinion on a fixed body of evidence will fall faster than the premium for getting a new, credible observation into the hands of somebody who can act on it. I'd change my mind if, across successive generations of models, the cost of obtaining those observations autonomously fell as fast as the cost of interpreting them.
 
