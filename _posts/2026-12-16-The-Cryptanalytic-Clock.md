@@ -30,11 +30,15 @@ Consider the sequence of recent developments.
 
 The relevant interval here is not simply the time between papers. Several of these results share mathematical dependencies, and publication dates need not correspond to discovery dates.
 
-Nevertheless, the sequence is remarkable.
+The [Financial Times](https://www.ft.com/content/aa0e90d2-8ab7-462c-8989-cec716f91d23) picked up the story this afternoon. The number that caught my eye was ten hours. In [Zhang’s own account](https://www.kaiyizhang.com/articles/discrete-logarithms.html), that was the time to come up with a new algorithm for the multiplicative group of a finite field. He says it was slower than existing methods.
 
-We are seeing progress on a mathematical problem that resisted sustained research for decades, using several increasingly distinct approaches, with AI systems contributing substantially to the discovery and verification process.
+For elliptic curves we have something much more interesting than a recollection. We can [read the redacted research conversation](https://github.com/kzoacn/math/blob/main/transcripts/en/03-ecdlp.md#research-goal).
 
-The question is whether we are observing an exceptional cluster of discoveries or the emergence of a new research regime.
+At **+00:00:00** Zhang gives Codex a target, permission to use a conjecture and a pointer to his earlier finite-field draft. At **[+05:42:38](https://github.com/kzoacn/math/blob/main/transcripts/en/03-ecdlp.md#first-research-draft)** Codex reports a first proof draft that it says dispenses with the conjecture. The conversation continues.
+
+Five hours and change measures the distance from a well-chosen question to a draft in one successful run. It leaves out the work that went into choosing the question, the earlier paper sitting there at time zero and the subsequent independent checks. Zhang says he enabled 32 subagents. We know elapsed time. We don’t know the cost of all the unsuccessful attempts per verified discovery.
+
+What I find striking is that the output of one of these conversations can be an input to the next one. Even a slower algorithm can be worth discovering.
 
 ## From expensive answers to cheap search
 
@@ -168,39 +172,27 @@ That would make mathematical cryptanalysis partly self-reinforcing.
 
 It would also make the absence of recent practical attacks much less informative about the absence of future ones.
 
-## Why Bitcoin is an unusually interesting case
+## Bitcoin’s accidental bug bounty
 
-Bitcoin creates an extraordinary economic incentive for advances in cryptanalysis.
+[What happens if you run this experiment tens of thousands of times?](https://x.com/nikete/status/2133273005195399546)
 
-A successful attack on its underlying signature scheme would not simply constitute a publishable result or qualify for a conventional security bounty. It could affect control over assets worth billions of dollars.
+If every run starts from the same paper, follows the same promising idea and gets stuck at the same lemma, very little. I’d much rather know how many *different* dead ends the first thousand runs encounter than how many tokens they consume. And if one of them gets past a common obstacle, what fraction of the other 999 can use the result?
 
-The precise value that could actually be realized would depend on market repricing, protocol responses and the ownership structure of the affected funds.
+Bitcoin adds a peculiar incentive to this experiment. Think of the early coins often attributed to Satoshi. We don’t need to know exactly which coins were his, or even whether anyone still has the keys, to see the problem.
 
-Nevertheless, Bitcoin creates a substantial implicit reward for undermining its own cryptographic assumptions.
+A conventional bug bounty pays you to tell the people who can fix the bug. Here the largest private reward might go to whoever keeps quiet. The face value of the coins wildly overstates what someone could count on realizing. The market could reprice them as soon as they moved, and the network could dispute the transfer. Both reactions depend on what people expect everyone else to do.
 
-The financial incentive to invest in cryptanalytic research exists independently of whether researchers believe the entire system can be broken.
+Now suppose I’ve moved every bitcoin I own to a new signature scheme. Tomorrow, after a credible cryptanalytic breakthrough, a large block of coins from 2009 moves under the old rules. **What do I want my node to do?**
 
-Meanwhile, the defensive response requires collective action.
+Accept the spend and I may be recognizing a theft. Reject it and I may be confiscating the savings of someone who waited seventeen years to spend them. A signature that either party could have produced can’t settle the disagreement. Moving my own coins bought me no protection against that choice.
 
-Individual holders can migrate to safer cryptographic arrangements. Large custodians are already demonstrating that substantial operational exposure can be reduced.
-
-But holders who migrate remain economically exposed to the fate of holders who cannot or will not migrate.
-
-The problem of dormant coins is therefore not eliminated by solving the technical problem of introducing better signatures.
-
-If existing signatures cease to provide reliable evidence of ownership, Bitcoin faces a choice between recognizing potentially illegitimate spending, extinguishing potentially legitimate property rights, or introducing another mechanism for adjudicating ownership.
-
-These choices are politically and economically different. None follows automatically from a mathematical theorem.
-
-The time Bitcoin needs to resolve this disagreement may be considerably longer than the interval between future cryptanalytic discoveries.
-
-That is the dangerous mismatch.
+This is the race I worry about. A research group can start another experiment this evening. Bitcoin users have to agree on what evidence of ownership they’ll accept while they can still make that decision without knowing who stands to win from a particular transfer.
 
 ## The strongest argument against this interpretation
 
 We should be extremely careful about inferring acceleration from a small, selected set of research successes.
 
-The December papers may represent months of work released within a short interval. We do not know how many unsuccessful AI-assisted research attempts preceded them. Several results are correlated, and formal verification of a theorem is not equivalent to verification that the theorem answers the intended cryptographic question.
+The transcript narrows one uncertainty about the December cluster. It tells us how quickly one draft appeared once the prior work was in place. It tells us little about how long it took to create those starting conditions. We do not know how many unsuccessful AI-assisted research attempts preceded them. Several results are correlated, and formal verification of a theorem is not equivalent to verification that the theorem answers the intended cryptographic question.
 
 There is also a considerable difference between asymptotic improvement and practical efficiency.
 
