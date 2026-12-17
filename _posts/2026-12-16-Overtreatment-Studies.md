@@ -31,7 +31,10 @@ My favorite experiment varies who gets paid. [Currie, Lin and Meng](https://pmc.
 
 Here's the percentage prescribed antibiotics.
 
-Here is the fraction who got an antibiotic prescription.
+| | Said nothing about where they'd buy | Would buy elsewhere |
+|---|---:|---:|
+| Didn't ask for antibiotics | 55% | 10% |
+| Asked for antibiotics | 85% | 14% |
 
 With just the first column I could tell you a pretty convincing story about how patients drive overprescribing. Asking for antibiotics raises the probability of getting them by 30 percentage points. Once the patient mentions a discount at another pharmacy, the effect of asking falls to four points, statistically indistinguishable from zero.
 
