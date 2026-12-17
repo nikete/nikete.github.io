@@ -7,6 +7,8 @@ math: true
 
 *December 16, 2026*
 
+**Update (December 17, 2026):** [Twenty-four hours after L[1/2]: follow-ups, barriers, and parallel methods](https://www.nikete.com/discrete-log-advances-after-zhang/) tracks the first wave of public follow-ups to Zhang's transcripts—including Eike Kiltz's claimed $$L_q[1/2, 2]$$ construction, `secp256k1` CM reductions and concrete 256-bit seesaw barriers, `ecdlp-golf`'s 8,600–13,700-bit modeled crossovers, fixed odd-characteristic polynomial-time discrete logs, and totally different algorithmic families.
+
 The most important number in elliptic curve cryptography right now may not be the number of operations required to break a key. It may be the number of days between independently verified mathematical breakthroughs.
 
 These are different quantities. The first tells us how secure a cryptographic system is against the algorithms we currently know. The second tells us something about how long we should expect to remain in possession of that particular set of algorithms.
@@ -250,6 +252,7 @@ And whether the wait after that is shorter.
 - [Zhang's elliptic curve preprint](https://hexagonmath.org/2612.02490v1)
 - [CurveSmash secp256k1 leaderboard](https://www.yukon.org/curvesmash?track=secp256k1-ecdlp)
 - [The Slope, the Cliff, and the Clock](https://www.nikete.com/curvesmash-bitcoin-post-quantum)
+- [Twenty-four hours after L[1/2]: follow-ups, barriers, and parallel methods](https://www.nikete.com/discrete-log-advances-after-zhang/)
 
 The formal verification discussed above was reported by independent researchers; I have not personally reproduced it. The available evidence does not establish a practical break of secp256k1. The discovery-rate model is illustrative and does not constitute an empirically fitted forecast.
 
