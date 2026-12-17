@@ -17,6 +17,8 @@ I've been thinking about this experiment while reading [Chad Jones, Johannes Her
 
 The word that interests me is *most*. What happens to the marginal product of the people doing the rest?
 
+I tried to find these people in the US wage data. From 2022 to 2025 the jobs I picked out gained more in dollars and less in percentage terms than the rest. The most useful thing I did was to run the same calculation for the three years ending in May 2019.
+
 ## What we know about the rate of improvement
 
 Anthropic's version of the Epoch Capabilities Index, the AECI, was rising by about 15 points a year until October 2025 and by about 32 points a year thereafter. It includes models that were available to researchers inside the lab before the public could use them. [METR's assessment inside Anthropic](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) attributes much of the acceleration by October 2026 to AI helping researchers. [Anthropic's December update](https://www.anthropic.com/dec-2026-aird-risk-update) puts the change in slope at 2.17 times, with a 95% confidence interval of 1.74 to 2.67. That's an estimate of the change in slope. The causal attribution is considerably harder.
@@ -58,9 +60,48 @@ There is a wrinkle here. With strong complementarity and a *fixed* set of human 
 
 [Thomas Lyttelton, Maxim Massenkoff and Nathan Wilmers](https://www.anthropic.com/research/social-science-rct) randomly offered 400 social scientists two months of Claude Code. Six months in, the treated group had started 14% more empirical projects. The estimated effect on papers posted or submitted was positive but statistically indistinguishable from zero. Six months is a short time to wait for an economics paper. I'd like to see the follow-up.
 
-[Soumitra Shukla](https://soumitrashukla.github.io/Technology_Bottlenecks_Oct2026.pdf) asks almost exactly my question using 288 million US job postings. About 53% of the variation in his measure of pressure on work AI can't do comes from **the same task appearing in different occupations**. Talking to a client about what they want becomes much more consequential when you can produce the requested analysis in ten minutes. His measure uses GPT-4-era feasibility ratings and the hiring results are observational. Recomputing it with each generation of models would be a useful public good.
+## The wage gap was there in 2019
 
-[Tianyu Fan and Pascual Restrepo](https://cowles.yale.edu/research/cfdp-2586-theory-partial-automation-will-jobs-be-commoditized-or-winner-take-all) make a further distinction. Automate the peripheral work and the best practitioners can spread their advantage over more output. Automate the particular thing that made them exceptional and the wage distribution compresses. Both can happen to the same person in successive years.
+[Soumitra Shukla](https://soumitrashukla.github.io/Technology_Bottlenecks_Oct2026.pdf) asks almost exactly my question using 288 million US job postings. About 53% of the mention-weighted variation in his measure of pressure on work AI can't do comes from **the same task appearing in different occupations**. Asking a client what they want becomes much more consequential when you can produce the requested analysis in ten minutes.
+
+Could I have picked out the beneficiaries by looking at their job descriptions? I gave myself the advantage of hindsight and used a [2026 assessment of AI capabilities](https://huggingface.co/datasets/MIT-WAL/evidence-grounded-ai-exposure) from seven models, calibrated against observed use. For 707 occupations in Shukla's public appendix I could match ratings to 10,694 core task descriptions in [O*NET](https://www.onetcenter.org/database.html). I don't have his individual job postings, so I gave each occupation equal weight and split it equally among its tasks.
+
+Imagine two jobs that both involve interviewing a client. In one you spend the rest of the week writing a report. In the other you spend it repairing the client's roof. As AI gets better at writing reports, the first interview moves up my list. I used each task's score as the fraction of its weight I set aside as exposed. I sorted the remaining work by the average exposure of the surrounding job, then took the top fifth by weight.
+
+I applied that same ranking to [US occupational wages](https://www.bls.gov/oes/tables.htm) going back to [2016](https://www.bls.gov/oes/oes-mb3-methods.htm). Here is the weighted average percentage growth in mean annual pay for the same 516 occupations, matched by code and title throughout. Each row runs from May to May.
+
+<div style="overflow-x:auto;margin:1.2em 0">
+<table style="width:100%;font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse">
+<thead><tr style="border-bottom:2px solid currentColor"><th style="text-align:left;padding:.4em 0">Period</th><th style="text-align:right">Top fifth</th><th style="text-align:right">Rest</th><th style="text-align:right">Gap in points</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left;padding:.35em 0;white-space:nowrap">2016–19</td><td>5.39%</td><td>7.59%</td><td>−2.20</td></tr>
+<tr><td style="text-align:left;padding:.35em 0;white-space:nowrap">2019–22</td><td>9.29%</td><td>13.06%</td><td>−3.77</td></tr>
+<tr style="border-top:1px solid currentColor"><td style="text-align:left;padding:.35em 0;white-space:nowrap">2022–25</td><td>10.74%</td><td>12.70%</td><td>−1.96</td></tr>
+</tbody></table></div>
+
+Had I started the series in 2019 I could have told a rather nice story about the arrival of ChatGPT and a 1.81 percentage point improvement in the relative fortunes of these workers. **Go back another three years and almost the entire improvement disappears.** Relative to 2016–19 the gain is 0.24 points, with a 95% interval from −0.97 to +1.46. The pandemic makes 2019–22 a particularly awkward baseline.
+
+The dollar amounts make it particularly easy to fool oneself. Use all 629 occupations with mean pay available in 2022 and 2025. The top fifth gained **$9,713** against **$7,859** for the rest. It also started at $93,132 against $65,822. Comparing jobs in the same broad occupational family and allowing for starting pay, I get a growth advantage of **0.05 percentage points**, with a 95% interval from −1.29 to +1.38.
+
+[Tianyu Fan and Pascual Restrepo](https://cowles.yale.edu/research/cfdp-2586-theory-partial-automation-will-jobs-be-commoditized-or-winner-take-all) suggest a reason to look inside the occupation. Automate the peripheral work and the best practitioners can spread their advantage over more output. Automate the particular thing that made them exceptional and the wage distribution compresses.
+
+So I divided the 90th percentile wage by the median in each of the 599 occupations where I could do it in both 2022 and 2025. The ratio fell in both groups, by about 2% in the top fifth and 2.3% elsewhere. The difference was small enough that even its sign changed when I restricted the sample to occupations I could follow back to 2016.
+
+These are wages for whole jobs. A person could have become much better paid for an hour of interviewing and lost most of what they used to earn writing reports. And the wage series ends before the models I'm most interested in arrived.
+
+## The trouble with recording what happened
+
+For each task I multiplied its remaining weight by the average exposure of its occupation. I added this up across jobs for each of 37 broad activities. Supervising people ranked second under the original GPT-4 ratings, second under [Gemini 3.1](https://huggingface.co/datasets/MIT-WAL/Gemini_3.1_202_Task_AI_Exposure_Scores) and first under the seven-model assessment. The biggest surprise was *documenting and recording information*. It went from **31st to 21st to fourth**.
+
+I tried changing just the ratings for the surrounding jobs, keeping GPT-4's judgments about the tasks themselves. Documentation stayed 31st. Change just the judgments about the tasks themselves and it jumps to fourth. Even the choice of whether to give partial credit matters. Turn the panel scores into yes or no at a cutoff of 0.5 and it comes eighth.
+
+Consider a law clerk whose job description includes attending court to hear arguments and record the facts of a case. O*NET puts that under documentation. How much time can I save the clerk? My first question would be whether I'm allowed to give the model a recording of the hearing.
+
+I tried to improve on the ratings with actual performances by Gemini 4 Neon and Claude Fable 5.2. On [104 business tasks](https://businessbench.org/results) Neon passed 99 and Fable 93. On [finished freelance projects](https://labs.scale.com/leaderboard/rli) Fable met the professional standard 41% of the time and Neon 23%. I could link 50 of the business tests to parts of 200 task descriptions. None of those rows matched the IDs behind Shukla's 192 distinct examples of bottlenecks. In [two scenarios](/assets/task-wages.html) I moved the scores for those activities halfway toward each model's pass rate whenever that would raise them. The broad rankings came out identical under both scenarios. With so little coverage I'd be surprised if they differed much.
+
+There's a much more interesting reversal on [Mercor's CoworkerBench](https://coworkerbench.mercor.com/results/). Give each agent three attempts at each of 100 tasks. Fable succeeds at least once on 81 tasks and Neon on 77. Require success all three times and Neon wins 46 to 36.
+
+**Who gets to see the answer key?** To cash in on those 81 successes I need to recognize the good attempts. With a formal proof I can run Lean. If I ask an agent three times what a client really wants and get two different answers, I'm back to deciding how to spend my five minutes.
 
 ## What I'd expect to become scarce
 
@@ -73,6 +114,8 @@ There is a big difference between selling a lab what you know about factories an
 **If agents can also acquire and verify the evidence**, I'd look at who can authorize disclosure, commit resources, accept liability or decide among conflicting objectives. An agent can work out the terms under which two parties would benefit from a deal. Each party still has to give somebody authority to bind them. Delegation itself can become routine. In that case much of the return goes to the owners of the relevant rights and assets. There needn't be a highly paid human cognitive occupation left at the end of this argument.
 
 ## What to watch in 2027
+
+I've [posted the calculations and the activity rankings](/assets/task-wages.html). I'd freeze the ranking now and follow both wages and the price of a specific service. For the law clerk I'd like to know what a firm will pay to get a reliable account of a hearing, how many hearings it now covers and who gets paid to check the account.
 
 [Luis Garicano and Alex Imas](https://www.siliconcontinent.com/p/are-we-approaching-an-intelligence) have put down a useful marker. Track how many AECI points Anthropic gets per doubling of cumulative R&D expenditure. They expect about 14 to 15 if recent returns hold. Nine or ten would support the one-time jump interpretation. Sustained gains well above 15 would make me take accelerating feedback much more seriously. I'd also want to see the result survive changes in the benchmark mix and the lag between spending and usable models.
 
