@@ -13,7 +13,15 @@ Yesterday I [gave even odds](https://www.nikete.com/next-elliptic-curve-breakthr
 
 Neither paper establishes a practical attack on Bitcoin. But look at the speed at which the research questions are changing.
 
-Now look at the other problem Bitcoin has to solve.
+[Scott Aaronson](https://scottaaronson.blog/?p=10496) captures both sides of the story rather well:
+
+> On the other hand … *dude*. Do you have any idea how little would need to improve at this point, for Bitcoin to be in danger?
+
+And, in an update:
+
+> (**Update:** I’m told by others that my information is outdated, and the Bitcoin community *has* started to take the issue much more seriously within the last month. I hope for their sakes that that’s true!)
+
+Both observations matter. Cryptanalysis is moving quickly, and so is the engineering response from Bitcoin developers. But there is a third problem, on which I see much less progress: what to do about ownership when the old signatures no longer establish it.
 
 ## What do I want my node to do?
 
