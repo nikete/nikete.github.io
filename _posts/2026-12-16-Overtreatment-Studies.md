@@ -5,25 +5,27 @@ date: 2026-12-16 23:59:00 +0000
 permalink: /overtreatment-studies/
 ---
 
+A young man who didn't need any fillings went to 180 dentists in the canton of Zurich. Fifty recommended at least one filling. One recommended six. My first question was how many different teeth they wanted to drill.
+
+[Felix Gottschalk, Wanda Mimra and Christian Waibel](https://doi.org/10.1093/ej/ueaa024), who sent him, counted **at least thirteen different teeth** in the proposed treatment plans.
+
+He did have a small spot of decay. Four dentists who examined the case independently before the experiment agreed it was worth keeping an eye on. None thought it needed drilling.
+
+One mouth is a rather small sample of mouths. It's an excellent way of holding the teeth fixed.
+
+Sometimes he was a translation student doing an internship, with an old backpack. Sometimes he was a translator at a bank, with a nice suit, watch, phone and car key. On ordinary visits the intern got a recommendation for fillings 17 times out of 45 and the bank employee 9 times out of 45. When he mentioned he'd uploaded his X-ray to a website where dentists give free advice, it was 12 out of 45 for each. The overall effect of mentioning the second opinion was statistically indistinguishable from zero.
+
+## Forty opinions on a Subaru
+
 Seven mechanics recommended replacing the perfectly good starter motor on Henry Schneider's Subaru. Five noticed it was missing a taillight. Both numbers are out of forty.
 
-I quite like the genre of economics paper where you get a car, figure out exactly what's wrong with it, and take it to a large number of mechanics. [Schneider](https://houdekpetr.cz/%21data/papers/Schneider%202012.pdf) drove a 1992 Subaru Legacy station wagon around Connecticut, on occasion reapplying a little dirt and grease to the battery between visits.
+I quite like this genre of economics paper. One advantage of doing it with a car is that you get to choose what's wrong with it. [Schneider](https://houdekpetr.cz/%21data/papers/Schneider%202012.pdf) drove a 1992 Subaru Legacy station wagon around Connecticut, on occasion reapplying a little dirt and grease to the battery between visits.
 
 The car had trouble starting because of a deliberately loosened battery cable. An annoying feature of some of the much more expensive proposed repairs is that in the course of doing them the mechanic would have tightened the cable. Suppose I pay for a new battery. The car starts. It starts again the next morning. Two years later I can write an entirely truthful five-star review of a repair I didn't need.
 
 What interested Schneider was whether the prospect of repeat business helped. At twenty garages he was moving to Chicago. He had ten flattened U-Haul boxes in the car, packing peanuts, a cart, etc. At the other twenty he'd just moved into the neighborhood and was about to drive to Montreal and back. The round trip to Montreal is about as long as the one-way trip to Chicago. I love this detail.
 
 It worked. Moving into the neighborhood brought the average price of the diagnosis down from **$59.75 to $37.70**. He couldn't detect an improvement in the diagnosis itself, or in the repair recommendations or prices. It's a small experiment, but if I'd had to guess which part of the transaction reputation would discipline, I'd have picked the one where the customer gets to find out how well you did.
-
-## The same mouth 180 times
-
-[Felix Gottschalk, Wanda Mimra and Christian Waibel](https://doi.org/10.1093/ej/ueaa024) found a young man with a superficial carious lesion that four reference dentists independently agreed should be monitored. He didn't need any fillings. They sent him to 180 dentists in the canton of Zurich.
-
-Fifty recommended at least one filling. One recommended six. Between them they managed to find **at least thirteen different teeth** to drill.
-
-Sometimes he was a translation student doing an internship, with an old backpack. Sometimes he was a translator at a bank, with a nice suit, watch, phone and car key. On ordinary visits the intern got a recommendation for fillings 17 times out of 45 and the bank employee 9 times out of 45. When he mentioned he'd uploaded his X-ray to a website where dentists give free advice, it was 12 out of 45 for each. The overall effect of mentioning the second opinion was statistically indistinguishable from zero.
-
-One mouth is a rather small sample of mouths. It's an excellent way of holding the teeth fixed.
 
 I'd distinguish three things I tend to lump together as shopping around. I can ask another mechanic how much he'd charge to replace my starter motor. I can tell him the first mechanic thinks I need a new starter motor and ask what he thinks. Or I can tell him the car sometimes won't start.
 
