@@ -33,7 +33,7 @@ A protocol can decide which transactions are valid. It cannot recover informatio
 
 Credit where it's due: Bitcoin developers are moving remarkably quickly to find a way off elliptic curve signatures. [Tim Ruffing](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588) has made a compelling case for urgent migration. [BIP 360](https://bips.dev/360/), by Hunter Beast, Ethan Heilman and Isabel Foxen Duke, proposes removing Taproot's vulnerable key-spending path and preparing the ground for new signature schemes. There is active work on [hash-based signatures and their implementation](https://github.com/bitcoin/bips/pull/2407). [Scott Aaronson](https://scottaaronson.blog/?p=10496) has expressed related concerns.
 
-These are meaningful engineering advances, not yet activated consensus changes. I am increasingly optimistic about the technical feasibility of giving active Bitcoin holders a way to secure their coins against an elliptic curve break. My concern is not a lack of ingenuity or urgency among the people doing this work. It is that success on this problem does not settle the other one.
+These are meaningful engineering advances, not yet activated consensus changes. I am increasingly optimistic about the technical feasibility of giving active Bitcoin holders a way to secure their coins against an elliptic curve break. Bitcoin needs both a secure replacement for elliptic curve signatures and a way to settle the ownership of coins whose holders cannot migrate or independently establish their claims. These are complementary, necessary parts of the response. The progress on the first is encouraging; what worries me is the apparent impasse on the second.
 
 [BIP 361](https://bips.dev/361/) proposes a sunset for legacy signatures, with rescue mechanisms where holders possess additional secrets. This is a sensible direction. For example, a wallet seed can contain information that a recovered signing key does not.
 
@@ -65,7 +65,7 @@ The hard part is finding a rule that people with very different interests will a
 
 It is tempting to describe all this as a race between cryptanalysis and migration.
 
-That assumes both sides are making progress towards a finish line. I can see the progress in cryptanalysis. I can also see rapid progress on Bitcoin's own defensive engineering: designing replacement signatures and recovering coins for which additional evidence exists. What I cannot see is comparable progress towards agreement on the treatment of the coins for which no such evidence exists.
+That framing obscures the fact that Bitcoin has two distinct problems to solve, and that solving either one alone is insufficient. I can see the progress in cryptanalysis. I can also see rapid progress on Bitcoin's own defensive engineering: designing replacement signatures and recovering coins for which additional evidence exists. What I cannot see is comparable progress towards agreement on the treatment of the coins for which no such evidence exists.
 
 There is no broadly accepted solution to that problem whose implementation we are merely waiting for.
 
