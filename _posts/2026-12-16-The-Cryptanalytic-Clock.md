@@ -257,6 +257,8 @@ Kiltz [credits several proposals for special families of curves](https://hexagon
 
 [Cypher Stack’s finite-size study](https://github.com/cypherstack/ecdlp-golf) asks the other question. At 256 bits their cost models for Zhang’s approach still put it far behind conventional methods. Kiltz says his own result is impractical at that size too.
 
+[Scott Aaronson has also weighed in](https://scottaaronson.blog/?p=10496), raising related concerns about the implications of AI-assisted cryptanalysis and the urgency of migration.
+
 So we have one observation for the clock I proposed yesterday. It took about a day for a paper claiming a substantially better bound to appear. **The clock measuring time to an independently checked improvement is still running.**
 
 ## Watch the interval
