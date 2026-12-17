@@ -9,6 +9,8 @@ math: true
 
 **[December 17 update](#did-kiltz-already-resolve-this)** · Yesterday I gave even odds that someone would get the constant down to 3 by the end of 2027 and have the result independently checked. Eike Kiltz posted a paper yesterday claiming 2. I’m leaving the bet open.
 
+**[Follow-up: Bitcoin's property rights are stuck](https://www.nikete.com/bitcoin-property-rights-impasse).** The contrast is not just between fast cryptanalysis and slow migration, but between accelerating mathematical research and an unresolved ownership impasse.
+
 The most important number in elliptic curve cryptography right now may not be the number of operations required to break a key. It may be the number of days between independently verified mathematical breakthroughs.
 
 These are different quantities. The first tells us how secure a cryptographic system is against the algorithms we currently know. The second tells us something about how long we should expect to remain in possession of that particular set of algorithms.
