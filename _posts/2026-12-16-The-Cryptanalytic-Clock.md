@@ -7,6 +7,8 @@ math: true
 
 *December 16, 2026*
 
+**[December 17 update](#did-kiltz-already-resolve-this)** · Yesterday I gave even odds that someone would get the constant down to 3 by the end of 2027 and have the result independently checked. Eike Kiltz posted a paper yesterday claiming 2. I’m leaving the bet open.
+
 The most important number in elliptic curve cryptography right now may not be the number of operations required to break a key. It may be the number of days between independently verified mathematical breakthroughs.
 
 These are different quantities. The first tells us how secure a cryptographic system is against the algorithms we currently know. The second tells us something about how long we should expect to remain in possession of that particular set of algorithms.
@@ -221,6 +223,41 @@ These predictions are deliberately different from predicting a practical Bitcoin
 We could see several substantial mathematical breakthroughs in 2027 while deployed Bitcoin cryptography remains beyond anyone's demonstrated computational reach.
 
 My belief in further breakthroughs has increased substantially more than my belief in an immediate practical attack.
+
+## Did Kiltz already resolve this?
+
+*December 17, 2026*
+
+I gave the field a little over a year. The interval between [Zhang’s preprint](https://hexagonmath.org/2612.02490v1) and [Kiltz’s](https://hexagonmath.org/2612.03048v1) was about a day.
+
+Zhang claimed a leading constant of √12, about 3.46. My cutoff was 3. Kiltz claims **2**. This is the constant in an asymptotic running time. It tells you very little by itself about the cost of recovering a Bitcoin key today.
+
+There’s an ambiguity in my forecast that I wish I’d caught yesterday. What do you get for free when you’re handed the problem?
+
+| What the algorithm gets | What Kiltz claims at constant 2 |
+|---|---|
+| The prime factorization of the order of the base point or of the curve group | Deterministic worst-case time |
+| Neither factorization | Randomized algorithm with the bound in expectation |
+
+The distinction is in [Corollary 1.2, on the first page](https://hexagonmath.org/pdf/2612.03048v1#page=1). A base point of publicly known prime order comes with its factorization for free. That’s a very natural case to care about. But I wrote “general prime-field elliptic curves” and “under comparable computational assumptions.” Zhang’s general problem makes the algorithm do more of the work.
+
+**On the known-prime-order reading, independent verification could settle the bet today. On the stricter reading, even a perfect proof of Kiltz’s paper as written would leave it open.** I’ll keep the stricter reading for scoring and report both. I’ve left the original wording above.
+
+### What would count as an independent check?
+
+I’d want someone independent to check that the argument works for every input it promises to handle and that the full computation fits the claimed worst-case bit bound, including any preprocessing. For the stricter reading I’d also need a deterministic guarantee at constant 3 or better without being handed either factorization. There’s room between 2 and 3. Nobody has to defend the last decimal place of the stronger claim to resolve mine.
+
+There’s a useful example of how easy it is to overcount the evidence in [Sussman’s Lean project](https://github.com/jacobalansussman/ec-dlog-lhalf2-lean). The two headline theorems take a substantial piece of algebraic geometry as a hypothesis, called `FourfoldSumBridge`. Lean can check the implication while leaving the hypothesis open. An independent review needs to cover that mathematics too. A careful human proof check would count.
+
+The [separate pull request for Zhang’s explicit bound](https://github.com/kzoacn/math/pull/7) concerns √12. Even if it checks out completely, we’re still on the wrong side of 3.
+
+### How many discoveries was that?
+
+Kiltz [credits several proposals for special families of curves](https://hexagonmath.org/pdf/2612.03048v1#page=3). Their proposed √6 is already below 3, but the restriction to those families matters. Meanwhile, [another project](https://github.com/LucBefpon/elliptic-logarithms-lean#timeline) reports publishing a hash of a draft nearly eight hours before Zhang’s elliptic-curve release commit. It also credits Zhang’s earlier finite-field work. The timestamps are evidence of overlapping work, weak evidence of priority and even weaker evidence of independence.
+
+[Cypher Stack’s finite-size study](https://github.com/cypherstack/ecdlp-golf) asks the other question. At 256 bits their cost models for Zhang’s approach still put it far behind conventional methods. Kiltz says his own result is impractical at that size too.
+
+So we have one observation for the clock I proposed yesterday. It took about a day for a paper claiming a substantially better bound to appear. **The clock measuring time to an independently checked improvement is still running.**
 
 ## Watch the interval
 
