@@ -1,126 +1,137 @@
 ---
 layout: post
-title: "The marginal product of the last human task"
+title: "What's the last hour worth?"
 permalink: /the-marginal-product-of-the-last-human-task/
 math: true
 ---
 
-Suppose I had an extra five minutes to improve the outcome of a market run by AI agents. Should I let the agents negotiate for another five minutes, or spend the time asking the buyers what they want?
+Suppose you pay me $1,000 to find out why you lost a customer. I spend an hour on the phone with her and nine hours going through the correspondence, checking what she told me against your records and writing it up.
 
-In [Project Swap](https://www.anthropic.com/research/project-swap), people brought a book to work at Anthropic and had a short conversation with Claude about what they liked to read. Their agents then traded books with one another. The participants also ranked ten books by hand, which gave the experimenters a way to score the allocations against something other than the agents' opinions of how well they had done.
+Now suppose AI does the last nine hours for free, as well as I do them. For the sake of the argument she’ll still talk to me and won’t talk to a machine.
 
-On a scale from zero for your last choice to one for your first, the decentralized market scored **0.55**. An economist with access to all the agents' inferred rankings, the ability to solve the assignment problem exactly, and dictatorial powers over the distribution of books could have got them to **0.60**. Give the economist the participants' own rankings and the score goes to **0.89**.
+**How much will you pay me for the phone call?**
 
-About 85% of the shortfall in this calculation came from getting the preferences wrong. There are qualifications. Some rankings had to be imputed, this is a particular way of turning ranks into welfare, and the experiment didn't randomize the use of my extra five minutes. Still, I'd spend them talking to the buyers.
+Say we settle on $200. At that price you send me thirty cases a month instead of ten. My hourly rate has doubled, from $100 to $200. **My monthly income has fallen from $10,000 to $6,000.** I have seventy extra hours a month to write blog posts.
 
-I've been thinking about this experiment while reading [Chad Jones, Johannes Hermle, Ben Jones, Anton Korinek, Chris Tonetti and Peter McCrory](https://web.stanford.edu/~chadj/rsi.pdf). They think there's a better than even chance that by the end of 2028, absent further deliberate slowing, AI will be vastly better than the best humans at most cognitive tasks.
+I think about this arithmetic when I read [Chad Jones and coauthors](https://web.stanford.edu/~chadj/rsi.pdf). Their [best guess](https://www.anthropic.com/research/acceleration-in-ai-capabilities) is that, barring deliberate efforts to slow things down, there’s a better than even chance that by the end of 2028 AI will outperform even the best people by a wide margin on most cognitive tasks.
 
-The word that interests me is *most*. What happens to the marginal product of the people doing the rest?
+The word I keep coming back to is *most*. If they’re right, some of the people doing the remaining tasks could become extraordinarily productive. I wanted to know which people, and whether there was any sign in the wage data that we’d started paying them accordingly.
 
-I tried to find these people in the US wage data. From 2022 to 2025 the jobs I picked out gained more in dollars and less in percentage terms than the rest. The most useful thing I did was to run the same calculation for the three years ending in May 2019.
+I almost convinced myself I could see the effect of ChatGPT in the data. All I had to do was start in 2019.
 
-## What we know about the rate of improvement
+## A very convenient starting date
 
-Anthropic's version of the Epoch Capabilities Index, the AECI, was rising by about 15 points a year until October 2025 and by about 32 points a year thereafter. It includes models that were available to researchers inside the lab before the public could use them. [METR's assessment inside Anthropic](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) attributes much of the acceleration by October 2026 to AI helping researchers. [Anthropic's December update](https://www.anthropic.com/dec-2026-aird-risk-update) puts the change in slope at 2.17 times, with a 95% confidence interval of 1.74 to 2.67. That's an estimate of the change in slope. The causal attribution is considerably harder.
+[Soumitra Shukla](https://soumitrashukla.github.io/Technology_Bottlenecks_Oct2026.pdf) has a nice way of identifying the people to look at. Consider two jobs that involve interviewing a client. In one you spend the rest of the week preparing a report. In the other you spend it repairing the client’s roof. Once reports take a minute to produce, the first firm can take on another job as soon as somebody has time for an interview. The second firm still needs somebody to get up on the roof.
 
-One can get faster progress by buying more computers, hiring more researchers, or having each generation of models do more of the work of finding the next improvement. Whether the last effect can sustain acceleration on its own depends on how productive additional research inputs are, how easily compute can take over the remaining research tasks, and how much harder the next idea is to find.
+Shukla mapped 288 million US job postings to task descriptions. His hiring evidence is observational. About 53% of the variation in his measure of pressure on the tasks left to people comes from *the same task turning up in different occupations*, weighting by how often it’s mentioned. This is a good reason to be suspicious of lists of AI-proof skills.
 
-[Tom Cunningham and coauthors](https://arxiv.org/abs/2609.15802) estimate the individual links in the feedback loop. Their September calibration puts it below the self-sustaining threshold and strengthening. Jones and coauthors work backwards from the observed acceleration. A one-time increase in the slope actually fits their historical data a little better than the continuously accelerating model. Extend that new slope and the index reaches 300 in June 2030.
+Shukla used GPT-4-era ratings. I tried a version of his idea with a [2026 assessment by seven models](https://huggingface.co/datasets/MIT-WAL/evidence-grounded-ai-exposure), calibrated against observed AI use. I could match 10,694 [task descriptions](https://www.onetcenter.org/database.html) across 707 occupations in his public appendix. I don’t have his job postings, so I gave each occupation equal weight and divided it equally among its tasks.
 
-In 69% of the cases in their main parameter grid it gets there by the end of 2028. That fraction goes from 39% to 96% as they vary the measured acceleration over its confidence interval. The authors are [explicit about the judgment involved](https://www.anthropic.com/research/acceleration-in-ai-capabilities). The grid gives each case equal weight. Nobody has yet calibrated a score of 300 against the best human in each profession.
+The ratings ask whether AI could halve the time a task takes at the same quality. For a task with a score of 0.8 I counted 20% of its weight as remaining human work. That conversion is an assumption. Nobody timed the interview. Then I sorted that work by how much of the surrounding job AI could help with. I took the highest fifth by weight. That’s where I’d go looking for the people left making the phone calls.
 
-For my purposes the most informative exercise is [Figure 11](https://web.stanford.edu/~chadj/rsi.pdf#page=23). Suppose productivity on some research tasks improves at half the initial average proportional rate. If those tasks account for 2% of initial research spending and are scattered across the tasks being automated, the index ends 2028 at **335**. Raise their share to 10% and it ends at **290**. Go back to 2% but put them all at the very end of the automation order and it ends at **260**.
-
-I'd like to know the names of those tasks.
-
-## A problem and a problem worth solving
-
-In [my previous post](/next-elliptic-curve-breakthrough) I argued for paying attention to the interval between independently verified mathematical advances. We now also have a nice example where someone specified the denominator in advance.
-
-Thomas Bloom selected [68 especially interesting Erdős problems](https://epoch.ai/benchmarks/frontiermath-erdos) that were open in August. Epoch gives an agent one attempt at each formal conjecture, up to 72 hours and $300, and checks the proofs in Lean. [GPT-6.2 Astra scored 10% and GPT-6.3 Astra scored 31%](https://epoch.ai/models/gpt-6-3-astra). The releases were 24 days apart. Solving a third of a collection like this is extraordinary. Bloom still chose the problems.
-
-[METR tried both sides of this distinction](https://metr.org/blog/2026-11-20-q4-2026-capability-update/). Across 15 optimization contests, the strongest models they tested had median placements at the 96th to 98th percentiles. When METR asked agents to invent an evaluation that would help METR learn something important about model capabilities, the researchers found none of the proposed tasks useful enough to include in the report.
-
-One is a competition with hundreds of contestants and the other is a small exercise judged by the people who commissioned it. I'd be very wary of declaring research taste a permanent human comparative advantage on this evidence. I'd pay quite a lot for a prospective test in which humans and agents each allocate a fixed experimental budget and we come back six months later to see what we learned.
-
-## When does the price of a human hour rise?
-
-Take a constant-returns production function with constant elasticity of substitution (CES) combining effective AI input $$A$$ and a scarce human input $$H$$. Write $$\sigma$$ for the elasticity of substitution, $$s_A$$ for the output elasticity of AI input, and $$\epsilon$$ for the absolute price elasticity of demand for the output. Holding the supply of the human input fixed, the value of its marginal product changes according to
-
-$$
-\frac{\partial \log(p\,MP_H)}{\partial \log A}
-= s_A \left(\frac{1}{\sigma}-\frac{1}{\epsilon}\right).
-$$
-
-The first term comes from being able to accomplish more with an hour of human work. The second comes from selling the resulting output at a lower price. Locally, the human hour becomes more valuable when demand is more elastic than substitution between the inputs. Even a strong complement can disappoint if nobody wants much more of the final product. And if the remaining task takes a weekend to learn, new entrants can capture much of the opportunity before incumbents get a raise.
-
-There is a wrinkle here. With strong complementarity and a *fixed* set of human tasks, output eventually runs up against that fixed input. Its marginal product can rise a great deal and still have a finite limit. A sequence in which one human bottleneck after another gets automated, concentrating the gains on a shrinking set of specialists, is a different proposition.
-
-[Mert Demirer, Leon Musolff and Liyuan Yang](https://www.nber.org/papers/w35275) studied over half a million GitHub developers. Their matched event study estimates cumulative gains of 240% in commits, 80% in projects and 30% in releases as coding tools progressed to autonomous agents. Across four software marketplaces they find more new apps and no detectable increase in aggregate usage. Their estimate of the substitution elasticity between AI and human effort in software production is 0.23. I wouldn't extrapolate that number to the rest of the economy.
-
-[Thomas Lyttelton, Maxim Massenkoff and Nathan Wilmers](https://www.anthropic.com/research/social-science-rct) randomly offered 400 social scientists two months of Claude Code. Six months in, the treated group had started 14% more empirical projects. The estimated effect on papers posted or submitted was positive but statistically indistinguishable from zero. Six months is a short time to wait for an economics paper. I'd like to see the follow-up.
-
-## The wage gap was there in 2019
-
-[Soumitra Shukla](https://soumitrashukla.github.io/Technology_Bottlenecks_Oct2026.pdf) asks almost exactly my question using 288 million US job postings. About 53% of the mention-weighted variation in his measure of pressure on work AI can't do comes from **the same task appearing in different occupations**. Asking a client what they want becomes much more consequential when you can produce the requested analysis in ten minutes.
-
-Could I have picked out the beneficiaries by looking at their job descriptions? I gave myself the advantage of hindsight and used a [2026 assessment of AI capabilities](https://huggingface.co/datasets/MIT-WAL/evidence-grounded-ai-exposure) from seven models, calibrated against observed use. For 707 occupations in Shukla's public appendix I could match ratings to 10,694 core task descriptions in [O*NET](https://www.onetcenter.org/database.html). I don't have his individual job postings, so I gave each occupation equal weight and split it equally among its tasks.
-
-Imagine two jobs that both involve interviewing a client. In one you spend the rest of the week writing a report. In the other you spend it repairing the client's roof. As AI gets better at writing reports, the first interview moves up my list. I used each task's score as the fraction of its weight I set aside as exposed. I sorted the remaining work by the average exposure of the surrounding job, then took the top fifth by weight.
-
-I applied that same ranking to [US occupational wages](https://www.bls.gov/oes/tables.htm) going back to [2016](https://www.bls.gov/oes/oes-mb3-methods.htm). Here is the weighted average percentage growth in mean annual pay for the same 516 occupations, matched by code and title throughout. Each row runs from May to May.
+Here’s what I got for the 516 occupations I could follow by code and title all the way from [2016](https://www.bls.gov/oes/oes-mb3-methods.htm) to [2025](https://www.bls.gov/oes/tables.htm). The numbers are weighted averages of the percentage change in each occupation’s mean annual wage, in current dollars. I held the task ranking fixed throughout. Each row runs from May to May.
 
 <div style="overflow-x:auto;margin:1.2em 0">
 <table style="width:100%;font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse">
-<thead><tr style="border-bottom:2px solid currentColor"><th style="text-align:left;padding:.4em 0">Period</th><th style="text-align:right">Top fifth</th><th style="text-align:right">Rest</th><th style="text-align:right">Gap in points</th></tr></thead>
+<thead><tr style="border-bottom:2px solid currentColor"><th style="text-align:left;padding:.4em 0">Period</th><th style="text-align:right">Highest fifth</th><th style="text-align:right">Rest</th><th style="text-align:right">Gap in points</th></tr></thead>
 <tbody>
 <tr><td style="text-align:left;padding:.35em 0;white-space:nowrap">2016–19</td><td>5.39%</td><td>7.59%</td><td>−2.20</td></tr>
 <tr><td style="text-align:left;padding:.35em 0;white-space:nowrap">2019–22</td><td>9.29%</td><td>13.06%</td><td>−3.77</td></tr>
 <tr style="border-top:1px solid currentColor"><td style="text-align:left;padding:.35em 0;white-space:nowrap">2022–25</td><td>10.74%</td><td>12.70%</td><td>−1.96</td></tr>
 </tbody></table></div>
 
-Had I started the series in 2019 I could have told a rather nice story about the arrival of ChatGPT and a 1.81 percentage point improvement in the relative fortunes of these workers. **Go back another three years and almost the entire improvement disappears.** Relative to 2016–19 the gain is 0.24 points, with a 95% interval from −0.97 to +1.46. The pandemic makes 2019–22 a particularly awkward baseline.
+Read the last two rows. The group I picked out was falling behind by 3.77 percentage points. In the three years that included the launch of ChatGPT the gap narrowed to 1.96. That’s a relative gain of **1.81 percentage points**.
 
-The dollar amounts make it particularly easy to fool oneself. Use all 629 occupations with mean pay available in 2022 and 2025. The top fifth gained **$9,713** against **$7,859** for the rest. It also started at $93,132 against $65,822. Comparing jobs in the same broad occupational family and allowing for starting pay, I get a growth advantage of **0.05 percentage points**, with a 95% interval from −1.29 to +1.38.
+Now read the first row. Before the pandemic the gap was 2.20 points. Against that baseline the gain shrinks to **0.24 points**, with a 95% interval from −0.97 to +1.46. I have very little faith in the labor market during Covid as a guide to what would have happened without ChatGPT.
 
-[Tianyu Fan and Pascual Restrepo](https://cowles.yale.edu/research/cfdp-2586-theory-partial-automation-will-jobs-be-commoditized-or-winner-take-all) suggest a reason to look inside the occupation. Automate the peripheral work and the best practitioners can spread their advantage over more output. Automate the particular thing that made them exceptional and the wage distribution compresses.
+There’s another way to get an encouraging answer. Take all 629 occupations with mean wages available in 2022 and 2025. My group gained **$9,713** a year against **$7,859** for the rest. It also started at $93,132 against $65,822. Compare occupations in the same broad family with similar starting pay and the difference in growth is 0.05 percentage points, with a 95% interval from −1.29 to +1.38.
 
-So I divided the 90th percentile wage by the median in each of the 599 occupations where I could do it in both 2022 and 2025. The ratio fell in both groups, by about 2% in the top fifth and 2.3% elsewhere. The difference was small enough that even its sign changed when I restricted the sample to occupations I could follow back to 2016.
+Perhaps the gains went to a handful of people. [Tianyu Fan and Pascual Restrepo](https://cowles.yale.edu/research/cfdp-2586-theory-partial-automation-will-jobs-be-commoditized-or-winner-take-all) make a useful distinction here. If I’m unusually good at getting a customer to tell me why she left, automating the paperwork lets me use that talent much more often. If I’m unusually good at spotting inconsistencies in the paperwork, I’ve just lost the thing that made me special.
 
-These are wages for whole jobs. A person could have become much better paid for an hour of interviewing and lost most of what they used to earn writing reports. And the wage series ends before the models I'm most interested in arrived.
+I looked at the ratio of the 90th percentile wage to the median within each of 599 occupations. From 2022 to 2025 it fell by about 2% in my group and 2.3% elsewhere. Even the sign of that small difference flips when I use only occupations I can follow back to 2016.
 
-## The trouble with recording what happened
+[You can change the ratings, the wage measure and the comparison period here.](/assets/task-wages.html)
 
-For each task I multiplied its remaining weight by the average exposure of its occupation. I added this up across jobs for each of 37 broad activities. Supervising people ranked second under the original GPT-4 ratings, second under [Gemini 3.1](https://huggingface.co/datasets/MIT-WAL/Gemini_3.1_202_Task_AI_Exposure_Scores) and first under the seven-model assessment. The biggest surprise was *documenting and recording information*. It went from **31st to 21st to fourth**.
+I can’t tell you from this exercise how much the phone call is worth. I observe pay for whole occupations, and the wage series ends before the models I’m using to rank them arrived. What I can tell you is that this way of picking the likely beneficiaries of AI also picks out a group whose wages grew unusually slowly long before ChatGPT.
 
-I tried changing just the ratings for the surrounding jobs, keeping GPT-4's judgments about the tasks themselves. Documentation stayed 31st. Change just the judgments about the tasks themselves and it jumps to fourth. Even the choice of whether to give partial credit matters. Turn the panel scores into yes or no at a cutoff of 0.5 and it comes eighth.
+## How many investigations will you buy?
 
-Consider a law clerk whose job description includes attending court to hear arguments and record the facts of a case. O*NET puts that under documentation. How much time can I save the clerk? My first question would be whether I'm allowed to give the model a recording of the hearing.
+At $200 a case I need fifty cases a month to get back to my old income. I can handle a hundred in the hours I used to work. Somewhere between the thirty cases you’re buying and the hundred I could do is quite a lot of room for disagreement about what AI has done for me.
 
-I tried to improve on the ratings with actual performances by Gemini 4 Neon and Claude Fable 5.2. On [104 business tasks](https://businessbench.org/results) Neon passed 99 and Fable 93. On [finished freelance projects](https://labs.scale.com/leaderboard/rli) Fable met the professional standard 41% of the time and Neon 23%. I could link 50 of the business tests to parts of 200 task descriptions. None of those rows matched the IDs behind Shukla's 192 distinct examples of bottlenecks. In [two scenarios](/assets/task-wages.html) I moved the scores for those activities halfway toward each model's pass rate whenever that would raise them. The broad rankings came out identical under both scenarios. With so little coverage I'd be surprised if they differed much.
+For the industry as a whole, ask how much one more hour of human work would produce. Multiply by the price the extra output would fetch. That’s the *value of the marginal product* of a human hour. More AI can raise the first number and lower the second.
 
-There's a much more interesting reversal on [Mercor's CoworkerBench](https://coworkerbench.mercor.com/results/). Give each agent three attempts at each of 100 tasks. Fable succeeds at least once on 81 tasks and Neon on 77. Require success all three times and Neon wins 46 to 36.
+In a simple model with a fixed supply of human hours, it’s a race between two elasticities. How much more will customers buy as the service gets cheaper? How readily can firms replace the remaining human work with AI? **The value of the hour rises when the first elasticity is larger.**
 
-**Who gets to see the answer key?** To cash in on those 81 successes I need to recognize the good attempts. With a formal proof I can run Lean. If I ask an agent three times what a client really wants and get two different answers, I'm back to deciding how to spend my five minutes.
+<details>
+<summary>The economics in one line</summary>
+<div markdown="1">
 
-## What I'd expect to become scarce
+For a constant-returns CES production function combining effective AI input $$A$$ and human hours $$H$$, with output price $$p$$ determined by demand,
 
-**If reliable feedback remains essential**, I'd look for people who can design a cheap test of an expensive proposition. A good example is the researcher who can find a natural experiment that distinguishes two explanations consistent with all the data we have. Watch the share of discoveries for which the agent chose the question, designed the test and decided the result was worth acting on. [OpenAI's internal data](https://openai.com/index/research-acceleration-jagged-frontier/) show autonomous success on delegated four-to-eight-hour tasks rising from 13% to 35% between March and October. Whoever decided what to delegate has already done some of the interesting work.
+$$
+\frac{\partial \log(p\,MP_H)}{\partial \log A}
+= s_A \left(\frac{1}{\sigma}-\frac{1}{\epsilon}\right).
+$$
 
-**If AI becomes better at judgment given the same evidence**, I'd look for people who can change the evidence. A factory knows whether an order has actually shipped. A customer knows why they abandoned a purchase. A field researcher can go back and find out why all the observations from one village are missing. The relevant questions are who has access, what it costs them to find out, and what incentive they have to tell the truth.
+Here $$MP_H$$ is the extra output from another human hour, $$s_A$$ is the output elasticity of AI input, $$\sigma$$ is the elasticity of substitution between the inputs and $$\epsilon$$ is the absolute price elasticity of demand. The first term is the productivity gain. The second is the loss from selling the extra output at a lower price. The expression describes the local change in the value of the marginal product. What the worker can bargain for is a further question.
 
-There is a big difference between selling a lab what you know about factories and finding out what happened at a particular factory this morning. [Alberto Cavallo, Zoë Cullen and Andrew Koh](https://static1.squarespace.com/static/5efca972e541380b32c1ca30/t/6ad385ba660b5c7c539d2fa5/1792247226884/humanexpertisenote.pdf) followed 213,000 hires on a marketplace for AI training expertise. Hiring came in waves and posted pay tended to decline as buyers accumulated examples in a domain. This morning's shipment is a perishable fact. Of course, once the buyer gets direct access to the shipping system, the rent may go to its owner.
+</div>
+</details>
 
-**If agents can also acquire and verify the evidence**, I'd look at who can authorize disclosure, commit resources, accept liability or decide among conflicting objectives. An agent can work out the terms under which two parties would benefit from a deal. Each party still has to give somebody authority to bind them. Delegation itself can become routine. In that case much of the return goes to the owners of the relevant rights and assets. There needn't be a highly paid human cognitive occupation left at the end of this argument.
+There’s also a limit to how much more productive I can get this way. If every investigation takes an hour on the phone, once everything else is free I can do one investigation an hour. Give me a million times as much compute and I can still do one. To get another jump, something about the call itself has to change.
 
-## What to watch in 2027
+[Demirer, Musolff and Yang](https://www.nber.org/papers/w35275) followed more than half a million GitHub developers. Their matched comparisons across successive generations of coding tools give cumulative estimates of **240% more commits, 80% more projects and 30% more releases**. I’d have been delighted with the last number. Imagine forecasting it from the first.
 
-I've [posted the calculations and the activity rankings](/assets/task-wages.html). I'd freeze the ranking now and follow both wages and the price of a specific service. For the law clerk I'd like to know what a firm will pay to get a reliable account of a hearing, how many hearings it now covers and who gets paid to check the account.
+[Lyttelton, Massenkoff and Wilmers](https://www.anthropic.com/research/social-science-rct) randomly offered social scientists two months of Claude Code. The treated group started 14% more empirical projects. Six months in there was no statistically clear increase in papers posted or submitted. Six months is a short time to wait for an economics paper. I’m more interested in what the researchers said was holding them up. They needed data and time to write.
 
-[Luis Garicano and Alex Imas](https://www.siliconcontinent.com/p/are-we-approaching-an-intelligence) have put down a useful marker. Track how many AECI points Anthropic gets per doubling of cumulative R&D expenditure. They expect about 14 to 15 if recent returns hold. Nine or ten would support the one-time jump interpretation. Sustained gains well above 15 would make me take accelerating feedback much more seriously. I'd also want to see the result survive changes in the benchmark mix and the lag between spending and usable models.
+## Is writing things down easy to automate?
 
-[Alur and coauthors](https://arxiv.org/abs/2410.08783) offer a way to look for information in expert judgments that a predictor cannot recover from its inputs.
+The most stable result I got was supervision. I ranked 37 activities by adding up, across occupations, the weight of the work left to people multiplied by the AI exposure of the job it belonged to. Guiding and directing other people came second under GPT-4, second under [Gemini 3.1](https://huggingface.co/datasets/MIT-WAL/Gemini_3.1_202_Task_AI_Exposure_Scores) and first under the seven-model assessment.
 
-My bet is that the premium for a second opinion on a fixed body of evidence will fall faster than the premium for getting a new, credible observation into the hands of somebody who can act on it. I'd change my mind if, across successive generations of models, the cost of obtaining those observations autonomously fell as fast as the cost of interpreting them.
+The biggest surprise was *documenting and recording information*. It went from **31st to 21st to fourth**. I thought writing things down was one of the first things we’d automated.
 
-In the book market I would have spent the extra five minutes asking a question. In a market where the answer affects the price the buyer pays, I'd first have to work out how to get an honest answer.
+Consider a judicial law clerk. One of the tasks that counts as documentation is attending court to hear arguments and record what happened. The question I’d ask before rating the model is whether I can give it a recording of the hearing.
+
+I tried swapping the ratings one piece at a time. Keep GPT-4’s judgments about the individual tasks and update the exposure of the surrounding occupations. Documentation stays 31st. Do the reverse and it jumps to fourth. Even rounding the panel’s scores to yes or no moves it back to eighth. That’s a lot of movement to get out of how one asks the question.
+
+I’d rather see the models do the work. Gemini 4 Neon passed 99 of [104 business tasks](https://businessbench.org/results) and Claude Fable 5.2 passed 93. On [complete freelance projects](https://labs.scale.com/leaderboard/rli) Fable met the professional standard 41% of the time and Neon 23%. I could link 50 of the business tests to parts of 200 of my task descriptions. None of those 200 rows matched the task IDs behind the 192 distinct examples in Shukla’s two tables of bottlenecks. In [two what-if calculations](/assets/task-wages.html) I gave each model partial credit for passing related tests. The broad rankings agreed exactly, which tells you more about how little I could change than about the relative merits of the models.
+
+Here’s a comparison I find more revealing. [Mercor](https://coworkerbench.mercor.com/results/) gave each agent three attempts at each of 100 workplace tasks. Fable got at least one attempt right on 81 tasks and Neon on 77. Require all three attempts to be right and Neon wins 46 to 36.
+
+**Who gets to see the answer key?** To take advantage of Fable’s 81 successes I need to be able to pick them out. If the agent gives me three formal proofs I can run Lean. If it gives me three plausible explanations for why a customer left, I may have to call her.
+
+## The last hour in an AI lab
+
+There’s one industry where the identity of the remaining tasks matters rather a lot to the rest of us. If AI takes over nine tenths of the work of building the next AI, how much sooner does the next one arrive?
+
+[Anthropic estimates](https://www.anthropic.com/dec-2026-aird-risk-update) that the rate of improvement on its version of the Epoch Capabilities Index a little more than doubled around October 2025. [METR found evidence inside Anthropic](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) that AI itself was contributing to the speedup. There’s quite a distance between that observation and a prediction of continuing acceleration. You can hire more researchers and buy more computers. You can also run out of easy ideas. [Tom Cunningham and coauthors](https://arxiv.org/abs/2609.15802) tried to estimate the individual links in the feedback loop. In September they put it below the threshold for self-sustaining acceleration, though getting stronger.
+
+Jones and coauthors ask what it would take to get from roughly 186 on that index to 300, their admittedly speculative marker for extraordinary capabilities. At the new constant pace that happens in June 2030. Allow for feedback and 69% of the cases in their main grid get there by the end of 2028. How much probability to put on each case is a separate judgment.
+
+I’d spend more time on [Figure 11](https://web.stanford.edu/~chadj/rsi.pdf#page=23). Take a set of research tasks accounting for just 2% of the initial budget. Let productivity on them improve at half the initial average rate. Scatter them through the sequence of tasks getting automated and the index ends 2028 at **335**. Make those same slow tasks the last ones to be automated and it ends at **260**.
+
+What might be in that last 2%?
+
+Take [68 Erdős problems](https://epoch.ai/benchmarks/frontiermath-erdos) that were open in August. Epoch gives a model one attempt at each, up to $300 and 72 hours, with the proofs checked in Lean. [GPT-6.2 Astra solved 10% and GPT-6.3 Astra solved 31%](https://epoch.ai/models/gpt-6-3-astra). The releases were 24 days apart. Thomas Bloom had already done something quite valuable for the agents. He’d picked out 68 problems worth solving.
+
+[METR has tried asking agents to design a useful test of other agents](https://metr.org/blog/2026-11-20-q4-2026-capability-update/). The researchers didn’t find one they wanted to use in their report. It’s a small exercise on which to base a theory of human research taste. I’d like to see what happens when humans and agents each get to allocate the same experimental budget, and we come back in six months to see which group found out something that changed anyone’s mind.
+
+## Why would she talk to me?
+
+I’ve been rather generous to myself in assuming that the customer will talk to me and refuse to talk to a machine.
+
+Maybe I’m good at knowing which question to ask next. That seems a precarious advantage. Maybe she knows me well enough to tell me something she’d rather her old supplier didn’t find out. In that case you have an awkward problem. The very thing that makes me useful to you is that she trusts me to keep my mouth shut.
+
+My favorite example of how much the quality of the information matters is [a book swap at Anthropic](https://www.anthropic.com/research/project-swap). Employees told Claude what they liked to read and let their agents trade books. Separately, they ranked ten books by hand. The agents never saw those rankings. This gave the researchers a way of scoring the trades.
+
+Give people one point for getting their first choice and zero for their last, with equal steps in between. The agents averaged **0.55**. Replace all the bargaining with the best possible assignment given what Claude thought people wanted and the score rises to **0.60**. Give the same optimizer the readers’ own preferences and it rises to **0.89**. Some rankings had to be imputed. Even so, on this calculation getting the preferences right was worth nearly six times as much as fixing the trading mechanism.
+
+There’s some consolation for those of us who studied mechanism design at the end of the write-up. **Some people never got their books.** Anthropic hadn’t kept track of who brought in a book or who took one off the shelf.
+
+They could compute an optimal assignment for the 115 people in San Francisco. They couldn’t always tell whether a particular book had changed hands. I’d expect the value of that observation to accrue to whoever can cheaply make it credible. That might be a person. It might be the owner of a locker with a barcode scanner.
+
+In 2027 I’d track what firms pay for a second opinion on an existing customer file, what they pay to find out something new from the customer, and how many of each they buy. My bet is that the first price falls faster.
+
+Which brings me back to the phone call. Before I quote you a price I’d like to know one thing. If she tells me you were too expensive, are you going to offer her a discount?
+
+Because if she knows you will, I can save you the $200. I already know she’d like to pay less.
